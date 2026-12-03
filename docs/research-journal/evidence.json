@@ -3487,6 +3487,38 @@
       "inspected_on": "2026-12-03",
       "event_date": "2026-12-03",
       "sha256": "c123d0010f0f1855fc9783c6f1f396a940bc519d150a51e7d36e0c8bbceba799"
+    },
+    {
+      "id": "MB437",
+      "path": "docs/research-journal/evidence/EN-20261203-05/verification.md",
+      "scope": "Project, schema/role permissions, deployment and HTTP checks; limitations and no old-data import.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "9fd14db1a2d943b4e963ad7291360c1a57931826b2fc189c9780ec159e9d7fe0"
+    },
+    {
+      "id": "MB438",
+      "path": "docs/research-journal/evidence/EN-20261203-05/pooler-check.log",
+      "scope": "Prisma SELECT 1 host comparison; aws-1 succeeds while aws-0 returns tenant/user ENOTFOUND.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "a37b39d757e6a74d01bbf2921956fd1e0de19c0260f6700131b83cece9017113"
+    },
+    {
+      "id": "MB439",
+      "path": "docs/research-journal/evidence/EN-20261203-05/render-live.log",
+      "scope": "Render live deployment and homepage/login smoke responses; no secret values.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "48cdc664bde5c43da5d5deb40451f14f6f98cfada9b3be8cf12d99f1e7d05beb"
+    },
+    {
+      "id": "MB440",
+      "path": "docs/research-journal/evidence/EN-20261203-05/export-check.log",
+      "scope": "Research journal export and final --check after recording Supabase production connection; PASS, legacy source warnings preserved, visual pagination not verified.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "8b5bc1ffc92afb59d39bdac1dd0e342da40fbc18c57dde2a8254a143699dc293"
     }
   ]
 }

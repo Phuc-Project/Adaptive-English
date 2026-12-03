@@ -6,6 +6,42 @@ Nhật ký ghi quá trình nghiên cứu và phát triển nền tảng Adaptive
 
 **Thư mục minh chứng trực tuyến:** Chưa cung cấp link; minh chứng hiện lưu trong workspace.
 
+## EN-20261203-05 Kết nối PostgreSQL Supabase với ứng dụng Adaptive English trên Render
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 03/12/2026. **Trạng thái:** Đã kết nối Prisma tới Supabase qua đúng session pooler aws-1; deploy Render live; truy vấn đăng nhập thử trả 401 như kỳ vọng. Chưa thử đăng ký/ghi dữ liệu tài khoản thật và chưa nhập dữ liệu SQLite cũ..
+
+**Giai đoạn:** Thiết lập và xác minh database production. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Chủ dự án đã đồng ý tạo project trong organization aifus Org và yêu cầu nối database để ứng dụng hoạt động; Codex cấu hình project, schema, role và Render. Giờ cụ thể, địa điểm và người dùng thử chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Thiết lập PostgreSQL production bền vững thay cho SQLite trên filesystem Render và xác minh Prisma của ứng dụng truy cập được database qua IPv4.
+
+### 2 Dụng cụ và thiết bị
+
+Adaptive-English Next.js 14.2.35, Prisma 5.21.1; PowerShell trên Windows; Supabase MCP project adaptive-english-db (PostgreSQL 17, Singapore); Render MCP service Adaptive-English (Free); Supabase official Prisma/connection documentation.
+
+### 3 Tiến trình và quan sát
+
+Kiểm tra metadata project và tạo migration baseline Prisma PostgreSQL đã lưu trong repository. Tạo custom role prisma; cấp quyền server-side cần thiết và giữ RLS bật, thu hồi CREATEDB sau khi kiểm tra. Không lưu giá trị mật khẩu trong nhật ký. Dùng Prisma CLI chạy SELECT 1 qua các host pooler ứng viên aws-0 đến aws-3 tại ap-southeast-1; chỉ aws-1 thành công. Cập nhật DATABASE_URL bí mật trên Render sang aws-1 session pooler port 5432, chờ deploy, gọi GET homepage và POST login với email dummy example.invalid. Truy vấn catalog xác nhận 29 bảng, 29 bảng bật RLS, role prisma có quyền thao tác 29 bảng.
+
+### 4 Dữ liệu và kết quả
+
+Project Supabase ACTIVE_HEALTHY, region Singapore, PostgreSQL 17.12. Có 29 bảng public và RLS bật trên 29 bảng. Role prisma có LOGIN/BYPASSRLS, không có CREATEDB, USAGE public và SELECT/INSERT/UPDATE/DELETE trên đủ 29 bảng. Prisma CLI SELECT 1 thành công qua aws-1-ap-southeast-1.pooler.supabase.com:5432; aws-0 trả ENOTFOUND tenant/user, aws-2/aws-3 không truy cập. Render deploy dep-dc8p30dg1s2s73alnd2g của commit a91a2e014c4512d46b9ef9a4effe8557969b6d80 đạt live; GET / trả 200 (25.542 bytes), POST /api/auth/login với tài khoản giả trả 401 Tài khoản không tồn tại, xác nhận Prisma truy vấn được bảng User. Không thử đăng ký hay ghi dữ liệu thử vào production. Dữ liệu cũ từ SQLite chưa được nhập. Security advisor báo 29 mục INFO RLS enabled no policy; quyền DB chỉ dành cho backend Prisma.
+
+### 5 Sai sót và bài học
+
+Tên host pooler có chỉ số cluster cụ thể; không thể suy ra chỉ từ region và aws-0 không phải mặc định an toàn. HTTP 401 cho người dùng không tồn tại chứng minh truy vấn auth đã chạy; không đồng nghĩa tài khoản cũ đã chuyển. RLS bật không thay thế kiểm soát truy cập ứng dụng khi backend role có BYPASSRLS, nên database không được truy cập trực tiếp từ browser.
+
+### 6 Kế hoạch tiếp theo
+
+Đăng ký một tài khoản người dùng mới do chủ dự án kiểm soát và xác minh ghi/đọc sau khi có môi trường hoặc dữ liệu thử an toàn; lập kế hoạch chuyển account/data cũ từ SQLite; kiểm tra backup/restore và đối chiếu 29 thông báo advisor trước khi mở rộng sử dụng.
+
+**Minh chứng:** MB437, MB438, MB439, MB440.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
 ## EN-20261203-02 Nâng cấp Nhập vai thành hội thoại AI nhiều lượt bằng giọng nói
 
 **Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 03/12/2026. **Trạng thái:** Đã push mã lên main và Render deploy live; GET homepage 200, POST API không đăng nhập 401; hội thoại với tài khoản/micro chưa thử..
@@ -4118,6 +4154,10 @@ Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến
 - **MB434**: [english-learning-platform/src/app/api/auth/register/route.ts](../../english-learning-platform/src/app/api/auth/register/route.ts). Registration transaction creates User and student skill profiles.
 - **MB435**: [docs/research-journal/evidence/EN-20261203-04/verification.md](../../docs/research-journal/evidence/EN-20261203-04/verification.md). Diagnostic conclusion and limitations; no production auth request or database write performed.
 - **MB436**: [docs/research-journal/evidence/EN-20261203-04/export-check.log](../../docs/research-journal/evidence/EN-20261203-04/export-check.log). Journal export/check PASS after recording Render SQLite persistence finding; source/Word package checks pass, visual pagination not verified.
+- **MB437**: [docs/research-journal/evidence/EN-20261203-05/verification.md](../../docs/research-journal/evidence/EN-20261203-05/verification.md). Project, schema/role permissions, deployment and HTTP checks; limitations and no old-data import.
+- **MB438**: [docs/research-journal/evidence/EN-20261203-05/pooler-check.log](../../docs/research-journal/evidence/EN-20261203-05/pooler-check.log). Prisma SELECT 1 host comparison; aws-1 succeeds while aws-0 returns tenant/user ENOTFOUND.
+- **MB439**: [docs/research-journal/evidence/EN-20261203-05/render-live.log](../../docs/research-journal/evidence/EN-20261203-05/render-live.log). Render live deployment and homepage/login smoke responses; no secret values.
+- **MB440**: [docs/research-journal/evidence/EN-20261203-05/export-check.log](../../docs/research-journal/evidence/EN-20261203-05/export-check.log). Research journal export and final --check after recording Supabase production connection; PASS, legacy source warnings preserved, visual pagination not verified.
 
 ## Quy tắc cập nhật
 

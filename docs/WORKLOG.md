@@ -906,3 +906,10 @@
 - Render đang generate Prisma Client theo SQLite `file:./dev.db`; service Free, workspace không có Render Postgres. SQLite runtime không bền qua redeploy/restart/spin down. Register/login có thao tác DB nhưng logs không có request auth để đối chiếu lỗi cụ thể.
 - Chưa gọi đăng ký/đăng nhập, chưa đọc/ghi database hoặc secrets, chưa thay cấu hình. Cần chuyển production sang PostgreSQL với sao lưu/migration có đối chiếu trước cutover.
 - Nhật ký [EN-20261203-04](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261203-04/verification.md), [render-readonly.log](research-journal/evidence/EN-20261203-04/render-readonly.log), MB430–MB435.
+
+## 2026-12-03 — Kết nối Supabase PostgreSQL cho Render (EN-20261203-05)
+
+- Project adaptive-english-db (Singapore) có 29 bảng, RLS bật đủ 29; Render dùng Prisma/PostgreSQL qua session pooler đúng aws-1-ap-southeast-1.
+- Prisma SELECT 1 qua pooler PASS; Render deploy dep-dc8p30dg1s2s73alnd2g live ở commit a91a2e0; GET / 200, POST login với email giả trả 401 mong đợi, không còn lỗi DB 500.
+- Chưa đăng ký/ghi tài khoản thử vào production; chưa nhập dữ liệu cũ từ SQLite. Advisor còn 29 INFO về bảng bật RLS chưa có policy; backend Prisma dùng BYPASSRLS.
+- Nhật ký [EN-20261203-05](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261203-05/verification.md), [pooler-check.log](research-journal/evidence/EN-20261203-05/pooler-check.log), [render-live.log](research-journal/evidence/EN-20261203-05/render-live.log), MB437–MB440.

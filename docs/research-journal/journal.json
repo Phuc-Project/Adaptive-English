@@ -6,6 +6,27 @@
   "intro": "Nhật ký ghi quá trình nghiên cứu và phát triển nền tảng Adaptive English. Phần hồi cứu được tổng hợp từ tài liệu, mã nguồn và minh chứng đã lưu; chưa xác nhận ngày, giờ và người thực hiện từng hạng mục. Các hạng mục này không đồng nghĩa với số buổi nghiên cứu thực tế. Phiên ghi nhận trực tiếp ngày 10/10/2026 được tách riêng. Giữ cả kết quả thất bại, giới hạn và việc cần đối chiếu; không thay thế ghi chép gốc hoặc xác nhận thực tế của giáo viên.",
   "entries": [
     {
+      "id": "EN-20261203-05",
+      "kind": "observed",
+      "title": "Kết nối PostgreSQL Supabase với ứng dụng Adaptive English trên Render",
+      "date": "03/12/2026",
+      "stage": "Thiết lập và xác minh database production",
+      "status": "Đã kết nối Prisma tới Supabase qua đúng session pooler aws-1; deploy Render live; truy vấn đăng nhập thử trả 401 như kỳ vọng. Chưa thử đăng ký/ghi dữ liệu tài khoản thật và chưa nhập dữ liệu SQLite cũ.",
+      "participants": "Chủ dự án đã đồng ý tạo project trong organization aifus Org và yêu cầu nối database để ứng dụng hoạt động; Codex cấu hình project, schema, role và Render. Giờ cụ thể, địa điểm và người dùng thử chưa xác nhận.",
+      "objective": "Thiết lập PostgreSQL production bền vững thay cho SQLite trên filesystem Render và xác minh Prisma của ứng dụng truy cập được database qua IPv4.",
+      "equipment": "Adaptive-English Next.js 14.2.35, Prisma 5.21.1; PowerShell trên Windows; Supabase MCP project adaptive-english-db (PostgreSQL 17, Singapore); Render MCP service Adaptive-English (Free); Supabase official Prisma/connection documentation.",
+      "procedure": "Kiểm tra metadata project và tạo migration baseline Prisma PostgreSQL đã lưu trong repository. Tạo custom role prisma; cấp quyền server-side cần thiết và giữ RLS bật, thu hồi CREATEDB sau khi kiểm tra. Không lưu giá trị mật khẩu trong nhật ký. Dùng Prisma CLI chạy SELECT 1 qua các host pooler ứng viên aws-0 đến aws-3 tại ap-southeast-1; chỉ aws-1 thành công. Cập nhật DATABASE_URL bí mật trên Render sang aws-1 session pooler port 5432, chờ deploy, gọi GET homepage và POST login với email dummy example.invalid. Truy vấn catalog xác nhận 29 bảng, 29 bảng bật RLS, role prisma có quyền thao tác 29 bảng.",
+      "results": "Project Supabase ACTIVE_HEALTHY, region Singapore, PostgreSQL 17.12. Có 29 bảng public và RLS bật trên 29 bảng. Role prisma có LOGIN/BYPASSRLS, không có CREATEDB, USAGE public và SELECT/INSERT/UPDATE/DELETE trên đủ 29 bảng. Prisma CLI SELECT 1 thành công qua aws-1-ap-southeast-1.pooler.supabase.com:5432; aws-0 trả ENOTFOUND tenant/user, aws-2/aws-3 không truy cập. Render deploy dep-dc8p30dg1s2s73alnd2g của commit a91a2e014c4512d46b9ef9a4effe8557969b6d80 đạt live; GET / trả 200 (25.542 bytes), POST /api/auth/login với tài khoản giả trả 401 Tài khoản không tồn tại, xác nhận Prisma truy vấn được bảng User. Không thử đăng ký hay ghi dữ liệu thử vào production. Dữ liệu cũ từ SQLite chưa được nhập. Security advisor báo 29 mục INFO RLS enabled no policy; quyền DB chỉ dành cho backend Prisma.",
+      "lessons": "Tên host pooler có chỉ số cluster cụ thể; không thể suy ra chỉ từ region và aws-0 không phải mặc định an toàn. HTTP 401 cho người dùng không tồn tại chứng minh truy vấn auth đã chạy; không đồng nghĩa tài khoản cũ đã chuyển. RLS bật không thay thế kiểm soát truy cập ứng dụng khi backend role có BYPASSRLS, nên database không được truy cập trực tiếp từ browser.",
+      "next": "Đăng ký một tài khoản người dùng mới do chủ dự án kiểm soát và xác minh ghi/đọc sau khi có môi trường hoặc dữ liệu thử an toàn; lập kế hoạch chuyển account/data cũ từ SQLite; kiểm tra backup/restore và đối chiếu 29 thông báo advisor trước khi mở rộng sử dụng.",
+      "evidence": [
+        "MB437",
+        "MB438",
+        "MB439",
+        "MB440"
+      ]
+    },
+    {
       "id": "EN-20261203-02",
       "kind": "observed",
       "title": "Nâng cấp Nhập vai thành hội thoại AI nhiều lượt bằng giọng nói",
