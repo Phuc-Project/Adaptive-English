@@ -898,3 +898,5 @@
 - Bỏ khung chat nhập vai riêng; chọn tình huống/vai mở bong bóng Leaf sẵn có. API dùng bối cảnh tình huống và hội thoại mẫu tham khảo, phản hồi theo lời người học rồi sinh câu hỏi tiếp; thêm kết thúc/làm lại và chặn gửi lặp. Không chấm theo câu mẫu, không lưu transcript.
 - `npx tsc --noEmit`, `npx prisma generate`, `npm run build` và `git -c core.whitespace=cr-at-eol diff --check` PASS. Chưa chạy test suite/browser E2E; chưa thử session, MWAPI thật hoặc micro.
 - Nhật ký [EN-20261203-03](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261203-03/verification.md), MB423–MB427. Deploy/live sẽ được ghi sau khi xác minh.
+- Cập nhật deploy: commit `96d5471` đã live trên Render (`dep-dc8jt849v7es73dvlko0`); GET `/` 200 (25.542 bytes), POST API không session 401. Xem [render-live.log](research-journal/evidence/EN-20261203-03/render-live.log), MB428. Hội thoại có đăng nhập/MWAPI/micro chưa xác minh.
+- Nhật ký đã đồng bộ lại sau deploy: exporter và --check PASS; 101 entries/429 evidence, nguồn và gói DOCX khớp. Cảnh báo nguồn lịch sử được giữ, phân trang Word chưa xác minh trực quan (MB429).

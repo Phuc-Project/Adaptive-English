@@ -3411,10 +3411,26 @@
     {
       "id": "MB427",
       "path": "docs/research-journal/evidence/EN-20261203-03/verification.md",
-      "scope": "Ghi phạm vi và kiểm tra local, cùng giới hạn chưa xác minh browser/micro/AI thật.",
+      "scope": "Phạm vi, kiểm tra local, deploy Render live và kết quả HTTP sau deploy; chưa xác minh hội thoại đăng nhập.",
       "inspected_on": "2026-12-03",
       "event_date": "2026-12-03",
-      "sha256": "3c185009888f4ad5e2f3aa25ac149b41d36c841c2554a418ad4aa3f31b89b689"
+      "sha256": "20cb435948257ee66788282364da7f97907d25892b81129ca8e48930e9a7facc"
+    },
+    {
+      "id": "MB428",
+      "path": "docs/research-journal/evidence/EN-20261203-03/render-live.log",
+      "scope": "Render deploy live tại commit 96d5471; homepage HTTP 200; API không session HTTP 401; không chứng minh hội thoại authenticated.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "105faff4053667084d4c1f5c376b77e112e72e1c797200a4a35e31fa4e0a2984"
+    },
+    {
+      "id": "MB429",
+      "path": "docs/research-journal/evidence/EN-20261203-03/export-check.log",
+      "scope": "Đồng bộ và kiểm tra nhật ký/DOCX sau deploy; 101 entries/429 evidence khi chạy check; content/package PASS, cảnh báo nguồn lịch sử còn giữ, phân trang chưa xác minh.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "69823e204ea6188a2f0edc285a19968ca84bcaa5b4cd8f997059437600d2cddb"
     }
   ]
 }

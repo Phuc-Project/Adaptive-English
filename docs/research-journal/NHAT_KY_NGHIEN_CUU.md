@@ -3608,7 +3608,7 @@ Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến
 
 ## EN-20261203-03 Gộp nhập vai hội thoại vào bong bóng Leaf
 
-**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 03/12/2026. **Trạng thái:** Hoàn thành mã và build local; đang chờ deploy Render và kiểm tra HTTP live. Chưa xác nhận hội thoại AI/micro đầu cuối..
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 03/12/2026. **Trạng thái:** Đã deploy Render thành công; homepage HTTP 200 và API unauthenticated HTTP 401. Chưa xác nhận hội thoại AI/micro đầu cuối..
 
 **Giai đoạn:** Tối ưu giao diện và pipeline nhập vai hội thoại. **Giờ và địa điểm:** Chưa xác nhận.
 
@@ -3624,11 +3624,11 @@ Windows; Next.js 14.2.35, React, TypeScript, Prisma 5.21.1; Web Speech API/Speec
 
 ### 3 Tiến trình và quan sát
 
-Kiểm tra trang roleplay, thành phần chatbot Leaf, giao diện speech cũ và route API. Chuyển lựa chọn tình huống/vai sang sự kiện mở bong bóng Leaf; dùng route hội thoại có lịch sử giới hạn; bổ sung hội thoại mẫu làm ngữ cảnh tham khảo để AI phản hồi theo nội dung người học, rồi hỏi tiếp. Bỏ FreeTalkPractice riêng; thêm trạng thái bắt đầu/kết thúc/làm lại, hủy nhận giọng/đọc giọng khi đổi trang, chặn gửi lặp khi đang chờ và ghi lượt hoàn thành theo completion_only không chấm theo câu mẫu. Chạy `npx tsc --noEmit`, `npx prisma generate`, `npm run build` và `git -c core.whitespace=cr-at-eol diff --check`. Không chạy test suite hoặc browser E2E.
+Kiểm tra trang roleplay, thành phần chatbot Leaf, giao diện speech cũ và route API. Chuyển lựa chọn tình huống/vai sang sự kiện mở bong bóng Leaf; dùng route hội thoại có lịch sử giới hạn; bổ sung hội thoại mẫu làm ngữ cảnh tham khảo để AI phản hồi theo nội dung người học, rồi hỏi tiếp. Bỏ FreeTalkPractice riêng; thêm trạng thái bắt đầu/kết thúc/làm lại, hủy nhận giọng/đọc giọng khi đổi trang, chặn gửi lặp khi đang chờ và ghi lượt hoàn thành theo completion_only không chấm theo câu mẫu. Chạy `npx tsc --noEmit`, `npx prisma generate`, `npm run build` và `git -c core.whitespace=cr-at-eol diff --check`. Không chạy test suite hoặc browser E2E. Sau push kiểm tra trạng thái Render deploy và gửi GET homepage cùng POST API hội thoại không session.
 
 ### 4 Dữ liệu và kết quả
 
-TypeScript PASS; Prisma Client generate PASS (v5.21.1); production build PASS với route API và trang nhập vai. Kiểm tra diff không có lỗi whitespace. Chưa xác minh trình duyệt/micro/quyền đăng nhập hoặc phản hồi MWAPI thật; các trạng thái runtime này phụ thuộc cấu hình key và thiết bị.
+TypeScript PASS; Prisma Client generate PASS (v5.21.1); production build PASS với route API và trang nhập vai. Kiểm tra diff không có lỗi whitespace. Chưa xác minh trình duyệt/micro/quyền đăng nhập hoặc phản hồi MWAPI thật; các trạng thái runtime này phụ thuộc cấu hình key và thiết bị. Đã push commit `96d54715431db50f45452e3e72f11ce0f2567669`; Render deploy `dep-dc8jt849v7es73dvlko0` trạng thái live. Sau deploy homepage GET HTTP 200, 25.542 bytes; POST API không session HTTP 401 như mong đợi. Chưa kiểm tra API có session/MWAPI thật/micro.
 
 ### 5 Sai sót và bài học
 
@@ -3636,9 +3636,9 @@ Gộp UI cần đồng bộ vòng đời hội thoại với trang roleplay: đ�
 
 ### 6 Kế hoạch tiếp theo
 
-Push mã lên main theo deploy tự động của Render, theo dõi deploy tới live, xác minh homepage và bảo vệ xác thực của API. Sau đó cần thử một lượt nhập vai đã đăng nhập, kiểm tra MWAPI key và microphone trên trình duyệt thiết bị để xác nhận trải nghiệm đầu-cuối.
+Đăng nhập tài khoản học sinh trên trình duyệt, chọn một tình huống/vai, thử gửi văn bản và nói qua micro; xác minh MWAPI_API_KEY/provider tại cấu hình Render theo quy trình bảo mật nếu API trả 503/502. Kiểm tra hội thoại bắt đầu, phản hồi theo nội dung, lượt hỏi tiếp và nút hoàn tất.
 
-**Minh chứng:** MB423, MB424, MB425, MB426, MB427.
+**Minh chứng:** MB423, MB424, MB425, MB426, MB427, MB428, MB429.
 
 Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
 
@@ -4072,7 +4072,9 @@ Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến
 - **MB424**: [english-learning-platform/src/components/ui/StudyChatbot.tsx](../../english-learning-platform/src/components/ui/StudyChatbot.tsx). Bong bóng Leaf nhận tình huống/vai; voice/text, trạng thái pending, kết thúc và làm lại.
 - **MB425**: [english-learning-platform/src/app/api/roleplay/conversation/route.ts](../../english-learning-platform/src/app/api/roleplay/conversation/route.ts). API hội thoại bổ sung hội thoại mẫu làm ngữ cảnh để sinh phản hồi theo tình huống.
 - **MB426**: [english-learning-platform/src/components/roleplay/speech.tsx](../../english-learning-platform/src/components/roleplay/speech.tsx). Đã bỏ UI FreeTalkPractice độc lập.
-- **MB427**: [docs/research-journal/evidence/EN-20261203-03/verification.md](../../docs/research-journal/evidence/EN-20261203-03/verification.md). Ghi phạm vi và kiểm tra local, cùng giới hạn chưa xác minh browser/micro/AI thật.
+- **MB427**: [docs/research-journal/evidence/EN-20261203-03/verification.md](../../docs/research-journal/evidence/EN-20261203-03/verification.md). Phạm vi, kiểm tra local, deploy Render live và kết quả HTTP sau deploy; chưa xác minh hội thoại đăng nhập.
+- **MB428**: [docs/research-journal/evidence/EN-20261203-03/render-live.log](../../docs/research-journal/evidence/EN-20261203-03/render-live.log). Render deploy live tại commit 96d5471; homepage HTTP 200; API không session HTTP 401; không chứng minh hội thoại authenticated.
+- **MB429**: [docs/research-journal/evidence/EN-20261203-03/export-check.log](../../docs/research-journal/evidence/EN-20261203-03/export-check.log). Đồng bộ và kiểm tra nhật ký/DOCX sau deploy; 101 entries/429 evidence khi chạy check; content/package PASS, cảnh báo nguồn lịch sử còn giữ, phân trang chưa xác minh.
 
 ## Quy tắc cập nhật
 
