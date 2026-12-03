@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build-auto.cjs",
     "build:vercel": "node scripts/build-vercel.cjs",
     "start": "next start",
     "start:local": "node scripts/start-local.cjs",
