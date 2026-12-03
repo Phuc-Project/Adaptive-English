@@ -900,3 +900,9 @@
 - Nhật ký [EN-20261203-03](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261203-03/verification.md), MB423–MB427. Deploy/live sẽ được ghi sau khi xác minh.
 - Cập nhật deploy: commit `96d5471` đã live trên Render (`dep-dc8jt849v7es73dvlko0`); GET `/` 200 (25.542 bytes), POST API không session 401. Xem [render-live.log](research-journal/evidence/EN-20261203-03/render-live.log), MB428. Hội thoại có đăng nhập/MWAPI/micro chưa xác minh.
 - Nhật ký đã đồng bộ lại sau deploy: exporter và --check PASS; 101 entries/429 evidence, nguồn và gói DOCX khớp. Cảnh báo nguồn lịch sử được giữ, phân trang Word chưa xác minh trực quan (MB429).
+
+## 2026-12-03 — Chẩn đoán lưu dữ liệu đăng nhập Render (EN-20261203-04)
+
+- Render đang generate Prisma Client theo SQLite `file:./dev.db`; service Free, workspace không có Render Postgres. SQLite runtime không bền qua redeploy/restart/spin down. Register/login có thao tác DB nhưng logs không có request auth để đối chiếu lỗi cụ thể.
+- Chưa gọi đăng ký/đăng nhập, chưa đọc/ghi database hoặc secrets, chưa thay cấu hình. Cần chuyển production sang PostgreSQL với sao lưu/migration có đối chiếu trước cutover.
+- Nhật ký [EN-20261203-04](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261203-04/verification.md), [render-readonly.log](research-journal/evidence/EN-20261203-04/render-readonly.log), MB430–MB435.

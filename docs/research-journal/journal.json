@@ -2168,6 +2168,30 @@
         "MB428",
         "MB429"
       ]
+    },
+    {
+      "id": "EN-20261203-04",
+      "kind": "observed",
+      "title": "Chẩn đoán cấu hình lưu dữ liệu đăng nhập trên Render",
+      "date": "03/12/2026",
+      "stage": "Vận hành production và độ bền dữ liệu tài khoản",
+      "status": "Đã xác định rủi ro cấu hình SQLite filesystem tạm; chưa kiểm tra request đăng nhập/đăng ký cụ thể và chưa đổi cấu hình/database.",
+      "participants": "Chủ dự án yêu cầu kiểm tra database có lưu được dữ liệu đăng nhập không; Codex đọc mã nguồn, cấu hình Render và log chỉ đọc. Người dùng tài khoản, giờ và địa điểm chưa xác nhận.",
+      "objective": "Xác định liệu tài khoản/session có được ghi vào database production bền vững trên Render và có bằng chứng lỗi đăng nhập cụ thể trong log hay không.",
+      "equipment": "Windows PowerShell; Git; Prisma 5.21.1; Render MCP workspace tea-d23i2t63jp1c739ubcsg; Render service Adaptive-English; Render documentation. Không đọc secret/environment values.",
+      "procedure": "Đọc prisma schema mặc định và PostgreSQL, build script, package scripts, routes register/login. Đọc metadata service/build/start, liệt kê Render Postgres, truy vấn app error logs từ 2026-12-03T10:06:00Z và request logs /api/auth/register, /api/auth/login từ 2026-12-03T07:15:00Z. Xác nhận prisma/dev.db được Git track. Không gọi API đăng ký/đăng nhập, không query/ghi database, không đọc secret, không sửa môi trường.",
+      "results": "Schema mặc định dùng SQLite file:./dev.db; Render build command là npm ci && npx prisma generate && npm run build, không dùng build:vercel (script này cần DATABASE_URL và schema PostgreSQL). Workspace không có Render Postgres; service chạy Free. SQLite runtime file trên Free filesystem không bền qua redeploy/restart/spin down theo tài liệu Render. dev.db được commit nên deploy mới trở về file ban đầu. Route register transaction tạo User và hồ sơ kỹ năng; login đọc User và tạo Session. Logs lỗi ứng dụng và request auth trong khoảng tra cứu không có bản ghi; không chứng minh không có lỗi ngoài khoảng này. Cấu hình không bảo đảm lưu bền tài khoản/session mới; chưa có bằng chứng request cụ thể thất bại.",
+      "lessons": "HTTP trang hoạt động không chứng minh account data được lưu bền. SQLite file có thể hoạt động trong instance nhưng Render Free có filesystem tạm. Cần PostgreSQL production thay vì file database; cần backup và đối chiếu tài khoản trước cutover.",
+      "next": "Khi chuyển production: tạo/kết nối PostgreSQL, chốt migration/import an toàn, generate Prisma Client theo schema PostgreSQL, áp migrations và kiểm chứng bằng tài khoản test được kiểm soát.",
+      "evidence": [
+        "MB430",
+        "MB431",
+        "MB432",
+        "MB433",
+        "MB434",
+        "MB435",
+        "MB436"
+      ]
     }
   ]
 }

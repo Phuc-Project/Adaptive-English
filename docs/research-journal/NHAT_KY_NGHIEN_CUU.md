@@ -3642,6 +3642,42 @@ Gộp UI cần đồng bộ vòng đời hội thoại với trang roleplay: đ�
 
 Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
 
+## EN-20261203-04 Chẩn đoán cấu hình lưu dữ liệu đăng nhập trên Render
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 03/12/2026. **Trạng thái:** Đã xác định rủi ro cấu hình SQLite filesystem tạm; chưa kiểm tra request đăng nhập/đăng ký cụ thể và chưa đổi cấu hình/database..
+
+**Giai đoạn:** Vận hành production và độ bền dữ liệu tài khoản. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Chủ dự án yêu cầu kiểm tra database có lưu được dữ liệu đăng nhập không; Codex đọc mã nguồn, cấu hình Render và log chỉ đọc. Người dùng tài khoản, giờ và địa điểm chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Xác định liệu tài khoản/session có được ghi vào database production bền vững trên Render và có bằng chứng lỗi đăng nhập cụ thể trong log hay không.
+
+### 2 Dụng cụ và thiết bị
+
+Windows PowerShell; Git; Prisma 5.21.1; Render MCP workspace tea-d23i2t63jp1c739ubcsg; Render service Adaptive-English; Render documentation. Không đọc secret/environment values.
+
+### 3 Tiến trình và quan sát
+
+Đọc prisma schema mặc định và PostgreSQL, build script, package scripts, routes register/login. Đọc metadata service/build/start, liệt kê Render Postgres, truy vấn app error logs từ 2026-12-03T10:06:00Z và request logs /api/auth/register, /api/auth/login từ 2026-12-03T07:15:00Z. Xác nhận prisma/dev.db được Git track. Không gọi API đăng ký/đăng nhập, không query/ghi database, không đọc secret, không sửa môi trường.
+
+### 4 Dữ liệu và kết quả
+
+Schema mặc định dùng SQLite file:./dev.db; Render build command là npm ci && npx prisma generate && npm run build, không dùng build:vercel (script này cần DATABASE_URL và schema PostgreSQL). Workspace không có Render Postgres; service chạy Free. SQLite runtime file trên Free filesystem không bền qua redeploy/restart/spin down theo tài liệu Render. dev.db được commit nên deploy mới trở về file ban đầu. Route register transaction tạo User và hồ sơ kỹ năng; login đọc User và tạo Session. Logs lỗi ứng dụng và request auth trong khoảng tra cứu không có bản ghi; không chứng minh không có lỗi ngoài khoảng này. Cấu hình không bảo đảm lưu bền tài khoản/session mới; chưa có bằng chứng request cụ thể thất bại.
+
+### 5 Sai sót và bài học
+
+HTTP trang hoạt động không chứng minh account data được lưu bền. SQLite file có thể hoạt động trong instance nhưng Render Free có filesystem tạm. Cần PostgreSQL production thay vì file database; cần backup và đối chiếu tài khoản trước cutover.
+
+### 6 Kế hoạch tiếp theo
+
+Khi chuyển production: tạo/kết nối PostgreSQL, chốt migration/import an toàn, generate Prisma Client theo schema PostgreSQL, áp migrations và kiểm chứng bằng tài khoản test được kiểm soát.
+
+**Minh chứng:** MB430, MB431, MB432, MB433, MB434, MB435, MB436.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
 ## Danh mục minh chứng
 
 Đường dẫn tính từ thư mục gốc dự án. SHA-256 và thời điểm đối chiếu nằm trong `evidence.json`. Ngày đối chiếu không phải ngày thực hiện nghiên cứu.
@@ -4075,6 +4111,13 @@ Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến
 - **MB427**: [docs/research-journal/evidence/EN-20261203-03/verification.md](../../docs/research-journal/evidence/EN-20261203-03/verification.md). Phạm vi, kiểm tra local, deploy Render live và kết quả HTTP sau deploy; chưa xác minh hội thoại đăng nhập.
 - **MB428**: [docs/research-journal/evidence/EN-20261203-03/render-live.log](../../docs/research-journal/evidence/EN-20261203-03/render-live.log). Render deploy live tại commit 96d5471; homepage HTTP 200; API không session HTTP 401; không chứng minh hội thoại authenticated.
 - **MB429**: [docs/research-journal/evidence/EN-20261203-03/export-check.log](../../docs/research-journal/evidence/EN-20261203-03/export-check.log). Đồng bộ và kiểm tra nhật ký/DOCX sau deploy; 101 entries/429 evidence khi chạy check; content/package PASS, cảnh báo nguồn lịch sử còn giữ, phân trang chưa xác minh.
+- **MB430**: [docs/research-journal/evidence/EN-20261203-04/render-readonly.log](../../docs/research-journal/evidence/EN-20261203-04/render-readonly.log). Render metadata: Free service, build command, no Postgres instance, no auth requests/errors in queried window.
+- **MB431**: [english-learning-platform/prisma/schema.prisma](../../english-learning-platform/prisma/schema.prisma). Canonical Prisma datasource uses SQLite file:./dev.db.
+- **MB432**: [english-learning-platform/scripts/build-vercel.cjs](../../english-learning-platform/scripts/build-vercel.cjs). Separate build requires DATABASE_URL and generates PostgreSQL Prisma Client.
+- **MB433**: [english-learning-platform/package.json](../../english-learning-platform/package.json). build runs next build; build:vercel runs scripts/build-vercel.cjs.
+- **MB434**: [english-learning-platform/src/app/api/auth/register/route.ts](../../english-learning-platform/src/app/api/auth/register/route.ts). Registration transaction creates User and student skill profiles.
+- **MB435**: [docs/research-journal/evidence/EN-20261203-04/verification.md](../../docs/research-journal/evidence/EN-20261203-04/verification.md). Diagnostic conclusion and limitations; no production auth request or database write performed.
+- **MB436**: [docs/research-journal/evidence/EN-20261203-04/export-check.log](../../docs/research-journal/evidence/EN-20261203-04/export-check.log). Journal export/check PASS after recording Render SQLite persistence finding; source/Word package checks pass, visual pagination not verified.
 
 ## Quy tắc cập nhật
 

@@ -3431,6 +3431,62 @@
       "inspected_on": "2026-12-03",
       "event_date": "2026-12-03",
       "sha256": "69823e204ea6188a2f0edc285a19968ca84bcaa5b4cd8f997059437600d2cddb"
+    },
+    {
+      "id": "MB430",
+      "path": "docs/research-journal/evidence/EN-20261203-04/render-readonly.log",
+      "scope": "Render metadata: Free service, build command, no Postgres instance, no auth requests/errors in queried window.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "7a127eceff4cc8a3fba6e36f44c76a3785066cf32acfbe51ba9351f12823ccb3"
+    },
+    {
+      "id": "MB431",
+      "path": "english-learning-platform/prisma/schema.prisma",
+      "scope": "Canonical Prisma datasource uses SQLite file:./dev.db.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "3f462dfc8edc42cbf1c63a8159b0b2e528914285641f7d13f7c6259ca087f25a"
+    },
+    {
+      "id": "MB432",
+      "path": "english-learning-platform/scripts/build-vercel.cjs",
+      "scope": "Separate build requires DATABASE_URL and generates PostgreSQL Prisma Client.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "b27fe6441b9fed45cb414e6e39bbcfc63bc958b999f2d5665411d6311eed4a85"
+    },
+    {
+      "id": "MB433",
+      "path": "english-learning-platform/package.json",
+      "scope": "build runs next build; build:vercel runs scripts/build-vercel.cjs.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "232d66df930c263e7ba28a5da7f992a9c3917216f1ba03d058664897da1a38a7"
+    },
+    {
+      "id": "MB434",
+      "path": "english-learning-platform/src/app/api/auth/register/route.ts",
+      "scope": "Registration transaction creates User and student skill profiles.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "a5c299b99980f8aefb56de73c4b35d536b645f08db302d07269c500ec841470e"
+    },
+    {
+      "id": "MB435",
+      "path": "docs/research-journal/evidence/EN-20261203-04/verification.md",
+      "scope": "Diagnostic conclusion and limitations; no production auth request or database write performed.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "7cc00f4dd4df474b49304569806bed2cc8f916e1256119f318c84210308326f3"
+    },
+    {
+      "id": "MB436",
+      "path": "docs/research-journal/evidence/EN-20261203-04/export-check.log",
+      "scope": "Journal export/check PASS after recording Render SQLite persistence finding; source/Word package checks pass, visual pagination not verified.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "c123d0010f0f1855fc9783c6f1f396a940bc519d150a51e7d36e0c8bbceba799"
     }
   ]
 }
