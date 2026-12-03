@@ -8,7 +8,7 @@ Nhật ký ghi quá trình nghiên cứu và phát triển nền tảng Adaptive
 
 ## EN-20261203-02 Nâng cấp Nhập vai thành hội thoại AI nhiều lượt bằng giọng nói
 
-**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 03/12/2026. **Trạng thái:** Hoàn thành mã trên nhánh local; TypeScript và production build PASS; chưa thử hội thoại trên browser/micro hoặc MWAPI thật, chưa deploy..
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 03/12/2026. **Trạng thái:** Đã push mã lên main và Render deploy live; GET homepage 200, POST API không đăng nhập 401; hội thoại với tài khoản/micro chưa thử..
 
 **Giai đoạn:** Phát triển chức năng luyện nói Nhập vai. **Giờ và địa điểm:** Chưa xác nhận.
 
@@ -24,11 +24,11 @@ Windows 11/PowerShell; Node 24.18.0/npm 11.16.0; Adaptive English Next.js 14.2.3
 
 ### 3 Tiến trình và quan sát
 
-Đọc AGENTS.md, nhật ký/WORKLOG và luồng roleplay/AI hiện có. Tạo route hội thoại có xác thực student/admin, resolve tình huống từ danh mục server, giới hạn answer/history, gọi MWAPI trả JSON gồm reply/question. Thay FreeTalkPractice thành chat nhiều lượt có micro, bàn phím, đọc thành tiếng và nghe lại; sửa mô tả giao diện. Cài dependencies bằng npm ci; chạy npx prisma generate, npx tsc --noEmit, npm run build và diff check; không chạy test suite.
+Đọc AGENTS.md, nhật ký/WORKLOG và luồng roleplay/AI hiện có. Tạo route hội thoại có xác thực student/admin, resolve tình huống từ danh mục server, giới hạn answer/history, gọi MWAPI trả JSON gồm reply/question. Thay FreeTalkPractice thành chat nhiều lượt có micro, bàn phím, đọc thành tiếng và nghe lại; sửa mô tả giao diện. Cài dependencies bằng npm ci; chạy npx prisma generate, npx tsc --noEmit, npm run build và diff check; không chạy test suite. Push commit fc93704315770b802bf18a3a27ba71e6a6f03d27 lên main; chờ Render deploy và kiểm tra HTTP công khai.
 
 ### 4 Dữ liệu và kết quả
 
-npm ci cài 192 packages; npm audit báo 12 vulnerabilities (1 moderate, 9 high, 2 critical), không sửa dependencies. npx prisma generate PASS; npx tsc --noEmit PASS exit0; npm run build PASS exit0 (Next.js 14.2.35, route mới xuất hiện trong build); diff check PASS exit0. Chưa chạy test suite, chưa thử browser/micro, chưa gọi MWAPI, chưa kiểm tra key production; chưa deploy ở thời điểm ghi. Transcript giữ trong component, không lưu DB. Chi tiết trong evidence EN-20261203-02/verification.md.
+npm ci cài 192 packages; npm audit báo 12 vulnerabilities (1 moderate, 9 high, 2 critical), không sửa dependencies. npx prisma generate PASS; npx tsc --noEmit PASS exit0; npm run build PASS exit0; diff check PASS exit0. Render deploy dep-dc8jjk1srm7s73cnlg5g của commit fc93704315770b802bf18a3a27ba71e6a6f03d27 đạt live. GET https://adaptive-english.onrender.com trả 200; POST /api/roleplay/conversation không có session trả 401, xác nhận route live và auth hoạt động. Chưa thử lượt hội thoại đã đăng nhập, chưa kiểm tra MWAPI key production, browser/micro; không xác nhận hội thoại AI runtime. Transcript giữ trong component, không lưu DB.
 
 ### 5 Sai sót và bài học
 
@@ -36,9 +36,9 @@ Mẫu hỏi đáp cố định và chấm câu theo luật không tạo trải n
 
 ### 6 Kế hoạch tiếp theo
 
-Cài dependencies ở môi trường phát triển, chạy typecheck/build; thử bằng Chrome/Edge với MWAPI và micro thật; sau review mới push/merge/deploy theo yêu cầu.
+Thử hội thoại bằng tài khoản học sinh đã đăng nhập với MWAPI key, Chrome/Edge và micro thật; theo dõi chi phí/giới hạn provider nếu dùng thường xuyên.
 
-**Minh chứng:** MB418, MB419, MB420, MB421.
+**Minh chứng:** MB418, MB419, MB420, MB421, MB422.
 
 Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
 
@@ -4029,8 +4029,9 @@ Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến
 - **MB417**: [english-learning-platform/src/components/ui/StudyChatbot.tsx](../../english-learning-platform/src/components/ui/StudyChatbot.tsx). Chat UI có nhận giọng nói tiếng Anh, phản hồi giọng nói, nút đọc lại và nội dung hướng dẫn hội thoại bằng tiếng Anh.
 - **MB418**: [english-learning-platform/src/app/api/roleplay/conversation/route.ts](../../english-learning-platform/src/app/api/roleplay/conversation/route.ts). API hội thoại nhiều lượt: xác thực student/admin, resolve tình huống server-side, gọi MWAPI; chưa gọi provider thật.
 - **MB419**: [english-learning-platform/src/components/roleplay/speech.tsx](../../english-learning-platform/src/components/roleplay/speech.tsx). Giao diện hội thoại có nhận giọng nói, nhập text, hiển thị lịch sử và đọc phản hồi; chưa thử browser/micro.
-- **MB420**: [docs/research-journal/evidence/EN-20261203-02/verification.md](../../docs/research-journal/evidence/EN-20261203-02/verification.md). Phạm vi thay đổi, kết quả git diff/export check và giới hạn runtime/deploy.
-- **MB421**: [docs/research-journal/evidence/EN-20261203-02/export-check.log](../../docs/research-journal/evidence/EN-20261203-02/export-check.log). Bản ghi lệnh xuất/kiểm tra nhật ký, PASS exit0; Word pagination NOT_VERIFIED.
+- **MB420**: [docs/research-journal/evidence/EN-20261203-02/verification.md](../../docs/research-journal/evidence/EN-20261203-02/verification.md). Phạm vi, kiểm tra build/typecheck, trạng thái deploy live và giới hạn runtime.
+- **MB421**: [docs/research-journal/evidence/EN-20261203-02/export-check.log](../../docs/research-journal/evidence/EN-20261203-02/export-check.log). Lệnh đồng bộ journal/DOCX; exporter/check PASS exit0.
+- **MB422**: [docs/research-journal/evidence/EN-20261203-02/render-live.log](../../docs/research-journal/evidence/EN-20261203-02/render-live.log). Render deploy ID/commit live; homepage GET 200; API unauth POST 401; không chứng minh hội thoại authenticated.
 
 ## Quy tắc cập nhật
 

@@ -3355,18 +3355,26 @@
     {
       "id": "MB420",
       "path": "docs/research-journal/evidence/EN-20261203-02/verification.md",
-      "scope": "Phạm vi thay đổi, kết quả git diff/export check và giới hạn runtime/deploy.",
+      "scope": "Phạm vi, kiểm tra build/typecheck, trạng thái deploy live và giới hạn runtime.",
       "inspected_on": "2026-12-03",
       "event_date": "2026-12-03",
-      "sha256": "96431b9e5efe50f06098799ea6749b2df2ab65438fad3e970016af40e9a089af"
+      "sha256": "0f9d573fbcc65c62f3de692365563a4b87becaa61313961e98b1c41e6405b90c"
     },
     {
       "id": "MB421",
       "path": "docs/research-journal/evidence/EN-20261203-02/export-check.log",
-      "scope": "Bản ghi lệnh xuất/kiểm tra nhật ký, PASS exit0; Word pagination NOT_VERIFIED.",
+      "scope": "Lệnh đồng bộ journal/DOCX; exporter/check PASS exit0.",
       "inspected_on": "2026-12-03",
       "event_date": "2026-12-03",
-      "sha256": "84bfcbbd3b11368fe034e48510718042574e2ae2ac8c24488768619354cb684c"
+      "sha256": "a40c4098d7aaa17c0267be738cf7515c7aa453e88668161f32b72827923c5508"
+    },
+    {
+      "id": "MB422",
+      "path": "docs/research-journal/evidence/EN-20261203-02/render-live.log",
+      "scope": "Render deploy ID/commit live; homepage GET 200; API unauth POST 401; không chứng minh hội thoại authenticated.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "436b6874b184bb1bb4e31e338ae481ed529e31fcc0b83581afda60fd2fc92890"
     }
   ]
 }

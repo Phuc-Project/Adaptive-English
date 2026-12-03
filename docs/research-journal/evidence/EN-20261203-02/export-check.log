@@ -1,5 +1,5 @@
-Commands executed from english-learning-platform repository:
+Commands from english-learning-platform repository:
 - py -3 scripts/export_research_journal.py
 - py -3 scripts/export_research_journal.py --check
 
-Observed: PASS, exit code 0. Content and DOCX package check PASS; Word pagination NOT_VERIFIED. Historical missing/changed source warnings remain unchanged. First completed export: 100 entries / 420 evidence items; final --check after adding MB421: 100 entries / 421 evidence items.
+Observed: PASS, exit code 0. Content and DOCX package check PASS; Word pagination NOT_VERIFIED. Historical missing/changed source warnings preserved. Initial export: 100 entries / 420 evidence; final check after MB421 and MB422: 100 entries / 422 evidence.
