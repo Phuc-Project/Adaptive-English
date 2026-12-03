@@ -880,3 +880,9 @@
 - Leaf AI trả lời ngắn gọn bằng tiếng Anh khi nhận câu hỏi tiếng Anh; bổ sung nhận dạng giọng nói tiếng Anh trong trình duyệt, tự đọc câu trả lời cho câu hỏi bằng mic và nút nghe lại. Giữ nguyên cổng an toàn bài đánh giá.
 - `npx tsc --noEmit` PASS exit0. Chưa chạy test suite, chưa thử trình duyệt/micro/giọng hệ thống hoặc gọi MWAPI thật; chưa deploy. Tính năng giọng nói cần hỗ trợ Web Speech API, quyền mic và MWAPI được cấu hình.
 - Nhật ký [EN-20261203-01](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng MB415–MB417. Export và `--check` PASS; Word chưa render kiểm tra phân trang. Các cảnh báo hash/thiếu nguồn cũ vẫn được giữ nguyên.
+
+## 2026-12-03 — Nhập vai hội thoại AI bằng giọng nói (EN-20261203-02)
+
+- Mức luyện Nói tự do được đổi từ câu hỏi cố định/chấm luật sang hội thoại AI theo tình huống: mở lời, nghe câu trả lời, phản hồi theo nội dung và sinh câu hỏi tiếp theo. Có nhận giọng nói, nhập văn bản và đọc lại bằng giọng trình duyệt. API giới hạn quyền student/admin, đầu vào và lịch sử; không lưu transcript vào DB.
+- `npm ci`, `npx prisma generate`, `npx tsc --noEmit` và `npm run build` PASS; route mới xuất hiện trong build. Chưa chạy test suite, thử browser/micro hoặc gọi MWAPI thật. `npm ci` báo 12 vulnerabilities (1 moderate, 9 high, 2 critical); dependency không được thay đổi.
+- Service Render `Adaptive-English` đã xác minh theo `main`, auto-deploy on commit. Commit/push/deploy chưa thực hiện khi ghi nhật ký. Nhật ký [EN-20261203-02](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261203-02/verification.md), [export-check.log](research-journal/evidence/EN-20261203-02/export-check.log), MB418–MB421.

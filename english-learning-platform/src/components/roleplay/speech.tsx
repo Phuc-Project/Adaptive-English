@@ -596,149 +596,99 @@ export function StructurePractice({ phrases, idPrefix }: { phrases: string[]; id
   return <div className="space-y-3">{withSlots.map((t, i) => <StructureCard key={`${idPrefix}-${i}`} id={`${idPrefix}-${i}`} text={t} />)}</div>;
 }
 
-// ---------- Nói tự do (mức nâng cao): câu hỏi theo mẫu, câu trả lời tự do ----------
-type FreeQuestion = { en: string; vi: string; sample: string | null };
-type FreeVerdict = { level: "good" | "ok" | "short" | "echo"; used: string[]; wordCount: number; yesNoHint: boolean };
-
-const STOP = new Set(("a an the i you he she it we they me my your his her its our their this that these those is am are was were be been "
-  + "do does did have has had can could will would should may might to of in on at for with from by and or but so if not no yes "
-  + "please thank thanks hi hello ok okay sure what when where who why how which there here some any very too just").split(" "));
-const AUX_START = /^(do|does|did|can|could|would|will|is|are|was|were|have|has|may|should)\b/;
-const YES_NO = /\b(yes|no|sure|of course|not|don't|can't|ok|okay|yeah|nope)\b/i;
-
-/** Câu hỏi của vai bên kia (hội thoại mẫu + mẫu câu có dấu ?) kèm câu trả lời mẫu của vai mình (câu ngay sau trong hội thoại). */
-export function freeQuestions(dialogue: Line[], phrases: { role: number; text: string }[], role: 0 | 1): FreeQuestion[] {
-  const out: FreeQuestion[] = [];
-  const seen = new Set<string>();
-  // Bỏ câu trùng hoặc gần trùng ("What would you like?" ~ "What would you like today?")
-  const similar = (a: string, b: string) => Math.max(scoreAnswer(a, b).score, scoreAnswer(b, a).score) >= 75;
-  const add = (q: FreeQuestion) => {
-    const k = normWords(q.en).join(" ");
-    if (k && !seen.has(k) && !out.some((o) => similar(o.en, q.en))) { seen.add(k); out.push(q); }
-  };
-  dialogue.forEach((l, i) => {
-    if (l.role === role || !l.textEn.trim().endsWith("?")) return;
-    // Lấy câu hỏi cuối cùng trong lượt nói ("Come in and sit down. What's the matter?" -> "What's the matter?")
-    const parts = l.textEn.match(/[^.!?]+[.!?]/g) ?? [l.textEn];
-    const q = parts[parts.length - 1].trim();
-    const next = dialogue.slice(i + 1).find((x) => x.role === role);
-    // Câu tiếp theo của vai mình chỉ làm "trả lời mẫu" khi nó không phải là một câu hỏi khác
-    add({ en: q, vi: parts.length === 1 ? l.textVi : "", sample: next && !next.textEn.trim().endsWith("?") ? next.textEn : null });
-  });
-  phrases.filter((p) => p.role !== role && p.text.trim().endsWith("?")).forEach((p) => {
-    add({ en: parsePhrase(p.text).map((x) => ("text" in x ? x.text : x.options[0])).join(""), vi: "", sample: null });
-  });
-  return out;
-}
-
-/** Chấm câu trả lời tự do (không cần mạng): đủ dài, không lặp lại câu hỏi, có dùng từ của tình huống không. */
-export function judgeFree(question: string, answer: string, topicWords: string[]): FreeVerdict {
-  const ans = normWords(answer);
-  const q = normWords(question);
-  const content = ans.filter((w) => !STOP.has(w));
-  const ansText = ` ${ans.join(" ")} `;
-  // Cụm từ của tình huống, bỏ mạo từ ở đầu ("some sticky rice" -> "sticky rice"); cụm nằm trong cụm dài hơn thì chỉ giữ cụm dài
-  const terms = Array.from(new Set(topicWords.map((t) => {
-    const ws = normWords(t);
-    while (ws.length > 1 && STOP.has(ws[0])) ws.shift();
-    return ws.join(" ");
-  }))).filter((k) => k && !STOP.has(k) && ansText.includes(` ${k} `));
-  const used = terms.filter((k) => !terms.some((o) => o !== k && ` ${o} `.includes(` ${k} `)));
-  const echo = ans.length > 0 && scoreAnswer(question, answer).score >= 80 && ans.length <= q.length + 1;
-  const yesNoHint = AUX_START.test(q.join(" ")) && !YES_NO.test(answer);
-  const level: FreeVerdict["level"] = echo ? "echo" : ans.length < 3 || !content.length ? "short" : used.length ? "good" : "ok";
-  return { level, used: Array.from(new Set(used)), wordCount: ans.length, yesNoHint };
-}
-
-const FREE_MSG: Record<FreeVerdict["level"], { text: string; cls: string }> = {
-  good: { text: "✓ Câu trả lời tốt! Em đã tự nói theo ý mình.", cls: "bg-emerald-50 text-emerald-800" },
-  ok: { text: "✓ Đã trả lời. Thử dùng thêm từ vựng của tình huống để câu rõ ý hơn nhé.", cls: "bg-sky-50 text-sky-800" },
-  short: { text: "Câu còn ngắn. Hãy trả lời thành câu đầy đủ (ít nhất 3 từ).", cls: "bg-amber-50 text-amber-800" },
-  echo: { text: "Em đang lặp lại câu hỏi. Hãy trả lời bằng thông tin của em.", cls: "bg-amber-50 text-amber-800" },
-};
-
 /** Bước nâng cao: AI đọc câu hỏi, học sinh trả lời tự do bằng micro hoặc bàn phím. Không tính điểm. */
-export function FreeTalkPractice({ dialogue, phrases, vocab, role, idPrefix }: {
-  dialogue: Line[]; phrases: { role: number; text: string }[]; vocab: { term: string }[]; role: 0 | 1; idPrefix: string;
-}) {
+type FreeTalkMessage = { role: "assistant" | "user"; text: string };
+
+/** Hội thoại mở nhiều lượt: AI nghe câu trả lời và tự nối tiếp theo tình huống. */
+export function FreeTalkPractice({ role, stationSlug, idPrefix }: { role: 0 | 1; idPrefix: string; stationSlug: string }) {
   const { speak, stop, supported } = useSpeech();
-  const questions = freeQuestions(dialogue, phrases, role);
-  const topic = [
-    ...vocab.flatMap((v) => v.term.split("/").map((s) => s.trim())),
-    ...phrases.flatMap((p) => parsePhrase(p.text).flatMap((x) => ("options" in x ? x.options : []))),
-  ];
-  const [k, setK] = useState(0);
+  const [messages, setMessages] = useState<FreeTalkMessage[]>([]);
+  const history = useRef<FreeTalkMessage[]>([]);
+  const [started, setStarted] = useState(false);
+  const [pending, setPending] = useState(false);
   const [writing, setWriting] = useState(false);
   const [typed, setTyped] = useState("");
-  const [attempt, setAttempt] = useState<{ text: string; via: Attempt["via"]; v: FreeVerdict } | null>(null);
-  const [answered, setAnswered] = useState<Set<number>>(new Set());
-  const q = questions[k];
-  const submit = (t: string, via: Attempt["via"]) => {
-    if (!t.trim() || !q) return;
-    const v = judgeFree(q.en, t, topic);
-    setAttempt({ text: t.trim(), via, v });
-    if (v.level === "good" || v.level === "ok") setAnswered((s) => new Set(s).add(k));
+  const [error, setError] = useState("");
+
+  const start = async () => {
+    if (pending) return;
+    stop(); setPending(true); setStarted(false); setError(""); setMessages([]); history.current = [];
+    try {
+      const response = await fetch("/api/roleplay/conversation", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ stationSlug, role, start: true, history: [] }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Chưa bắt đầu được hội thoại.");
+      const first = `${data.reply} ${data.question}`;
+      const opening = [{ role: "assistant" as const, text: first }];
+      history.current = opening; setMessages(opening); setStarted(true);
+      if (supported) speak(first, { id: `${idPrefix}-opening` });
+    } catch (e) { setError((e as Error).message); }
+    finally { setPending(false); }
   };
-  const mic = useRecognizer((t) => submit(t, "mic"), () => { stop(); setWriting(false); });
 
-  // AI đọc câu hỏi mỗi khi chuyển câu
-  useEffect(() => { if (q && supported) speak(q.en, { id: `${idPrefix}-q${k}` }); }, [k, supported]); // eslint-disable-line react-hooks/exhaustive-deps
+  const submit = async (text: string) => {
+    const answer = text.trim();
+    if (!answer || pending || !started) return;
+    stop(); setPending(true); setError(""); setTyped(""); setWriting(false);
+    const userTurn: FreeTalkMessage = { role: "user", text: answer };
+    try {
+      const response = await fetch("/api/roleplay/conversation", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ stationSlug, role, start: false, answer, history: history.current }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "AI chưa phản hồi được.");
+      const assistantTurn: FreeTalkMessage = { role: "assistant", text: `${data.reply} ${data.question}` };
+      const next = [...history.current, userTurn, assistantTurn].slice(-10);
+      history.current = next; setMessages(next);
+      if (supported) speak(assistantTurn.text, { id: `${idPrefix}-reply-${next.length}` });
+    } catch (e) {
+      setMessages((current) => [...current, userTurn]);
+      history.current = [...history.current, userTurn].slice(-10);
+      setError((e as Error).message);
+    } finally { setPending(false); }
+  };
 
-  if (!q) return <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-500">Vai này chưa có câu hỏi để luyện nói tự do. Hãy luyện ở Mức 1 hoặc sang bước Nhập vai.</p>;
-  const go = (n: number) => { stop(); setAttempt(null); setTyped(""); setWriting(false); mic.setError(""); setK((n + questions.length) % questions.length); };
+  const mic = useRecognizer((text) => { void submit(text); }, stop);
 
   return (
     <div className="rounded-2xl border border-slate-200 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <span>Câu hỏi {k + 1}/{questions.length} · đã trả lời {answered.size}/{questions.length}</span>
-        <span className="flex gap-1.5">
-          <button onClick={() => go(k - 1)} className="rounded-md border border-slate-200 px-2 py-1 font-semibold hover:bg-slate-50">◀ Câu trước</button>
-          <button onClick={() => go(k + 1)} className="rounded-md border border-slate-200 px-2 py-1 font-semibold hover:bg-slate-50">Câu sau ▶</button>
-        </span>
-      </div>
-      <div className="mt-3 flex items-start gap-3 rounded-2xl bg-slate-100 p-4">
-        <SpeakButton text={q.en} id={`${idPrefix}-q${k}`} label="Nghe câu hỏi" className="bg-white" />
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-[10px] font-bold uppercase text-slate-400">AI hỏi</p>
-          <p className="text-base font-semibold text-slate-800">{q.en}</p>
-          {q.vi && <p className="mt-0.5 text-xs text-slate-500">{q.vi}</p>}
+          <p className="font-bold text-slate-800">Trò chuyện với AI bằng giọng nói</p>
+          <p className="mt-1 text-xs text-slate-500">AI tự mở đầu, lắng nghe câu trả lời rồi phản hồi và hỏi tiếp theo tình huống.</p>
         </div>
+        <button type="button" onClick={start} disabled={pending} className="rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white hover:bg-primary-dark disabled:opacity-50">
+          {pending ? "Đang kết nối…" : started ? "↻ Bắt đầu lại" : "▶ Bắt đầu trò chuyện"}
+        </button>
       </div>
-      <p className="mt-3 text-xs leading-5 text-slate-500">Trả lời <b>theo ý của em</b> – không cần giống câu mẫu. Cố gắng nói thành câu đầy đủ và dùng từ vựng của tình huống.</p>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {mic.micOk && (
-          <button type="button" onClick={mic.listen} aria-pressed={mic.listening}
-            className={`rounded-md px-3 py-1.5 text-xs font-bold ${mic.listening ? "animate-pulse bg-rose-600 text-white" : "bg-primary text-white hover:bg-primary-dark"}`}>
-            {mic.listening ? "● Đang nghe… bấm để dừng" : attempt?.via === "mic" ? "🎤 Trả lời lại" : "🎤 Trả lời"}
-          </button>
-        )}
-        <button type="button" onClick={() => { setWriting((v) => !v); mic.setError(""); }}
-          className="rounded-md border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-50">✍️ Viết</button>
-      </div>
-      {!mic.micOk && <p className="mt-2 text-xs text-slate-500">Trình duyệt này chưa hỗ trợ micro (nên dùng Chrome hoặc Edge). Hãy bấm ✍️ Viết.</p>}
-      {mic.listening && <p className="mt-2 rounded-md bg-slate-50 px-2 py-1 text-xs italic text-slate-500">{mic.interim || "Hãy trả lời bằng tiếng Anh…"}</p>}
-      {writing && (
-        <form onSubmit={(e) => { e.preventDefault(); submit(typed, "text"); }} className="mt-2 flex gap-1.5">
-          <input autoFocus value={typed} onChange={(e) => setTyped(e.target.value)} maxLength={400} aria-label="Viết câu trả lời tự do"
-            placeholder="Gõ câu trả lời của em…" className="min-w-0 flex-1 rounded-md border border-slate-200 px-2 py-1.5 text-sm outline-none focus:border-primary/60" />
-          <button type="submit" disabled={!typed.trim()} className="rounded-md bg-slate-900 px-3 py-1 text-xs font-bold text-white disabled:opacity-50">Gửi</button>
-        </form>
-      )}
-      {mic.error && <p className="mt-2 text-xs font-semibold text-rose-600">{mic.error}</p>}
-      {attempt && (
-        <div className={`mt-3 space-y-1 rounded-xl p-3 text-sm ${FREE_MSG[attempt.v.level].cls}`}>
-          <p className="text-xs"><span className="opacity-60">{attempt.via === "mic" ? "Em nói:" : "Em viết:"}</span> “{attempt.text}”</p>
-          <p className="font-bold">{FREE_MSG[attempt.v.level].text}</p>
-          {attempt.v.used.length > 0 && <p className="text-xs">Từ vựng em đã dùng: {attempt.v.used.map((u) => <b key={u} className="mr-1 rounded bg-white/70 px-1">{u}</b>)}</p>}
-          {attempt.v.yesNoHint && attempt.v.level !== "short" && <p className="text-xs">Gợi ý: đây là câu hỏi Yes/No – có thể mở đầu bằng “Yes, …” hoặc “No, …”.</p>}
-          {q.sample && (
-            <p className="flex items-center gap-1.5 pt-1 text-xs text-slate-600">
-              <SpeakButton text={q.sample} id={`${idPrefix}-s${k}`} label="Nghe câu mẫu" className="size-7 bg-white" />
-              <span><span className="opacity-60">Một cách trả lời mẫu:</span> {q.sample}</span>
-            </p>
-          )}
+
+      {!mic.micOk && <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">Trình duyệt chưa hỗ trợ nhận dạng giọng nói. Em vẫn có thể gõ câu trả lời; nên dùng Chrome hoặc Edge để nói bằng micro.</p>}
+      {!supported && <p className="mt-2 text-xs text-slate-500">Thiết bị chưa hỗ trợ đọc câu trả lời thành tiếng; nội dung hội thoại vẫn hiện trên màn hình.</p>}
+
+      {messages.length > 0 && <div aria-live="polite" className="mt-4 max-h-80 space-y-3 overflow-y-auto rounded-xl bg-slate-50 p-3">
+        {messages.map((message, index) => <div key={`${index}-${message.role}`} className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}>
+          <div className={`max-w-[90%] rounded-2xl px-3 py-2 ${message.role === "user" ? "bg-primary text-white" : "bg-white text-slate-800 shadow-sm"}`}>
+            <p className="mb-1 text-[10px] font-bold uppercase opacity-60">{message.role === "user" ? "Em" : "AI · bạn trò chuyện"}</p>
+            <p className="whitespace-pre-wrap text-sm leading-6">{message.text}</p>
+            {message.role === "assistant" && supported && <SpeakButton text={message.text} id={`${idPrefix}-message-${index}`} label="Nghe lại" className="mt-1 size-7" />}
+          </div>
+        </div>)}
+        {pending && <p className="text-xs italic text-slate-500">AI đang nghe và nghĩ câu trả lời…</p>}
+      </div>}
+
+      {started && <>
+        <p className="mt-3 text-xs leading-5 text-slate-500">Trả lời tự nhiên bằng tiếng Anh. AI sẽ bám theo điều em vừa nói, không chấm điểm câu trả lời.</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {mic.micOk && <button type="button" onClick={mic.listen} disabled={pending} aria-pressed={mic.listening}
+            className={`rounded-md px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50 ${mic.listening ? "animate-pulse bg-rose-600" : "bg-primary hover:bg-primary-dark"}`}>
+            {mic.listening ? "● Đang nghe… bấm để dừng" : "🎤 Nói với AI"}
+          </button>}
+          <button type="button" onClick={() => { setWriting((value) => !value); mic.setError(""); }} className="rounded-md border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-white">✍️ Gõ câu trả lời</button>
         </div>
-      )}
+        {mic.listening && <p className="mt-2 rounded-md bg-slate-50 px-2 py-1 text-xs italic text-slate-500">{mic.interim || "Hãy nói bằng tiếng Anh…"}</p>}
+        {writing && <form onSubmit={(event) => { event.preventDefault(); void submit(typed); }} className="mt-2 flex gap-1.5">
+          <input autoFocus value={typed} onChange={(event) => setTyped(event.target.value)} maxLength={1000} aria-label="Câu trả lời cho AI" placeholder="Ví dụ: I have a headache…" className="min-w-0 flex-1 rounded-md border border-slate-200 px-2 py-1.5 text-sm outline-none focus:border-primary/60" />
+          <button type="submit" disabled={!typed.trim() || pending} className="rounded-md bg-slate-900 px-3 py-1 text-xs font-bold text-white disabled:opacity-50">Gửi</button>
+        </form>}
+      </>}
+      {(error || mic.error) && <p role="alert" className="mt-2 text-xs font-semibold text-rose-600">{error || mic.error}</p>}
     </div>
   );
 }

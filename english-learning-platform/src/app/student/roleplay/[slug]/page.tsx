@@ -238,10 +238,9 @@ function StationPractice({ station }: { station: RolePlayStation }) {
               ) : (
                 <>
                   <p className="mb-3 text-sm leading-6 text-ink-muted">
-                    AI đóng vai {roleLetter(role === 0 ? 1 : 0)} và đặt câu hỏi theo tình huống. Em trả lời <b>tự do</b> bằng thông tin của mình, không cần giống câu mẫu.
-                    Hệ thống nhận xét độ đầy đủ và từ vựng em dùng, rồi gợi ý một cách trả lời mẫu. Phần này để luyện, không tính điểm.
+                    AI đóng vai {roleLetter(role === 0 ? 1 : 0)}. Em có thể nói như đang trò chuyện thật: AI sẽ nghe câu trả lời, phản hồi theo ý em rồi tự hỏi tiếp. Phần này để luyện, không tính điểm.
                   </p>
-                  <FreeTalkPractice dialogue={station.dialogue} phrases={station.phrases} vocab={station.vocab} role={role} idPrefix={`ft-${station.slug}-${role}`} />
+                  <FreeTalkPractice key={`${station.slug}-${role}`} role={role} stationSlug={station.slug} idPrefix={`ft-${station.slug}-${role}`} />
                 </>
               )}
             </div>

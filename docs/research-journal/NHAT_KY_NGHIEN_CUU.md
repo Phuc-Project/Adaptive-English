@@ -6,6 +6,42 @@ Nhật ký ghi quá trình nghiên cứu và phát triển nền tảng Adaptive
 
 **Thư mục minh chứng trực tuyến:** Chưa cung cấp link; minh chứng hiện lưu trong workspace.
 
+## EN-20261203-02 Nâng cấp Nhập vai thành hội thoại AI nhiều lượt bằng giọng nói
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 03/12/2026. **Trạng thái:** Hoàn thành mã trên nhánh local; TypeScript và production build PASS; chưa thử hội thoại trên browser/micro hoặc MWAPI thật, chưa deploy..
+
+**Giai đoạn:** Phát triển chức năng luyện nói Nhập vai. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Chủ dự án yêu cầu nâng cấp Nhập vai thành trợ lý hội thoại biết hỏi và đáp theo lời người học; Codex chỉnh sửa và rà soát mã. Giờ, địa điểm và người học tham gia chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Thay phần Nói tự do theo câu hỏi cố định bằng hội thoại tiếng Anh nhiều lượt: AI mở lời theo tình huống, nhận câu trả lời nói hoặc gõ, phản hồi theo nội dung vừa nghe và tự hỏi tiếp.
+
+### 2 Dụng cụ và thiết bị
+
+Windows 11/PowerShell; Node 24.18.0/npm 11.16.0; Adaptive English Next.js 14.2.35/TypeScript; Prisma 5.21.1; MWAPI backend hiện có; Web Speech API và SpeechSynthesis phía trình duyệt. Phiên bản trình duyệt, micro và trạng thái key production chưa kiểm tra.
+
+### 3 Tiến trình và quan sát
+
+Đọc AGENTS.md, nhật ký/WORKLOG và luồng roleplay/AI hiện có. Tạo route hội thoại có xác thực student/admin, resolve tình huống từ danh mục server, giới hạn answer/history, gọi MWAPI trả JSON gồm reply/question. Thay FreeTalkPractice thành chat nhiều lượt có micro, bàn phím, đọc thành tiếng và nghe lại; sửa mô tả giao diện. Cài dependencies bằng npm ci; chạy npx prisma generate, npx tsc --noEmit, npm run build và diff check; không chạy test suite.
+
+### 4 Dữ liệu và kết quả
+
+npm ci cài 192 packages; npm audit báo 12 vulnerabilities (1 moderate, 9 high, 2 critical), không sửa dependencies. npx prisma generate PASS; npx tsc --noEmit PASS exit0; npm run build PASS exit0 (Next.js 14.2.35, route mới xuất hiện trong build); diff check PASS exit0. Chưa chạy test suite, chưa thử browser/micro, chưa gọi MWAPI, chưa kiểm tra key production; chưa deploy ở thời điểm ghi. Transcript giữ trong component, không lưu DB. Chi tiết trong evidence EN-20261203-02/verification.md.
+
+### 5 Sai sót và bài học
+
+Mẫu hỏi đáp cố định và chấm câu theo luật không tạo trải nghiệm trò chuyện thực; mỗi lượt cần phản hồi dựa trên câu vừa nói và sinh lượt hỏi tiếp theo. Nhận dạng và đọc giọng trình duyệt cần quyền micro/giọng hệ thống; chất lượng hội thoại thật cần kiểm tra với provider đã cấu hình.
+
+### 6 Kế hoạch tiếp theo
+
+Cài dependencies ở môi trường phát triển, chạy typecheck/build; thử bằng Chrome/Edge với MWAPI và micro thật; sau review mới push/merge/deploy theo yêu cầu.
+
+**Minh chứng:** MB418, MB419, MB420, MB421.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
 ## EN-20261202-01 Tích hợp nhập vai giao tiếp ISC vào Adaptive English
 
 **Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 02/12/2026. **Trạng thái:** Hoàn thành mã local và migration dev.db; chưa build toàn dự án, chưa thử trình duyệt thật, chưa deploy.
@@ -3991,6 +4027,10 @@ Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến
 - **MB415**: [docs/research-journal/evidence/EN-20261203-01/verification.md](../../docs/research-journal/evidence/EN-20261203-01/verification.md). Kiểm tra tĩnh phiên trợ lý hội thoại tiếng Anh; ghi rõ chưa chạy test suite, chưa thử trình duyệt/micro/AI thật, chưa deploy.
 - **MB416**: [english-learning-platform/src/lib/studyChat.ts](../../english-learning-platform/src/lib/studyChat.ts). Leaf AI phản hồi bằng tiếng Anh với đầu vào tiếng Anh; giữ cổng bảo vệ bài đánh giá và phản hồi từ chối cùng ngôn ngữ.
 - **MB417**: [english-learning-platform/src/components/ui/StudyChatbot.tsx](../../english-learning-platform/src/components/ui/StudyChatbot.tsx). Chat UI có nhận giọng nói tiếng Anh, phản hồi giọng nói, nút đọc lại và nội dung hướng dẫn hội thoại bằng tiếng Anh.
+- **MB418**: [english-learning-platform/src/app/api/roleplay/conversation/route.ts](../../english-learning-platform/src/app/api/roleplay/conversation/route.ts). API hội thoại nhiều lượt: xác thực student/admin, resolve tình huống server-side, gọi MWAPI; chưa gọi provider thật.
+- **MB419**: [english-learning-platform/src/components/roleplay/speech.tsx](../../english-learning-platform/src/components/roleplay/speech.tsx). Giao diện hội thoại có nhận giọng nói, nhập text, hiển thị lịch sử và đọc phản hồi; chưa thử browser/micro.
+- **MB420**: [docs/research-journal/evidence/EN-20261203-02/verification.md](../../docs/research-journal/evidence/EN-20261203-02/verification.md). Phạm vi thay đổi, kết quả git diff/export check và giới hạn runtime/deploy.
+- **MB421**: [docs/research-journal/evidence/EN-20261203-02/export-check.log](../../docs/research-journal/evidence/EN-20261203-02/export-check.log). Bản ghi lệnh xuất/kiểm tra nhật ký, PASS exit0; Word pagination NOT_VERIFIED.
 
 ## Quy tắc cập nhật
 

@@ -3335,6 +3335,38 @@
       "inspected_on": "2026-12-03",
       "event_date": "2026-12-03",
       "sha256": "e848ef6bf26672b20b42975219ab644eda52f890c751d4db29620052ea603ef1"
+    },
+    {
+      "id": "MB418",
+      "path": "english-learning-platform/src/app/api/roleplay/conversation/route.ts",
+      "scope": "API hội thoại nhiều lượt: xác thực student/admin, resolve tình huống server-side, gọi MWAPI; chưa gọi provider thật.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "a8d56fa715e7aaeb78ad437413d1492b2ce58dab84f803e98e2cd2fefd2e7b92"
+    },
+    {
+      "id": "MB419",
+      "path": "english-learning-platform/src/components/roleplay/speech.tsx",
+      "scope": "Giao diện hội thoại có nhận giọng nói, nhập text, hiển thị lịch sử và đọc phản hồi; chưa thử browser/micro.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "7c624c6ecd02c0b1436187cd3da10c1b5f1ce0085c3bfc23f278a312a962d8d9"
+    },
+    {
+      "id": "MB420",
+      "path": "docs/research-journal/evidence/EN-20261203-02/verification.md",
+      "scope": "Phạm vi thay đổi, kết quả git diff/export check và giới hạn runtime/deploy.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "96431b9e5efe50f06098799ea6749b2df2ab65438fad3e970016af40e9a089af"
+    },
+    {
+      "id": "MB421",
+      "path": "docs/research-journal/evidence/EN-20261203-02/export-check.log",
+      "scope": "Bản ghi lệnh xuất/kiểm tra nhật ký, PASS exit0; Word pagination NOT_VERIFIED.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "84bfcbbd3b11368fe034e48510718042574e2ae2ac8c24488768619354cb684c"
     }
   ]
 }
