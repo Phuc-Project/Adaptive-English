@@ -1,6 +1,86 @@
 {
   "items": [
     {
+      "id": "MB414",
+      "path": "docs/research-journal/evidence/EN-20261202-01/export-check.log",
+      "scope": "Export/check PASS exit0: 98 mục, nội dung và gói Word khớp; phân trang Word NOT_VERIFIED; cảnh báo nguồn cũ do bản sao container không có file cũ.",
+      "inspected_on": "2026-12-02",
+      "event_date": "2026-12-02",
+      "sha256": "89e8c1d6bba072e89bd7f8d59249f8333ea045720c34a5c1c11a837ef35c4e32"
+    },
+    {
+      "id": "MB413",
+      "path": "english-learning-platform/prisma/migrations/20261202230000_roleplay_practice/postgres.sql",
+      "scope": "Migration PostgreSQL chưa áp dụng production.",
+      "inspected_on": "2026-12-02",
+      "event_date": "2026-12-02",
+      "sha256": "d6d500d7d8832d077652922af5ef1b97ebbffc38163a34d2a58ac1cca508437f"
+    },
+    {
+      "id": "MB412",
+      "path": "english-learning-platform/src/app/api/roleplay/practices/route.ts",
+      "scope": "Route ghi lượt nhập vai và LessonAttempt speaking completion_only.",
+      "inspected_on": "2026-12-02",
+      "event_date": "2026-12-02",
+      "sha256": "24ee8991c601122a408ee8339cdc1ecf4bcac6a0b20876be873fd2bc1c61223c"
+    },
+    {
+      "id": "MB411",
+      "path": "english-learning-platform/src/lib/roleplay/stations.ts",
+      "scope": "Nội dung 3 khu, 18 gian xuất từ isc.db ngày 02/12/2026.",
+      "inspected_on": "2026-12-02",
+      "event_date": "2026-12-02",
+      "sha256": "ad84063d7ce5441ef573ddacab3f94c1447f1f28ec8d5e5af2a47db7fba5d2a5"
+    },
+    {
+      "id": "MB410",
+      "path": "docs/research-journal/evidence/EN-20261202-01/devdb-migration.log",
+      "scope": "Áp migration RolePlayPractice vào dev.db, số dòng không đổi; ghi nhận lệch cấu trúc dev.db có từ trước.",
+      "inspected_on": "2026-12-02",
+      "event_date": "2026-12-02",
+      "sha256": "35d89d14f9e8a5a5ef32aaf996881148b363198bab9e41b9f6d132d9e7187772"
+    },
+    {
+      "id": "MB409",
+      "path": "docs/research-journal/evidence/EN-20261202-01/api-test.sh",
+      "scope": "Kịch bản kiểm thử API đã chạy cho MB408.",
+      "inspected_on": "2026-12-02",
+      "event_date": "2026-12-02",
+      "sha256": "b8f0e52669e1c9493777c836787f9f2462d653dca09c8adbe15cc69baf3321bb"
+    },
+    {
+      "id": "MB408",
+      "path": "docs/research-journal/evidence/EN-20261202-01/api-test.log",
+      "scope": "API nhập vai trên SQLite thử, dữ liệu giả: 12 PASS/0 FAIL exit0; quyền, kiểm tra dữ liệu, dấu A/B, LessonAttempt completion_only.",
+      "inspected_on": "2026-12-02",
+      "event_date": "2026-12-02",
+      "sha256": "c2480cb6895e528ca05daa3b2eb7ec6756141ba856a98ead9d4fe7fc329fff3b"
+    },
+    {
+      "id": "MB407",
+      "path": "docs/research-journal/evidence/EN-20261202-01/next-build.log",
+      "scope": "next build sandbox PASS exit0 với 6 route nhập vai; không phải build toàn dự án.",
+      "inspected_on": "2026-12-02",
+      "event_date": "2026-12-02",
+      "sha256": "72e8571c080a7e1c16b8ee140c5bb2441962794c65846e67e5608fb5145917ee"
+    },
+    {
+      "id": "MB406",
+      "path": "docs/research-journal/evidence/EN-20261202-01/typecheck.log",
+      "scope": "TypeScript --noEmit PASS exit0 trong sandbox container, chỉ gồm file mới và auth/prisma.",
+      "inspected_on": "2026-12-02",
+      "event_date": "2026-12-02",
+      "sha256": "91178378f4424306ec94bb291104cad7104c2aa4a6044d916983e6138568734f"
+    },
+    {
+      "id": "MB405",
+      "path": "docs/research-journal/evidence/EN-20261202-01/verification.md",
+      "scope": "Tóm tắt phạm vi tích hợp nhập vai ISC, bảng kiểm thử đã chạy và giới hạn còn lại.",
+      "inspected_on": "2026-12-02",
+      "event_date": "2026-12-02",
+      "sha256": "84292835aaa1fb8777801cd92dfc6b1f8ba0d3ca3889b37e129666e9c878ed9c"
+    },
+    {
       "id": "MB404",
       "path": "docs/research-journal/evidence/EN-20261014-04/export-check.log",
       "scope": "Export/--check PASS exit0; JSON/Markdown/Word khớp và mẫu nguyên vẹn; giữ cảnh báo lịch sử, visual pagination NOT_VERIFIED.",
@@ -3231,6 +3311,30 @@
       "inspected_on": "2026-10-14",
       "event_date": "2026-10-14",
       "sha256": "02734290e4546a2e4f5c176ce6356d68e8262252c14128e5b90d0be09760cc1b"
+    },
+    {
+      "id": "MB415",
+      "path": "docs/research-journal/evidence/EN-20261203-01/verification.md",
+      "scope": "Kiểm tra tĩnh phiên trợ lý hội thoại tiếng Anh; ghi rõ chưa chạy test suite, chưa thử trình duyệt/micro/AI thật, chưa deploy.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "83a5289cc2d3cf27ad153063303d25292b01b8532788caf4ae761734c177fc68"
+    },
+    {
+      "id": "MB416",
+      "path": "english-learning-platform/src/lib/studyChat.ts",
+      "scope": "Leaf AI phản hồi bằng tiếng Anh với đầu vào tiếng Anh; giữ cổng bảo vệ bài đánh giá và phản hồi từ chối cùng ngôn ngữ.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "ab1cf574d7b35d4f7f2cc1b313a8476ee47228e16c700fded5edd0c6ed8724f7"
+    },
+    {
+      "id": "MB417",
+      "path": "english-learning-platform/src/components/ui/StudyChatbot.tsx",
+      "scope": "Chat UI có nhận giọng nói tiếng Anh, phản hồi giọng nói, nút đọc lại và nội dung hướng dẫn hội thoại bằng tiếng Anh.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "e848ef6bf26672b20b42975219ab644eda52f890c751d4db29620052ea603ef1"
     }
   ]
 }

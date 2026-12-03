@@ -866,3 +866,17 @@
 - Giữ FAIL missing_files, CLI path/auth exit1, manifest helperempty và web-fetch chờ; chuyển connector/HTTP thành công. Word chưa kiểm tra phân trang.
 - [Nhật ký EN-20261014-04](research-journal/NHAT_KY_NGHIEN_CUU.md); [minh chứng](research-journal/evidence/EN-20261014-04/verification.md), MB394, MB395, MB396, MB397, MB398, MB399, MB400, MB401, MB402.
 - Export/--check PASS exit0; JSON/Markdown/Word khớp, mẫu nguyên vẹn; MB403–MB404. Giữ cảnh báo lịch sử và giới hạn phân trang.
+
+## 2026-12-02 — Tích hợp nhập vai ISC (EN-20261202-01)
+
+- Đưa chức năng nhập vai theo gian giao tiếp của app ISC vào English: 3 khu, 18 gian (xuất từ isc.db) trong `src/lib/roleplay/stations.ts`; trang học sinh `/student/roleplay` và `/student/roleplay/[slug]` (5 bước, giữ logic speech.tsx của ISC); trang giáo viên `/teacher/roleplay`; mục menu "Nhập vai". Dùng tài khoản và lớp sẵn có, không chuyển đăng nhập mã lớp + PIN, cuộc thi KHKT, giám khảo, trình sửa gian.
+- Bảng mới `RolePlayPractice`, migration SQLite/PostgreSQL `20261202230000_roleplay_practice`; mỗi lượt thêm LessonAttempt speaking `completion_only` (không quy đổi % khớp thành trình độ Nói). Đã áp migration vào dev.db (số dòng không đổi); `schema.vercel.prisma` sinh lại bằng build-vercel.cjs --schema-only.
+- Kiểm thử trong container: TypeScript PASS exit0; next build sandbox 6 route PASS exit0; API trên DB thử 12 PASS/0 FAIL. Giữ lại lần chạy đầu bị 400 do kịch bản thử sai số câu. Chưa chạy npm run build toàn dự án/bộ tests cũ, chưa thử micro/giọng đọc trên trình duyệt thật, chưa áp postgres.sql, chưa deploy.
+- Phát hiện dev.db đã lệch schema từ trước (thiếu PlacementAttempt, RegistrationOtp, AuthEmailRateLimit; khác Assignment/AssignmentAttachment), chưa xử lý.
+- [Nhật ký EN-20261202-01](research-journal/NHAT_KY_NGHIEN_CUU.md); [minh chứng](research-journal/evidence/EN-20261202-01/verification.md), MB405–MB414. Export/--check PASS exit0; Word chưa kiểm tra phân trang trực quan.
+
+## 2026-12-03 — Hội thoại tiếng Anh bằng giọng nói cho Leaf AI (EN-20261203-01)
+
+- Leaf AI trả lời ngắn gọn bằng tiếng Anh khi nhận câu hỏi tiếng Anh; bổ sung nhận dạng giọng nói tiếng Anh trong trình duyệt, tự đọc câu trả lời cho câu hỏi bằng mic và nút nghe lại. Giữ nguyên cổng an toàn bài đánh giá.
+- `npx tsc --noEmit` PASS exit0. Chưa chạy test suite, chưa thử trình duyệt/micro/giọng hệ thống hoặc gọi MWAPI thật; chưa deploy. Tính năng giọng nói cần hỗ trợ Web Speech API, quyền mic và MWAPI được cấu hình.
+- Nhật ký [EN-20261203-01](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng MB415–MB417. Export và `--check` PASS; Word chưa render kiểm tra phân trang. Các cảnh báo hash/thiếu nguồn cũ vẫn được giữ nguyên.

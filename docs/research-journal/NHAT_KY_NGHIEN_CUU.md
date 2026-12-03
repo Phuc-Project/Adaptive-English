@@ -6,6 +6,42 @@ Nhật ký ghi quá trình nghiên cứu và phát triển nền tảng Adaptive
 
 **Thư mục minh chứng trực tuyến:** Chưa cung cấp link; minh chứng hiện lưu trong workspace.
 
+## EN-20261202-01 Tích hợp nhập vai giao tiếp ISC vào Adaptive English
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 02/12/2026. **Trạng thái:** Hoàn thành mã local và migration dev.db; chưa build toàn dự án, chưa thử trình duyệt thật, chưa deploy.
+
+**Giai đoạn:** Phát triển tính năng Speaking. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Chủ dự án yêu cầu và duyệt kế hoạch; Claude (agent) đọc mã ISC, viết mã và kiểm thử. Giờ, địa điểm, thành viên khác chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Đưa chức năng nhập vai theo gian giao tiếp của app ISC (In-School Contexts) vào Adaptive English, dùng chung tài khoản và lớp học sẵn có.
+
+### 2 Dụng cụ và thiết bị
+
+Next.js 14, Prisma 5.21.1, SQLite dev.db; mã nguồn isc-platform (Next.js 15 + FastAPI) và isc.db; container Linux Node 22, TypeScript 5.9, Python sqlite3/lxml.
+
+### 3 Tiến trình và quan sát
+
+Đọc AGENTS.md, chốt kế hoạch với chủ dự án. Xuất 18 gian đang hiển thị từ isc.db ra stations.ts. Chuyển speech.tsx (giọng đọc, micro, chấm khớp, nói theo cấu trúc, nói tự do) và luồng 5 bước của student-portal.tsx. Thêm bảng RolePlayPractice, migration SQLite/PostgreSQL, 3 API (me, practices, classes), trang học sinh, trang giáo viên và mục menu. Mỗi lượt thêm LessonAttempt speaking dạng completion_only. Kiểm tra kiểu, build sandbox, kiểm thử API trên DB thử, rồi áp migration vào bản sao dev.db và ghi lại có mtime guard.
+
+### 4 Dữ liệu và kết quả
+
+TypeScript PASS exit0; next build sandbox PASS exit0 với 6 route; API 12 PASS/0 FAIL trên DB thử. Lần chạy API đầu có 4 ca 400 do kịch bản thử dùng sai số câu của vai (4 thay vì 5), đã sửa kịch bản. dev.db có thêm bảng RolePlayPractice, số dòng các bảng không đổi. Phát hiện dev.db đã lệch schema từ trước (thiếu PlacementAttempt, RegistrationOtp, AuthEmailRateLimit; khác Assignment/AssignmentAttachment), không xử lý. schema.vercel.prisma được sinh lại bằng build-vercel.cjs --schema-only nên kèm cả trường releaseGradesImmediately vốn thiếu trong bản cũ. Chưa chạy npm run build toàn dự án, chưa chạy bộ tests cũ, chưa thử micro/giọng đọc trên trình duyệt thật, chưa áp postgres.sql, chưa deploy. Xuất nhật ký và --check PASS exit0; Word chưa kiểm tra phân trang trực quan.
+
+### 5 Sai sót và bài học
+
+Điểm khớp từ nhận dạng giọng nói chỉ đo mức nói lại đúng câu mẫu, nên không quy đổi thành trình độ Speaking; ghi là bằng chứng hoàn thành. Cần giữ kiểu xuống dòng CRLF khi sửa file có sẵn. Kiểm thử phải tính đúng dữ liệu hội thoại trước khi kết luận lỗi mã.
+
+### 6 Kế hoạch tiếp theo
+
+Chạy npm run build và bộ tests trên máy; thử học sinh/giáo viên trên Chrome hoặc Edge có micro; quyết định có thêm trình sửa gian cho admin và cách đồng bộ nội dung từ ISC; áp postgres.sql trước khi deploy.
+
+**Minh chứng:** MB405, MB406, MB407, MB408, MB409, MB410, MB411, MB412, MB413, MB414.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
 ## EN-20261014-04 Phát hành công cụ giáo viên và private audio lên web English
 
 **Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 14/10/2026. **Trạng thái:** Đã phát hành READY và kiểm tra HTTP; E2E đăng nhập còn cần đối chiếu.
@@ -3498,10 +3534,56 @@ Deploy bản vá, gửi lại một tin nhắn chat và đọc runtime log để
 
 Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
 
+## EN-20261203-01 Bổ sung hội thoại tiếng Anh bằng giọng nói cho Leaf AI
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 03/12/2026. **Trạng thái:** Hoàn thành mã local; kiểm tra TypeScript PASS; chưa kiểm tra trình duyệt hoặc dịch vụ AI thật, chưa deploy..
+
+**Giai đoạn:** Phát triển trợ lý hội thoại tiếng Anh. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Codex thực hiện chỉnh sửa và kiểm tra tĩnh; chủ dự án yêu cầu trợ lý Adaptive English trả lời câu hỏi tiếng Anh như trợ lý hội thoại. Người học, giáo viên khác, giờ và địa điểm chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Cho phép người học hỏi Leaf AI bằng tiếng Anh qua văn bản hoặc giọng nói; trả lời tiếng Anh tự nhiên, ngắn gọn và có thể nghe câu trả lời.
+
+### 2 Dụng cụ và thiết bị
+
+Windows 11; Adaptive English Next.js/React/TypeScript; Web Speech API phía trình duyệt; SpeechSynthesis; MWAPI/Claude cấu hình máy chủ là điều kiện cho phản hồi AI thật. Phiên bản trình duyệt và thiết bị micro chưa xác nhận.
+
+### 3 Tiến trình và quan sát
+
+Đọc hướng dẫn dự án, route chat, thành phần StudyChatbot, logic studyChat và chatSafety. Cập nhật prompt để trả lời cùng ngôn ngữ, ưu tiên tiếng Anh cho đầu vào tiếng Anh và phản hồi theo phong cách hội thoại ngắn; giữ nguyên cổng an toàn bài đánh giá. Thêm nhận dạng tiếng Anh qua Web Speech API, gửi transcript, tự đọc câu trả lời sau câu hỏi bằng giọng nói và nút nghe lại. Chạy `npx tsc --noEmit` trong english-learning-platform. Không chạy test suite, không gọi MWAPI, không mở trình duyệt, không kiểm tra micro/giọng hệ thống và không deploy.
+
+### 4 Dữ liệu và kết quả
+
+TypeScript PASS, mã thoát 0. Mã giao diện và logic phản hồi được cập nhật. Không có bằng chứng runtime rằng trình duyệt/thiết bị cung cấp SpeechRecognition hoặc giọng en-US; không xác nhận phản hồi AI thật vì chưa gọi MWAPI. Người dùng cần cấp quyền microphone; việc đọc giọng dùng giọng tiếng Anh có sẵn trên thiết bị.
+
+### 5 Sai sót và bài học
+
+SpeechRecognition và SpeechSynthesis là API của trình duyệt nên mức hỗ trợ/giọng đọc phụ thuộc trình duyệt và hệ điều hành. Kiểm tra TypeScript xác nhận kiểu mã nhưng không chứng minh trải nghiệm giọng nói hoặc chất lượng hội thoại trên thiết bị.
+
+### 6 Kế hoạch tiếp theo
+
+Chạy ứng dụng và thử một câu hỏi tiếng Anh bằng chữ và micro trên trình duyệt mục tiêu; xác nhận quyền micro, transcript, trả lời tiếng Anh và giọng đọc. Nếu chưa có MWAPI_API_KEY hợp lệ, cấu hình dịch vụ máy chủ trước khi thử trả lời AI thật.
+
+**Minh chứng:** MB415, MB416, MB417.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
 ## Danh mục minh chứng
 
 Đường dẫn tính từ thư mục gốc dự án. SHA-256 và thời điểm đối chiếu nằm trong `evidence.json`. Ngày đối chiếu không phải ngày thực hiện nghiên cứu.
 
+- **MB414**: [docs/research-journal/evidence/EN-20261202-01/export-check.log](../../docs/research-journal/evidence/EN-20261202-01/export-check.log). Export/check PASS exit0: 98 mục, nội dung và gói Word khớp; phân trang Word NOT_VERIFIED; cảnh báo nguồn cũ do bản sao container không có file cũ.
+- **MB413**: [english-learning-platform/prisma/migrations/20261202230000_roleplay_practice/postgres.sql](../../english-learning-platform/prisma/migrations/20261202230000_roleplay_practice/postgres.sql). Migration PostgreSQL chưa áp dụng production.
+- **MB412**: [english-learning-platform/src/app/api/roleplay/practices/route.ts](../../english-learning-platform/src/app/api/roleplay/practices/route.ts). Route ghi lượt nhập vai và LessonAttempt speaking completion_only.
+- **MB411**: [english-learning-platform/src/lib/roleplay/stations.ts](../../english-learning-platform/src/lib/roleplay/stations.ts). Nội dung 3 khu, 18 gian xuất từ isc.db ngày 02/12/2026.
+- **MB410**: [docs/research-journal/evidence/EN-20261202-01/devdb-migration.log](../../docs/research-journal/evidence/EN-20261202-01/devdb-migration.log). Áp migration RolePlayPractice vào dev.db, số dòng không đổi; ghi nhận lệch cấu trúc dev.db có từ trước.
+- **MB409**: [docs/research-journal/evidence/EN-20261202-01/api-test.sh](../../docs/research-journal/evidence/EN-20261202-01/api-test.sh). Kịch bản kiểm thử API đã chạy cho MB408.
+- **MB408**: [docs/research-journal/evidence/EN-20261202-01/api-test.log](../../docs/research-journal/evidence/EN-20261202-01/api-test.log). API nhập vai trên SQLite thử, dữ liệu giả: 12 PASS/0 FAIL exit0; quyền, kiểm tra dữ liệu, dấu A/B, LessonAttempt completion_only.
+- **MB407**: [docs/research-journal/evidence/EN-20261202-01/next-build.log](../../docs/research-journal/evidence/EN-20261202-01/next-build.log). next build sandbox PASS exit0 với 6 route nhập vai; không phải build toàn dự án.
+- **MB406**: [docs/research-journal/evidence/EN-20261202-01/typecheck.log](../../docs/research-journal/evidence/EN-20261202-01/typecheck.log). TypeScript --noEmit PASS exit0 trong sandbox container, chỉ gồm file mới và auth/prisma.
+- **MB405**: [docs/research-journal/evidence/EN-20261202-01/verification.md](../../docs/research-journal/evidence/EN-20261202-01/verification.md). Tóm tắt phạm vi tích hợp nhập vai ISC, bảng kiểm thử đã chạy và giới hạn còn lại.
 - **MB404**: [docs/research-journal/evidence/EN-20261014-04/export-check.log](../../docs/research-journal/evidence/EN-20261014-04/export-check.log). Export/--check PASS exit0; JSON/Markdown/Word khớp và mẫu nguyên vẹn; giữ cảnh báo lịch sử, visual pagination NOT_VERIFIED.
 - **MB403**: [docs/research-journal/evidence/EN-20261014-04/export.log](../../docs/research-journal/evidence/EN-20261014-04/export.log). Export/--check PASS exit0; JSON/Markdown/Word khớp và mẫu nguyên vẹn; giữ cảnh báo lịch sử, visual pagination NOT_VERIFIED.
 - **MB402**: [docs/research-journal/evidence/EN-20261014-04/verification.md](../../docs/research-journal/evidence/EN-20261014-04/verification.md). Minh chứng triển khai trực tiếp; xem verification.md cho phạm vi HTTP anonymous và giới hạn.
@@ -3906,6 +3988,9 @@ Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến
 - **MB361**: [docs/research-journal/evidence/EN-20261013-04/export.log](../../docs/research-journal/evidence/EN-20261013-04/export.log). Export và --check exit0; nguồn/package PASS, giữ cảnh báo lịch sử; chưa visual pagination.
 - **MB362**: [docs/research-journal/evidence/EN-20261013-04/check.log](../../docs/research-journal/evidence/EN-20261013-04/check.log). Export và --check exit0; nguồn/package PASS, giữ cảnh báo lịch sử; chưa visual pagination.
 - **MB363**: [docs/research-journal/evidence/EN-20261014-01/verification.md](../../docs/research-journal/evidence/EN-20261014-01/verification.md). Trực tiếp kiểm tra Resend không có domain; không chứng minh OTP đã hoạt động.
+- **MB415**: [docs/research-journal/evidence/EN-20261203-01/verification.md](../../docs/research-journal/evidence/EN-20261203-01/verification.md). Kiểm tra tĩnh phiên trợ lý hội thoại tiếng Anh; ghi rõ chưa chạy test suite, chưa thử trình duyệt/micro/AI thật, chưa deploy.
+- **MB416**: [english-learning-platform/src/lib/studyChat.ts](../../english-learning-platform/src/lib/studyChat.ts). Leaf AI phản hồi bằng tiếng Anh với đầu vào tiếng Anh; giữ cổng bảo vệ bài đánh giá và phản hồi từ chối cùng ngôn ngữ.
+- **MB417**: [english-learning-platform/src/components/ui/StudyChatbot.tsx](../../english-learning-platform/src/components/ui/StudyChatbot.tsx). Chat UI có nhận giọng nói tiếng Anh, phản hồi giọng nói, nút đọc lại và nội dung hướng dẫn hội thoại bằng tiếng Anh.
 
 ## Quy tắc cập nhật
 

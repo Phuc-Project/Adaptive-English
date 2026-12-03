@@ -75,6 +75,7 @@ export function Header() {
     { href: "/student/home", label: "Trang chủ" },
     { href: "/student/learn", label: "Học tập" },
     { href: "/student/vocabulary", label: "Ôn từ vựng" },
+    { href: "/student/roleplay", label: "Nhập vai" },
     { href: "/student/classroom", label: "Lớp học" },
     { href: "/student/progress", label: "Tiến độ" },
   ];
@@ -83,6 +84,7 @@ export function Header() {
     { href: "/teacher/dashboard", label: "Tổng quan" },
     { href: "/teacher/classes", label: "Quản lý Lớp" },
     { href: "/teacher/assignments", label: "Bài tập" },
+    { href: "/teacher/roleplay", label: "Nhập vai" },
     { href: "/teacher/grading", label: "Bàn chấm bài" },
   ];
 

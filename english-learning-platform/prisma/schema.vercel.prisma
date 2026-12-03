@@ -34,6 +34,7 @@ model User {
   sessions            Session[]
   passwordResetTokens PasswordResetToken[]
   placementAttempts   PlacementAttempt[]
+  rolePlayPractices   RolePlayPractice[]
 }
 
 model LeafChatMessage {
@@ -259,6 +260,7 @@ model Assignment {
   status                  String   @default("published") // "draft" | "published" | "closed"
   maxScore                Float    @default(10.0)
   allowAiTutor            Boolean  @default(true)
+  releaseGradesImmediately Boolean @default(false)
   promptText              String
   packId                  String?
   selectedExerciseIdsJson String? // JSON array of selected exercise IDs
@@ -430,4 +432,28 @@ model AuthEmailRateLimit {
   key String @id
   windowAt DateTime
   count Int @default(0)
+}
+
+// Một lượt nhập vai (chuyển từ ISC – In-School Contexts). Nội dung gian nằm trong src/lib/roleplay/stations.ts,
+// nên chỉ lưu slug. Dấu A/B của một gian = có ít nhất một lượt ở vai đó.
+model RolePlayPractice {
+  id              String   @id @default(cuid())
+  userId          String
+  stationSlug     String
+  role            Int // 0 = vai A (cung cấp dịch vụ), 1 = vai B (sử dụng dịch vụ)
+  mode            String   @default("roleplay") // "roleplay" | "pair"
+  peekCount       Int      @default(0) // số lần bấm "Xem câu mẫu"
+  durationSeconds Int?
+  ownLines        Int? // số câu của vai học sinh trong hội thoại
+  answered        Int? // số câu học sinh đã nói hoặc viết
+  scoreSum        Int? // tổng % khớp của các câu đã trả lời
+  micAnswers      Int?
+  textAnswers     Int?
+  correctAnswers  Int? // số câu khớp 100% (mỗi câu +25%, tối đa 100%)
+  completedAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, stationSlug, role])
+  @@index([stationSlug])
 }

@@ -6,6 +6,33 @@
   "intro": "Nhật ký ghi quá trình nghiên cứu và phát triển nền tảng Adaptive English. Phần hồi cứu được tổng hợp từ tài liệu, mã nguồn và minh chứng đã lưu; chưa xác nhận ngày, giờ và người thực hiện từng hạng mục. Các hạng mục này không đồng nghĩa với số buổi nghiên cứu thực tế. Phiên ghi nhận trực tiếp ngày 10/10/2026 được tách riêng. Giữ cả kết quả thất bại, giới hạn và việc cần đối chiếu; không thay thế ghi chép gốc hoặc xác nhận thực tế của giáo viên.",
   "entries": [
     {
+      "id": "EN-20261202-01",
+      "kind": "observed",
+      "title": "Tích hợp nhập vai giao tiếp ISC vào Adaptive English",
+      "date": "02/12/2026",
+      "stage": "Phát triển tính năng Speaking",
+      "status": "Hoàn thành mã local và migration dev.db; chưa build toàn dự án, chưa thử trình duyệt thật, chưa deploy",
+      "participants": "Chủ dự án yêu cầu và duyệt kế hoạch; Claude (agent) đọc mã ISC, viết mã và kiểm thử. Giờ, địa điểm, thành viên khác chưa xác nhận.",
+      "objective": "Đưa chức năng nhập vai theo gian giao tiếp của app ISC (In-School Contexts) vào Adaptive English, dùng chung tài khoản và lớp học sẵn có.",
+      "equipment": "Next.js 14, Prisma 5.21.1, SQLite dev.db; mã nguồn isc-platform (Next.js 15 + FastAPI) và isc.db; container Linux Node 22, TypeScript 5.9, Python sqlite3/lxml.",
+      "procedure": "Đọc AGENTS.md, chốt kế hoạch với chủ dự án. Xuất 18 gian đang hiển thị từ isc.db ra stations.ts. Chuyển speech.tsx (giọng đọc, micro, chấm khớp, nói theo cấu trúc, nói tự do) và luồng 5 bước của student-portal.tsx. Thêm bảng RolePlayPractice, migration SQLite/PostgreSQL, 3 API (me, practices, classes), trang học sinh, trang giáo viên và mục menu. Mỗi lượt thêm LessonAttempt speaking dạng completion_only. Kiểm tra kiểu, build sandbox, kiểm thử API trên DB thử, rồi áp migration vào bản sao dev.db và ghi lại có mtime guard.",
+      "results": "TypeScript PASS exit0; next build sandbox PASS exit0 với 6 route; API 12 PASS/0 FAIL trên DB thử. Lần chạy API đầu có 4 ca 400 do kịch bản thử dùng sai số câu của vai (4 thay vì 5), đã sửa kịch bản. dev.db có thêm bảng RolePlayPractice, số dòng các bảng không đổi. Phát hiện dev.db đã lệch schema từ trước (thiếu PlacementAttempt, RegistrationOtp, AuthEmailRateLimit; khác Assignment/AssignmentAttachment), không xử lý. schema.vercel.prisma được sinh lại bằng build-vercel.cjs --schema-only nên kèm cả trường releaseGradesImmediately vốn thiếu trong bản cũ. Chưa chạy npm run build toàn dự án, chưa chạy bộ tests cũ, chưa thử micro/giọng đọc trên trình duyệt thật, chưa áp postgres.sql, chưa deploy. Xuất nhật ký và --check PASS exit0; Word chưa kiểm tra phân trang trực quan.",
+      "lessons": "Điểm khớp từ nhận dạng giọng nói chỉ đo mức nói lại đúng câu mẫu, nên không quy đổi thành trình độ Speaking; ghi là bằng chứng hoàn thành. Cần giữ kiểu xuống dòng CRLF khi sửa file có sẵn. Kiểm thử phải tính đúng dữ liệu hội thoại trước khi kết luận lỗi mã.",
+      "next": "Chạy npm run build và bộ tests trên máy; thử học sinh/giáo viên trên Chrome hoặc Edge có micro; quyết định có thêm trình sửa gian cho admin và cách đồng bộ nội dung từ ISC; áp postgres.sql trước khi deploy.",
+      "evidence": [
+        "MB405",
+        "MB406",
+        "MB407",
+        "MB408",
+        "MB409",
+        "MB410",
+        "MB411",
+        "MB412",
+        "MB413",
+        "MB414"
+      ]
+    },
+    {
       "id": "EN-20261014-04",
       "kind": "observed",
       "title": "Phát hành công cụ giáo viên và private audio lên web English",
@@ -2074,6 +2101,26 @@
       "next": "Deploy bản vá, gửi lại một tin nhắn chat và đọc runtime log để sửa nguyên nhân gốc.",
       "evidence": [
         "MB133"
+      ]
+    },
+    {
+      "id": "EN-20261203-01",
+      "kind": "observed",
+      "title": "Bổ sung hội thoại tiếng Anh bằng giọng nói cho Leaf AI",
+      "date": "03/12/2026",
+      "stage": "Phát triển trợ lý hội thoại tiếng Anh",
+      "status": "Hoàn thành mã local; kiểm tra TypeScript PASS; chưa kiểm tra trình duyệt hoặc dịch vụ AI thật, chưa deploy.",
+      "participants": "Codex thực hiện chỉnh sửa và kiểm tra tĩnh; chủ dự án yêu cầu trợ lý Adaptive English trả lời câu hỏi tiếng Anh như trợ lý hội thoại. Người học, giáo viên khác, giờ và địa điểm chưa xác nhận.",
+      "objective": "Cho phép người học hỏi Leaf AI bằng tiếng Anh qua văn bản hoặc giọng nói; trả lời tiếng Anh tự nhiên, ngắn gọn và có thể nghe câu trả lời.",
+      "equipment": "Windows 11; Adaptive English Next.js/React/TypeScript; Web Speech API phía trình duyệt; SpeechSynthesis; MWAPI/Claude cấu hình máy chủ là điều kiện cho phản hồi AI thật. Phiên bản trình duyệt và thiết bị micro chưa xác nhận.",
+      "procedure": "Đọc hướng dẫn dự án, route chat, thành phần StudyChatbot, logic studyChat và chatSafety. Cập nhật prompt để trả lời cùng ngôn ngữ, ưu tiên tiếng Anh cho đầu vào tiếng Anh và phản hồi theo phong cách hội thoại ngắn; giữ nguyên cổng an toàn bài đánh giá. Thêm nhận dạng tiếng Anh qua Web Speech API, gửi transcript, tự đọc câu trả lời sau câu hỏi bằng giọng nói và nút nghe lại. Chạy `npx tsc --noEmit` trong english-learning-platform. Không chạy test suite, không gọi MWAPI, không mở trình duyệt, không kiểm tra micro/giọng hệ thống và không deploy.",
+      "results": "TypeScript PASS, mã thoát 0. Mã giao diện và logic phản hồi được cập nhật. Không có bằng chứng runtime rằng trình duyệt/thiết bị cung cấp SpeechRecognition hoặc giọng en-US; không xác nhận phản hồi AI thật vì chưa gọi MWAPI. Người dùng cần cấp quyền microphone; việc đọc giọng dùng giọng tiếng Anh có sẵn trên thiết bị.",
+      "lessons": "SpeechRecognition và SpeechSynthesis là API của trình duyệt nên mức hỗ trợ/giọng đọc phụ thuộc trình duyệt và hệ điều hành. Kiểm tra TypeScript xác nhận kiểu mã nhưng không chứng minh trải nghiệm giọng nói hoặc chất lượng hội thoại trên thiết bị.",
+      "next": "Chạy ứng dụng và thử một câu hỏi tiếng Anh bằng chữ và micro trên trình duyệt mục tiêu; xác nhận quyền micro, transcript, trả lời tiếng Anh và giọng đọc. Nếu chưa có MWAPI_API_KEY hợp lệ, cấu hình dịch vụ máy chủ trước khi thử trả lời AI thật.",
+      "evidence": [
+        "MB415",
+        "MB416",
+        "MB417"
       ]
     }
   ]

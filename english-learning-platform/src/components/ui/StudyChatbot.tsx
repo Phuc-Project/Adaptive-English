@@ -2,11 +2,37 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { ArrowUp, X, Minus, Loader2, MessageCircle, RotateCcw, Brain, BookOpen, PanelRight } from 'lucide-react';
+import { ArrowUp, X, Minus, Loader2, MessageCircle, RotateCcw, Brain, BookOpen, PanelRight, Mic, Volume2 } from 'lucide-react';
 
 type ChatSource = { id: string; title: string; source: string; href: string };
 type Message = { id: number | string; role: 'user' | 'assistant'; text: string; mode?: string; sources?: ChatSource[] };
-const welcome: Message = { id: 0, role: 'assistant', text: 'Chào bạn! Mình là Leaf AI. Bạn muốn hỏi nghĩa một từ, hiểu cấu trúc ngữ pháp hay tìm cách học dễ hơn?' };
+const welcome: Message = { id: 0, role: 'assistant', text: "Hi! I'm Leaf AI. Ask me anything in English, and we can talk it through together." };
+
+type RecognitionResult = { isFinal: boolean; 0: { transcript: string } };
+type RecognitionEvent = { resultIndex: number; results: ArrayLike<RecognitionResult> };
+type Recognition = {
+  lang: string; interimResults: boolean; onresult: ((event: RecognitionEvent) => void) | null;
+  onerror: ((event: { error: string }) => void) | null; onend: (() => void) | null;
+  start(): void; stop(): void;
+};
+type RecognitionConstructor = new () => Recognition;
+
+function speechRecognitionConstructor(): RecognitionConstructor | undefined {
+  if (typeof window === 'undefined') return undefined;
+  const browser = window as Window & { SpeechRecognition?: RecognitionConstructor; webkitSpeechRecognition?: RecognitionConstructor };
+  return browser.SpeechRecognition || browser.webkitSpeechRecognition;
+}
+
+function speak(text: string) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = /^[\x00-\x7F]*$/.test(text) ? 'en-US' : 'vi-VN';
+  utterance.rate = 0.96;
+  const voice = window.speechSynthesis.getVoices().find(item => item.lang.toLowerCase().startsWith(utterance.lang.slice(0, 2)));
+  if (voice) utterance.voice = voice;
+  window.speechSynthesis.speak(utterance);
+}
 
 export function StudyChatbot() {
   const path = usePathname();
@@ -23,6 +49,8 @@ export function StudyChatbot() {
   const [memories, setMemories] = useState<{ id: string; text: string }[]>([]);
   const [memoryOpen, setMemoryOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [speechSupported, setSpeechSupported] = useState(false);
   const launcher = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -30,9 +58,17 @@ export function StudyChatbot() {
   const lastInteraction = useRef(Date.now());
   const request = useRef<AbortController | null>(null);
   const conversation = useRef('');
+  const recognition = useRef<Recognition | null>(null);
+  const voiceRequest = useRef(false);
 
   useEffect(() => {
     try { setSidebar(localStorage.getItem('leaf_ai_sidebar') === 'true'); } catch { /* Use the compact window when storage is unavailable. */ }
+    setSpeechSupported(!!speechRecognitionConstructor());
+  }, []);
+
+  useEffect(() => () => {
+    recognition.current?.stop();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   }, []);
 
   function toggleSidebar() {
@@ -128,16 +164,39 @@ export function StudyChatbot() {
       if (!response.ok || !data.success || typeof data.reply !== 'string') throw new Error(data.error || 'Mình chưa nhận được tin nhắn. Thử lại nhé.');
       if (!controller.signal.aborted) {
         setMessages(current => [...current, { id: Date.now() + 1, role: 'assistant' as const, text: data.reply, mode: data.mode, sources: data.sources }].slice(-40));
+        if (voiceRequest.current) speak(data.reply);
+        voiceRequest.current = false;
         try {
           const saved = await fetch(`/api/ai/chat?conversationId=${encodeURIComponent(conversationId)}`, { cache: 'no-store', signal: controller.signal });
           if (saved.ok && !controller.signal.aborted) setMemories((await saved.json()).memories || []);
         } catch { /* The reply is already saved; a preference refresh must not resend it. */ }
       }
     } catch (reason) {
+      voiceRequest.current = false;
       if (!controller.signal.aborted) { setError(reason instanceof Error ? reason.message : 'Không kết nối được chatbot.'); setDraft(message); }
     } finally {
       if (request.current === controller) { setPending(false); request.current = null; }
     }
+  }
+  function startVoiceChat() {
+    const RecognitionApi = speechRecognitionConstructor();
+    if (!RecognitionApi || listening || pending) return;
+    const instance = new RecognitionApi();
+    recognition.current = instance;
+    instance.lang = 'en-US';
+    instance.interimResults = false;
+    instance.onresult = event => {
+      const transcript = Array.from(event.results).slice(event.resultIndex).map(result => result[0].transcript).join(' ').trim();
+      if (transcript) { voiceRequest.current = true; void send(transcript); }
+    };
+    instance.onerror = event => {
+      setListening(false);
+      setError(event.error === 'not-allowed' ? 'Hãy cho phép trình duyệt dùng micro để trò chuyện bằng giọng nói.' : 'Mình chưa nghe rõ. Bạn thử nói lại nhé.');
+    };
+    instance.onend = () => { setListening(false); recognition.current = null; };
+    setError(null);
+    setListening(true);
+    try { instance.start(); } catch { setListening(false); setError('Micro chưa sẵn sàng. Bạn thử lại nhé.'); }
   }
   if (!visible || otherTutorOpen) return null;
 
@@ -147,7 +206,7 @@ export function StudyChatbot() {
         <section id="study-buddy-chat" role="dialog" aria-label="Trò chuyện với Leaf AI" className={`flex flex-col border border-line bg-white shadow-panel overflow-hidden ${sidebar ? 'fixed top-0 right-0 z-50 w-[min(420px,100vw)] h-[100dvh] sm:rounded-l-2xl' : 'absolute bottom-20 right-0 w-[min(380px,calc(100vw-24px))] h-[min(520px,calc(100dvh-190px))] rounded-2xl'}`}>
           <header className="flex items-center gap-3 border-b border-line px-4 py-3 bg-canvas">
             <img src="/assets/mascot/avatar.svg" alt="" className="w-10 h-10 rounded-full bg-primary-light p-1" />
-            <div className="flex-1"><h2 className="font-extrabold text-sm text-ink">Trợ lý học tập Leaf AI</h2><p className="text-xs text-ink-muted">Hỏi nhanh về từ vựng, ngữ pháp và cách học</p></div>
+            <div className="flex-1"><h2 className="font-extrabold text-sm text-ink">Leaf AI · English companion</h2><p className="text-xs text-ink-muted">Ask in English by voice or text</p></div>
             <button type="button" aria-label="Xem trí nhớ Leaf AI" aria-expanded={memoryOpen} onClick={() => setMemoryOpen(value => !value)} className="w-11 h-11 grid place-items-center rounded-full hover:bg-line text-primary"><Brain className="w-5 h-5" /></button>
             <button type="button" aria-label="Thu nhỏ chatbot" onClick={toggleOpen} className="w-11 h-11 grid place-items-center rounded-full hover:bg-line"><Minus className="w-5 h-5" /></button>
           </header>
@@ -169,6 +228,7 @@ export function StudyChatbot() {
               <div key={message.id} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[90%] rounded-2xl px-3.5 py-3 text-sm leading-relaxed whitespace-pre-wrap break-words ${message.role === 'user' ? 'bg-primary text-white rounded-br-sm' : 'bg-canvas text-ink border border-line rounded-bl-sm'}`}>
                   <span className="sr-only">{message.role === 'user' ? 'Bạn: ' : 'Leaf AI: '}</span>{message.text}
+                  {message.role === 'assistant' && message.id !== 0 && <button type="button" onClick={() => speak(message.text)} aria-label="Nghe câu trả lời" title="Nghe câu trả lời" className="mt-2 flex min-h-9 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-primary hover:bg-primary-light"><Volume2 className="h-4 w-4" /> Listen</button>}
                   {!!message.sources?.length && <div className="mt-3 pt-2 border-t border-line space-y-1 text-xs"><p className="flex items-center gap-1 font-bold"><BookOpen className="w-3 h-3" /> Học liệu tham khảo</p>{message.sources.map(source => <a key={source.id} href={source.href} className="block text-primary underline">{source.title}<span className="block text-ink-muted no-underline">{source.source}</span></a>)}</div>}
                 </div>
               </div>
@@ -176,7 +236,7 @@ export function StudyChatbot() {
             {messages.length === 1 && <div className="space-y-2">
               <p className="text-xs font-semibold text-ink-muted">Gợi ý để bắt đầu</p>
               <div className="flex flex-wrap gap-2">
-                {['Dịch từ “curious”', 'Giải thích thì hiện tại hoàn thành', 'Giúp mình lên kế hoạch học'].map(text => <button type="button" key={text} onClick={() => { setDraft(text); input.current?.focus(); }} className="min-h-11 text-xs text-primary border border-primary/20 rounded-xl px-3 py-2 hover:bg-primary-light">{text}</button>)}
+                {['What does “curious” mean?', 'Can you explain the present perfect?', 'Let’s talk about my day.'].map(text => <button type="button" key={text} onClick={() => { setDraft(text); input.current?.focus(); }} className="min-h-11 text-xs text-primary border border-primary/20 rounded-xl px-3 py-2 hover:bg-primary-light">{text}</button>)}
               </div>
             </div>}
             {pending && <p role="status" className="flex items-center gap-2 text-xs text-ink-muted"><Loader2 className="w-4 h-4 animate-spin" /> Leaf AI đang suy nghĩ…</p>}
@@ -184,11 +244,13 @@ export function StudyChatbot() {
             {error && <div role="alert" className="text-sm text-error space-y-1"><p>{error}</p><p className="text-xs text-ink-muted">Tin nhắn đã được giữ trong ô nhập để bạn gửi lại.</p></div>}
           </div>
           <form onSubmit={event => { event.preventDefault(); void send(); }} className="border-t border-line px-3 py-3 space-y-2 bg-white">
-            <label htmlFor="study-buddy-message" className="sr-only">Tin nhắn cho Leaf AI</label>
+            <label htmlFor="study-buddy-message" className="sr-only">Message for Leaf AI</label>
             <div className="flex items-end gap-2 rounded-xl border border-line bg-canvas p-2 transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/25">
-              <textarea ref={input} id="study-buddy-message" value={draft} onChange={event => setDraft(event.target.value)} maxLength={2000} rows={2} placeholder="Bạn muốn hiểu điều gì?" onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(); } }} className="min-w-0 flex-1 resize-none border-0 bg-transparent px-3 py-2 text-base sm:text-sm leading-6 outline-none focus:outline-none focus-visible:outline-none" />
+              <textarea ref={input} id="study-buddy-message" value={draft} onChange={event => setDraft(event.target.value)} maxLength={2000} rows={2} placeholder="Ask me anything in English…" onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(); } }} className="min-w-0 flex-1 resize-none border-0 bg-transparent px-3 py-2 text-base sm:text-sm leading-6 outline-none focus:outline-none focus-visible:outline-none" />
+              {speechSupported && <button type="button" onClick={startVoiceChat} disabled={pending} aria-label={listening ? 'Listening' : 'Ask by voice'} title={listening ? 'Listening…' : 'Ask by voice'} className={`w-11 h-11 shrink-0 rounded-xl grid place-items-center transition-colors disabled:opacity-50 ${listening ? 'bg-red-100 text-red-700 animate-pulse' : 'text-primary hover:bg-primary-light'}`}><Mic className="w-5 h-5" /></button>}
               <button type="submit" disabled={pending || !ready || !draft.trim()} aria-label="Gửi tin nhắn" className="w-11 h-11 shrink-0 rounded-xl bg-primary text-white grid place-items-center transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:opacity-100">{pending ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowUp className="w-5 h-5" />}</button>
             </div>
+            <p className="px-1 text-[11px] text-ink-muted">{listening ? 'Listening… speak in English.' : 'Voice input needs microphone permission. Replies to voice questions are read aloud.'}</p>
             <div className="flex justify-end"><button type="button" disabled={!ready} onClick={() => void resetChat('history')} aria-label="Bắt đầu chat mới" title="Bắt đầu chat mới" className="min-h-11 px-3 flex items-center gap-2 rounded-full border border-transparent text-xs text-ink-muted hover:border-line hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50"><RotateCcw className="w-3.5 h-3.5" /> Chat mới</button></div>
           </form>
         </section>
