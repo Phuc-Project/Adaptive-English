@@ -3606,6 +3606,42 @@ Chạy ứng dụng và thử một câu hỏi tiếng Anh bằng chữ và micr
 
 Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
 
+## EN-20261203-03 Gộp nhập vai hội thoại vào bong bóng Leaf
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 03/12/2026. **Trạng thái:** Hoàn thành mã và build local; đang chờ deploy Render và kiểm tra HTTP live. Chưa xác nhận hội thoại AI/micro đầu cuối..
+
+**Giai đoạn:** Tối ưu giao diện và pipeline nhập vai hội thoại. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Chủ dự án yêu cầu gộp màn nhập vai vào bong bóng Leaf sẵn có và làm pipeline ổn định; Codex sửa mã, chạy kiểm tra kiểu/schema/build. Người học khác, giờ và địa điểm chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Khi người học chọn tình huống và vai, mở cùng một bong bóng Leaf để hội thoại tự nhiên dựa trên bối cảnh; bỏ giao diện chat riêng và tránh dùng lại bộ câu hỏi có sẵn như hội thoại sinh động.
+
+### 2 Dụng cụ và thiết bị
+
+Windows; Next.js 14.2.35, React, TypeScript, Prisma 5.21.1; Web Speech API/SpeechSynthesis phía trình duyệt; API MWAPI phía máy chủ (chưa gọi thật trong phiên).
+
+### 3 Tiến trình và quan sát
+
+Kiểm tra trang roleplay, thành phần chatbot Leaf, giao diện speech cũ và route API. Chuyển lựa chọn tình huống/vai sang sự kiện mở bong bóng Leaf; dùng route hội thoại có lịch sử giới hạn; bổ sung hội thoại mẫu làm ngữ cảnh tham khảo để AI phản hồi theo nội dung người học, rồi hỏi tiếp. Bỏ FreeTalkPractice riêng; thêm trạng thái bắt đầu/kết thúc/làm lại, hủy nhận giọng/đọc giọng khi đổi trang, chặn gửi lặp khi đang chờ và ghi lượt hoàn thành theo completion_only không chấm theo câu mẫu. Chạy `npx tsc --noEmit`, `npx prisma generate`, `npm run build` và `git -c core.whitespace=cr-at-eol diff --check`. Không chạy test suite hoặc browser E2E.
+
+### 4 Dữ liệu và kết quả
+
+TypeScript PASS; Prisma Client generate PASS (v5.21.1); production build PASS với route API và trang nhập vai. Kiểm tra diff không có lỗi whitespace. Chưa xác minh trình duyệt/micro/quyền đăng nhập hoặc phản hồi MWAPI thật; các trạng thái runtime này phụ thuộc cấu hình key và thiết bị.
+
+### 5 Sai sót và bài học
+
+Gộp UI cần đồng bộ vòng đời hội thoại với trang roleplay: đổi tình huống phải dừng mic/TTS và hủy request cũ; không nên cộng điểm theo câu trả lời mẫu khi nội dung hội thoại được sinh theo ngữ cảnh. Build/typecheck không chứng minh hội thoại AI thật hoặc microphone hoạt động.
+
+### 6 Kế hoạch tiếp theo
+
+Push mã lên main theo deploy tự động của Render, theo dõi deploy tới live, xác minh homepage và bảo vệ xác thực của API. Sau đó cần thử một lượt nhập vai đã đăng nhập, kiểm tra MWAPI key và microphone trên trình duyệt thiết bị để xác nhận trải nghiệm đầu-cuối.
+
+**Minh chứng:** MB423, MB424, MB425, MB426, MB427.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
 ## Danh mục minh chứng
 
 Đường dẫn tính từ thư mục gốc dự án. SHA-256 và thời điểm đối chiếu nằm trong `evidence.json`. Ngày đối chiếu không phải ngày thực hiện nghiên cứu.
@@ -4032,6 +4068,11 @@ Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến
 - **MB420**: [docs/research-journal/evidence/EN-20261203-02/verification.md](../../docs/research-journal/evidence/EN-20261203-02/verification.md). Phạm vi, kiểm tra build/typecheck, trạng thái deploy live và giới hạn runtime.
 - **MB421**: [docs/research-journal/evidence/EN-20261203-02/export-check.log](../../docs/research-journal/evidence/EN-20261203-02/export-check.log). Lệnh đồng bộ journal/DOCX; exporter/check PASS exit0.
 - **MB422**: [docs/research-journal/evidence/EN-20261203-02/render-live.log](../../docs/research-journal/evidence/EN-20261203-02/render-live.log). Render deploy ID/commit live; homepage GET 200; API unauth POST 401; không chứng minh hội thoại authenticated.
+- **MB423**: [english-learning-platform/src/app/student/roleplay/[slug]/page.tsx](../../english-learning-platform/src/app/student/roleplay/[slug]/page.tsx). Trang tình huống bắt đầu hội thoại bằng cùng bong bóng Leaf và lưu lượt completion_only.
+- **MB424**: [english-learning-platform/src/components/ui/StudyChatbot.tsx](../../english-learning-platform/src/components/ui/StudyChatbot.tsx). Bong bóng Leaf nhận tình huống/vai; voice/text, trạng thái pending, kết thúc và làm lại.
+- **MB425**: [english-learning-platform/src/app/api/roleplay/conversation/route.ts](../../english-learning-platform/src/app/api/roleplay/conversation/route.ts). API hội thoại bổ sung hội thoại mẫu làm ngữ cảnh để sinh phản hồi theo tình huống.
+- **MB426**: [english-learning-platform/src/components/roleplay/speech.tsx](../../english-learning-platform/src/components/roleplay/speech.tsx). Đã bỏ UI FreeTalkPractice độc lập.
+- **MB427**: [docs/research-journal/evidence/EN-20261203-03/verification.md](../../docs/research-journal/evidence/EN-20261203-03/verification.md). Ghi phạm vi và kiểm tra local, cùng giới hạn chưa xác minh browser/micro/AI thật.
 
 ## Quy tắc cập nhật
 

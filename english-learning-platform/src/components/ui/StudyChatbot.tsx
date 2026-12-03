@@ -6,6 +6,8 @@ import { ArrowUp, X, Minus, Loader2, MessageCircle, RotateCcw, Brain, BookOpen, 
 
 type ChatSource = { id: string; title: string; source: string; href: string };
 type Message = { id: number | string; role: 'user' | 'assistant'; text: string; mode?: string; sources?: ChatSource[] };
+type RoleplayContext = { stationSlug: string; stationName: string; role: 0 | 1; roleName: string };
+type RoleplayTurn = { role: 'user' | 'assistant'; text: string };
 const welcome: Message = { id: 0, role: 'assistant', text: "Hi! I'm Leaf AI. Ask me anything in English, and we can talk it through together." };
 
 type RecognitionResult = { isFinal: boolean; 0: { transcript: string } };
@@ -42,6 +44,9 @@ export function StudyChatbot() {
   const [sidebar, setSidebar] = useState(false);
   const [nudge, setNudge] = useState(false);
   const [messages, setMessages] = useState<Message[]>([welcome]);
+  const [roleplay, setRoleplay] = useState<RoleplayContext | null>(null);
+  const [roleplayTurns, setRoleplayTurns] = useState(0);
+  const [roleplayFinished, setRoleplayFinished] = useState(false);
   const [draft, setDraft] = useState('');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -58,6 +63,9 @@ export function StudyChatbot() {
   const lastInteraction = useRef(Date.now());
   const request = useRef<AbortController | null>(null);
   const conversation = useRef('');
+  const roleplayContext = useRef<RoleplayContext | null>(null);
+  const roleplayHistory = useRef<RoleplayTurn[]>([]);
+  const roleplayTurnCount = useRef(0);
   const recognition = useRef<Recognition | null>(null);
   const voiceRequest = useRef(false);
 
@@ -79,7 +87,13 @@ export function StudyChatbot() {
 
   useEffect(() => {
     request.current?.abort();
+    recognition.current?.stop();
+    voiceRequest.current = false;
     conversation.current = visible ? crypto.randomUUID() : '';
+    roleplayContext.current = null;
+    roleplayHistory.current = [];
+    roleplayTurnCount.current = 0;
+    setRoleplay(null); setRoleplayTurns(0); setRoleplayFinished(false);
     setMessages([welcome]);
     setMemories([]);
     setDraft(''); setError(null); setPending(false); setMemoryOpen(false);
@@ -87,7 +101,55 @@ export function StudyChatbot() {
     return () => request.current?.abort();
   }, [visible, path]);
 
+  async function startRoleplay(context: RoleplayContext) {
+    request.current?.abort();
+    recognition.current?.stop();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    setListening(false);
+    const controller = new AbortController();
+    request.current = controller;
+    roleplayContext.current = context;
+    roleplayHistory.current = [];
+    roleplayTurnCount.current = 0;
+    setRoleplay(context); setRoleplayTurns(0); setRoleplayFinished(false);
+    setOpen(true); setSidebar(false); setMemoryOpen(false);
+    setMessages([]); setDraft(''); setError(null); setPending(true); setReady(true);
+    voiceRequest.current = false;
+    try {
+      const response = await fetch('/api/roleplay/conversation', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
+        body: JSON.stringify({ stationSlug: context.stationSlug, role: context.role, start: true, history: [] }),
+      });
+      const data = await response.json();
+      if (!response.ok || typeof data.reply !== 'string' || typeof data.question !== 'string') throw new Error(data.error || 'Leaf chưa mở được tình huống này. Thử lại nhé.');
+      if (controller.signal.aborted) return;
+      const opening = `${data.reply} ${data.question}`;
+      roleplayHistory.current = [{ role: 'assistant', text: opening }];
+      setMessages([{ id: Date.now(), role: 'assistant', text: opening }]);
+      speak(opening);
+    } catch (reason) {
+      if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : 'Không kết nối được Leaf AI.');
+    } finally {
+      if (request.current === controller) { setPending(false); request.current = null; }
+    }
+  }
+
+  useEffect(() => {
+    const onRoleplayStart = (event: Event) => {
+      const detail = (event as CustomEvent<RoleplayContext>).detail;
+      if (!detail || typeof detail.stationSlug !== 'string' || !detail.stationSlug || (detail.role !== 0 && detail.role !== 1)) return;
+      void startRoleplay(detail);
+    };
+    window.addEventListener('leaf:roleplay-start', onRoleplayStart);
+    return () => window.removeEventListener('leaf:roleplay-start', onRoleplayStart);
+  }, []);
+
   async function resetChat(scope: 'history' | 'memory') {
+    if (roleplayContext.current) {
+      const context = roleplayContext.current;
+      await startRoleplay(context);
+      return;
+    }
     request.current?.abort();
     const previous = conversation.current;
     conversation.current = crypto.randomUUID();
@@ -138,10 +200,63 @@ export function StudyChatbot() {
   function toggleOpen() {
     lastInteraction.current = Date.now();
     setNudge(false);
+    if (listening) { recognition.current?.stop(); setListening(false); }
     setOpen(value => !value);
   }
+
+  async function sendRoleplay(text: string, byVoice: boolean) {
+    const message = text.trim();
+    const context = roleplayContext.current;
+    if (!message || !context || pending || roleplayFinished) return;
+    lastInteraction.current = Date.now();
+    setError(null); setPending(true); setDraft('');
+    const userMessage: Message = { id: Date.now(), role: 'user', text: message };
+    setMessages(current => [...current, userMessage].slice(-40));
+    const controller = new AbortController();
+    request.current = controller;
+    try {
+      const response = await fetch('/api/roleplay/conversation', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
+        body: JSON.stringify({ stationSlug: context.stationSlug, role: context.role, start: false, answer: message, history: roleplayHistory.current }),
+      });
+      const data = await response.json();
+      if (!response.ok || typeof data.reply !== 'string' || typeof data.question !== 'string') throw new Error(data.error || 'Leaf chưa trả lời được. Thử lại nhé.');
+      if (controller.signal.aborted || roleplayContext.current !== context) return;
+      const reply = `${data.reply} ${data.question}`;
+      roleplayHistory.current = [...roleplayHistory.current, { role: 'user' as const, text: message }, { role: 'assistant' as const, text: reply }].slice(-10);
+      roleplayTurnCount.current += 1;
+      setRoleplayTurns(roleplayTurnCount.current);
+      setMessages(current => [...current, { id: Date.now() + 1, role: 'assistant' as const, text: reply }].slice(-40));
+      if (byVoice) speak(reply);
+    } catch (reason) {
+      if (!controller.signal.aborted) {
+        setMessages(current => current.filter(item => item.id !== userMessage.id));
+        setError(reason instanceof Error ? reason.message : 'Không kết nối được chatbot.');
+        setDraft(message);
+      }
+    } finally {
+      if (request.current === controller) { setPending(false); request.current = null; }
+    }
+  }
+
+  function finishRoleplay() {
+    const context = roleplayContext.current;
+    if (!context || roleplayTurnCount.current < 1 || pending) return;
+    setRoleplayFinished(true);
+    setOpen(false);
+    window.dispatchEvent(new CustomEvent('leaf:roleplay-complete', { detail: {
+      ownLines: null, answered: null, avgScore: null, micAnswers: 0, textAnswers: 0, correctAnswers: 0,
+    } }));
+  }
+
   async function send(text = draft) {
     const message = text.trim();
+    if (roleplayContext.current) {
+      const byVoice = voiceRequest.current;
+      voiceRequest.current = false;
+      await sendRoleplay(message, byVoice);
+      return;
+    }
     if (!message || pending || !ready) return;
     lastInteraction.current = Date.now();
     setError(null);
@@ -180,7 +295,9 @@ export function StudyChatbot() {
   }
   function startVoiceChat() {
     const RecognitionApi = speechRecognitionConstructor();
-    if (!RecognitionApi || listening || pending) return;
+    if (listening) { recognition.current?.stop(); setListening(false); return; }
+    if (!RecognitionApi || pending) return;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     const instance = new RecognitionApi();
     recognition.current = instance;
     instance.lang = 'en-US';
@@ -203,11 +320,11 @@ export function StudyChatbot() {
   return (
     <div className={`fixed right-3 sm:right-6 z-40 ${activity ? 'bottom-24 sm:bottom-28' : 'bottom-4 sm:bottom-6'}`}>
       {open && (
-        <section id="study-buddy-chat" role="dialog" aria-label="Trò chuyện với Leaf AI" className={`flex flex-col border border-line bg-white shadow-panel overflow-hidden ${sidebar ? 'fixed top-0 right-0 z-50 w-[min(420px,100vw)] h-[100dvh] sm:rounded-l-2xl' : 'absolute bottom-20 right-0 w-[min(380px,calc(100vw-24px))] h-[min(520px,calc(100dvh-190px))] rounded-2xl'}`}>
+        <section id="study-buddy-chat" role="dialog" aria-label={roleplay ? `Nhập vai ${roleplay.stationName} với Leaf AI` : 'Trò chuyện với Leaf AI'} className={`flex flex-col border border-line bg-white shadow-panel overflow-hidden ${sidebar ? 'fixed top-0 right-0 z-50 w-[min(420px,100vw)] h-[100dvh] sm:rounded-l-2xl' : 'absolute bottom-20 right-0 w-[min(380px,calc(100vw-24px))] h-[min(520px,calc(100dvh-190px))] rounded-2xl'}`}>
           <header className="flex items-center gap-3 border-b border-line px-4 py-3 bg-canvas">
             <img src="/assets/mascot/avatar.svg" alt="" className="w-10 h-10 rounded-full bg-primary-light p-1" />
-            <div className="flex-1"><h2 className="font-extrabold text-sm text-ink">Leaf AI · English companion</h2><p className="text-xs text-ink-muted">Ask in English by voice or text</p></div>
-            <button type="button" aria-label="Xem trí nhớ Leaf AI" aria-expanded={memoryOpen} onClick={() => setMemoryOpen(value => !value)} className="w-11 h-11 grid place-items-center rounded-full hover:bg-line text-primary"><Brain className="w-5 h-5" /></button>
+            <div className="min-w-0 flex-1"><h2 className="truncate font-extrabold text-sm text-ink">{roleplay ? `Leaf AI · ${roleplay.stationName}` : 'Leaf AI · English companion'}</h2><p className="truncate text-xs text-ink-muted">{roleplay ? `Đang đóng vai ${roleplay.roleName}` : 'Ask in English by voice or text'}</p></div>
+            {!roleplay && <button type="button" aria-label="Xem trí nhớ Leaf AI" aria-expanded={memoryOpen} onClick={() => setMemoryOpen(value => !value)} className="w-11 h-11 grid place-items-center rounded-full hover:bg-line text-primary"><Brain className="w-5 h-5" /></button>}
             <button type="button" aria-label="Thu nhỏ chatbot" onClick={toggleOpen} className="w-11 h-11 grid place-items-center rounded-full hover:bg-line"><Minus className="w-5 h-5" /></button>
           </header>
           <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line px-4 bg-white">
@@ -233,7 +350,7 @@ export function StudyChatbot() {
                 </div>
               </div>
             ))}
-            {messages.length === 1 && <div className="space-y-2">
+            {messages.length === 1 && !roleplay && <div className="space-y-2">
               <p className="text-xs font-semibold text-ink-muted">Gợi ý để bắt đầu</p>
               <div className="flex flex-wrap gap-2">
                 {['What does “curious” mean?', 'Can you explain the present perfect?', 'Let’s talk about my day.'].map(text => <button type="button" key={text} onClick={() => { setDraft(text); input.current?.focus(); }} className="min-h-11 text-xs text-primary border border-primary/20 rounded-xl px-3 py-2 hover:bg-primary-light">{text}</button>)}
@@ -246,12 +363,15 @@ export function StudyChatbot() {
           <form onSubmit={event => { event.preventDefault(); void send(); }} className="border-t border-line px-3 py-3 space-y-2 bg-white">
             <label htmlFor="study-buddy-message" className="sr-only">Message for Leaf AI</label>
             <div className="flex items-end gap-2 rounded-xl border border-line bg-canvas p-2 transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/25">
-              <textarea ref={input} id="study-buddy-message" value={draft} onChange={event => setDraft(event.target.value)} maxLength={2000} rows={2} placeholder="Ask me anything in English…" onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(); } }} className="min-w-0 flex-1 resize-none border-0 bg-transparent px-3 py-2 text-base sm:text-sm leading-6 outline-none focus:outline-none focus-visible:outline-none" />
-              {speechSupported && <button type="button" onClick={startVoiceChat} disabled={pending} aria-label={listening ? 'Listening' : 'Ask by voice'} title={listening ? 'Listening…' : 'Ask by voice'} className={`w-11 h-11 shrink-0 rounded-xl grid place-items-center transition-colors disabled:opacity-50 ${listening ? 'bg-red-100 text-red-700 animate-pulse' : 'text-primary hover:bg-primary-light'}`}><Mic className="w-5 h-5" /></button>}
+              <textarea ref={input} id="study-buddy-message" value={draft} onChange={event => setDraft(event.target.value)} maxLength={2000} rows={2} placeholder={roleplay ? 'Trả lời bằng tiếng Anh…' : 'Ask me anything in English…'} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send(); } }} className="min-w-0 flex-1 resize-none border-0 bg-transparent px-3 py-2 text-base sm:text-sm leading-6 outline-none focus:outline-none focus-visible:outline-none" />
+              {speechSupported && <button type="button" onClick={startVoiceChat} disabled={pending} aria-pressed={listening} aria-label={listening ? 'Dừng micro' : 'Nói với Leaf AI'} title={listening ? 'Bấm để dừng nghe' : 'Nói với Leaf AI'} className={`w-11 h-11 shrink-0 rounded-xl grid place-items-center transition-colors disabled:opacity-50 ${listening ? 'bg-red-100 text-red-700 animate-pulse' : 'text-primary hover:bg-primary-light'}`}><Mic className="w-5 h-5" /></button>}
               <button type="submit" disabled={pending || !ready || !draft.trim()} aria-label="Gửi tin nhắn" className="w-11 h-11 shrink-0 rounded-xl bg-primary text-white grid place-items-center transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 disabled:opacity-100">{pending ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowUp className="w-5 h-5" />}</button>
             </div>
-            <p className="px-1 text-[11px] text-ink-muted">{listening ? 'Listening… speak in English.' : 'Voice input needs microphone permission. Replies to voice questions are read aloud.'}</p>
-            <div className="flex justify-end"><button type="button" disabled={!ready} onClick={() => void resetChat('history')} aria-label="Bắt đầu chat mới" title="Bắt đầu chat mới" className="min-h-11 px-3 flex items-center gap-2 rounded-full border border-transparent text-xs text-ink-muted hover:border-line hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50"><RotateCcw className="w-3.5 h-3.5" /> Chat mới</button></div>
+            <p className="px-1 text-[11px] text-ink-muted">{roleplay ? (listening ? 'Leaf đang nghe câu trả lời tiếng Anh…' : 'Nói hoặc gõ câu trả lời; Leaf sẽ phản hồi rồi hỏi tiếp.') : (listening ? 'Listening… speak in English.' : 'Voice input needs microphone permission. Replies to voice questions are read aloud.')}</p>
+            <div className="flex flex-wrap justify-between gap-2">
+              {roleplay && <button type="button" disabled={!ready || pending || roleplayTurns < 1 || roleplayFinished} onClick={finishRoleplay} className="min-h-11 rounded-full bg-primary-light px-3 text-xs font-bold text-primary-dark disabled:opacity-50">{roleplayFinished ? 'Đã hoàn tất' : 'Kết thúc nhập vai'}</button>}
+              <button type="button" disabled={!ready || pending} onClick={() => void resetChat('history')} aria-label={roleplay ? 'Bắt đầu lại tình huống' : 'Bắt đầu chat mới'} title={roleplay ? 'Bắt đầu lại tình huống' : 'Bắt đầu chat mới'} className="min-h-11 px-3 flex items-center gap-2 rounded-full border border-transparent text-xs text-ink-muted hover:border-line hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50"><RotateCcw className="w-3.5 h-3.5" /> {roleplay ? 'Làm lại từ đầu' : 'Chat mới'}</button>
+            </div>
           </form>
         </section>
       )}

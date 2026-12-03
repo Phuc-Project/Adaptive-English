@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Check, Clock3 } from "lucide-react";
 import { findStation, type RolePlayStation, type RolePosition } from "@/lib/roleplay/stations";
 import { vocabImage } from "@/lib/roleplay/vocabImages";
 import {
-  DialoguePractice, FreeTalkPractice, PhraseLine, POINTS_PER_CORRECT, SpeakButton, StructurePractice, pointsFor,
+  DialoguePractice, PhraseLine, POINTS_PER_CORRECT, SpeakButton, StructurePractice, pointsFor,
   type AnswerSummary, type DialogueMode,
 } from "@/components/roleplay/speech";
 import { Notice, Panel, PrimaryButton, SecondaryButton, roleLetter } from "@/components/roleplay/ui";
@@ -53,6 +53,26 @@ function StationPractice({ station }: { station: RolePlayStation }) {
     setRole(r); setPeek(0); setCompleted(null); setDone(null); setError(""); setStarted(Date.now());
     setStep(1); setMaxStep(1);
   }, []);
+
+  const openRoleplayChat = () => {
+    if (role === null) return;
+    window.dispatchEvent(new CustomEvent("leaf:roleplay-start", { detail: {
+      stationSlug: station.slug, stationName: station.nameVi, role, roleName: roleName(role),
+    } }));
+  };
+
+  useEffect(() => {
+    const onComplete = (event: Event) => {
+      const summary = (event as CustomEvent<AnswerSummary>).detail;
+      if (!summary || role === null) return;
+      setCompleted({ mode: "roleplay", summary });
+      setStep(LAST_STEP);
+      setMaxStep(LAST_STEP);
+      setError("");
+    };
+    window.addEventListener("leaf:roleplay-complete", onComplete);
+    return () => window.removeEventListener("leaf:roleplay-complete", onComplete);
+  }, [role]);
 
   useEffect(() => {
     fetch("/api/roleplay/me", { cache: "no-store" })
@@ -238,9 +258,11 @@ function StationPractice({ station }: { station: RolePlayStation }) {
               ) : (
                 <>
                   <p className="mb-3 text-sm leading-6 text-ink-muted">
-                    AI đóng vai {roleLetter(role === 0 ? 1 : 0)}. Em có thể nói như đang trò chuyện thật: AI sẽ nghe câu trả lời, phản hồi theo ý em rồi tự hỏi tiếp. Phần này để luyện, không tính điểm.
+                    AI sẽ đóng vai {roleName(role === 0 ? 1 : 0)} trong tình huống <b>{station.nameVi}</b>. Mở bong bóng Leaf để bắt đầu; câu trả lời của AI sẽ dựa vào lời em nói và bối cảnh này.
                   </p>
-                  <FreeTalkPractice key={`${station.slug}-${role}`} role={role} stationSlug={station.slug} idPrefix={`ft-${station.slug}-${role}`} />
+                  <PrimaryButton onClick={openRoleplayChat}>
+                    Mở bong bóng Leaf AI <ArrowRight className="h-4 w-4" />
+                  </PrimaryButton>
                 </>
               )}
             </div>
@@ -248,9 +270,16 @@ function StationPractice({ station }: { station: RolePlayStation }) {
 
           {step === LAST_STEP && role !== null && (
             <div>
-              <p className="mb-3 text-sm text-ink-muted">Tự nói câu của vai {roleLetter(role)} khi đến lượt. Đi hết hội thoại để mở nút <b>Hoàn thành</b>. Mỗi lần bấm “Xem câu mẫu” được tính vào số lần xem mẫu.</p>
-              <DialoguePractice dialogue={station.dialogue} role={role} modes={["roleplay", "pair"]}
-                onPeek={() => setPeek((v) => v + 1)} onComplete={(m, summary) => setCompleted({ mode: m, summary })} />
+              <div className="rounded-md border border-primary/15 bg-primary-light p-5">
+                <h2 className="font-black text-primary-dark">Trò chuyện theo tình huống</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">
+                  Hội thoại mẫu ở bước trước chỉ để nghe tham khảo. Ở đây, Leaf nhập vai <b>{roleName(role === 0 ? 1 : 0)}</b>, nghe câu trả lời của em và nối tiếp cuộc trò chuyện ngay trong bong bóng chat.
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <PrimaryButton onClick={openRoleplayChat}>Mở Leaf AI và bắt đầu<ArrowRight className="h-4 w-4" /></PrimaryButton>
+                  {completed && <span role="status" className="text-sm font-semibold text-success">Đã hoàn tất hội thoại với Leaf AI.</span>}
+                </div>
+              </div>
             </div>
           )}
         </div>
@@ -276,6 +305,7 @@ function StationPractice({ station }: { station: RolePlayStation }) {
 
 /** Câu tóm tắt phần tự nói/viết của một lượt. */
 function answerText(a: AnswerSummary) {
+  if (a.ownLines === null || a.answered === null) return "Đã hoàn tất hội thoại tự do với Leaf AI · không chấm điểm theo câu mẫu.";
   if (!a.ownLines) return "";
   if (!a.answered) return "Điểm lượt này: 0% · chưa nói/viết câu nào (lần sau hãy thử 🎤 Nói hoặc ✍️ Viết).";
   const how = [a.micAnswers ? `🎤 ${a.micAnswers}` : "", a.textAnswers ? `✍️ ${a.textAnswers}` : ""].filter(Boolean).join(" · ");

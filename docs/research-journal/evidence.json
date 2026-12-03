@@ -3375,6 +3375,46 @@
       "inspected_on": "2026-12-03",
       "event_date": "2026-12-03",
       "sha256": "436b6874b184bb1bb4e31e338ae481ed529e31fcc0b83581afda60fd2fc92890"
+    },
+    {
+      "id": "MB423",
+      "path": "english-learning-platform/src/app/student/roleplay/[slug]/page.tsx",
+      "scope": "Trang tình huống bắt đầu hội thoại bằng cùng bong bóng Leaf và lưu lượt completion_only.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "f8aa91ac89b6517e40ed82d6a3743db86e0b7520ab8b059b519cfb5a4666fc79"
+    },
+    {
+      "id": "MB424",
+      "path": "english-learning-platform/src/components/ui/StudyChatbot.tsx",
+      "scope": "Bong bóng Leaf nhận tình huống/vai; voice/text, trạng thái pending, kết thúc và làm lại.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "324c928c094ba98401ee76434d0f7f052f9cced620404ae2c24f64110e093e84"
+    },
+    {
+      "id": "MB425",
+      "path": "english-learning-platform/src/app/api/roleplay/conversation/route.ts",
+      "scope": "API hội thoại bổ sung hội thoại mẫu làm ngữ cảnh để sinh phản hồi theo tình huống.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "351bf5cdce0790e25da9d83418b97f95659597e1db71b6a800f1917451742d27"
+    },
+    {
+      "id": "MB426",
+      "path": "english-learning-platform/src/components/roleplay/speech.tsx",
+      "scope": "Đã bỏ UI FreeTalkPractice độc lập.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "76b8b186972ea4ee5af01d6324762e081a11d69f5fd0907fb49481efac8388a6"
+    },
+    {
+      "id": "MB427",
+      "path": "docs/research-journal/evidence/EN-20261203-03/verification.md",
+      "scope": "Ghi phạm vi và kiểm tra local, cùng giới hạn chưa xác minh browser/micro/AI thật.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "3c185009888f4ad5e2f3aa25ac149b41d36c841c2554a418ad4aa3f31b89b689"
     }
   ]
 }
