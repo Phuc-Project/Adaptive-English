@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Áp dụng cho toàn workspace và ứng dụng `english-learning-platform/`. Sản phẩm này là English. Không đưa yêu cầu đổi định dạng trắc nghiệm, đúng/sai hoặc trả lời ngắn dành riêng cho Math vào English nếu chủ dự án chưa yêu cầu.
+Áp dụng cho toàn workspace và ứng dụng `web/`. Sản phẩm này là English. Không đưa yêu cầu đổi định dạng trắc nghiệm, đúng/sai hoặc trả lời ngắn dành riêng cho Math vào English nếu chủ dự án chưa yêu cầu.
 
 ## Bắt buộc cập nhật nhật ký sản phẩm và nghiên cứu
 
@@ -14,7 +14,7 @@ Trước khi làm, đọc `docs/research-journal/NHAT_KY_NGHIEN_CUU.md` và nh�
 4. Phân biệt kết quả đọc từ báo cáo cũ, kết quả trực tiếp quan sát và công việc dự kiến. Kế hoạch làm video, deploy hoặc sửa auth không được ghi là đã hoàn thành. Không bịa số liệu, ngày buổi nghiên cứu, khảo sát, chữ ký hay xác nhận của giáo viên. Không ép nhật ký thành 15 buổi thực tế từ 15 hạng mục biên tập.
 5. Mỗi minh chứng có mã trong `evidence.json`, đường dẫn tương đối từ workspace, thời điểm đối chiếu và SHA-256. Lưu log/ảnh/tài liệu mới trong thư mục minh chứng phù hợp; khi cần giữ lịch sử, tạo bản riêng theo ID phiên. Không ghi secret, token, mật khẩu hoặc dữ liệu cá nhân thật vào nhật ký hay bản xuất chia sẻ. Không ghi đè log cũ.
 6. Với nguồn đã thay đổi, giữ bản ghi/hash cũ và thêm mã minh chứng mới. Không sửa hash cũ để giả rằng nội dung mới là minh chứng lịch sử. Link Drive chưa có thì ghi chưa cung cấp, không tạo link giả.
-7. Chạy `scripts/export_research_journal.py` bằng Python có `lxml` để đồng bộ `NHAT_KY_NGHIEN_CUU.md` và `NHAT_KY_NGHIEN_CUU_ADAPTIVE_ENGLISH.docx`. Script dùng bản mẫu giữ tại `docs/research-journal/qa/reference.docx`; không sửa bản mẫu. Chạy `--check` sau xuất để kiểm tra đồng bộ, XML, nguồn và tính toàn vẹn của mẫu.
+7. Chạy `scripts/journal/export_research_journal.py` bằng Python có `lxml` để đồng bộ `NHAT_KY_NGHIEN_CUU.md` và `NHAT_KY_NGHIEN_CUU_ADAPTIVE_ENGLISH.docx`. Script dùng bản mẫu giữ tại `docs/research-journal/qa/reference.docx`; không sửa bản mẫu. Chạy `--check` sau xuất để kiểm tra đồng bộ, XML, nguồn và tính toàn vẹn của mẫu.
 8. Khi sửa nội dung Word, render lại và kiểm tra tất cả trang nếu có công cụ. Nếu không có renderer, vẫn lưu nguồn và bản Word nhưng báo rõ chưa kiểm tra phân trang trực quan; không tuyên bố bố cục đã được nghiệm thu.
 9. Thêm tóm tắt ngắn, đường dẫn entry và minh chứng vào cuối `docs/WORKLOG.md`; giữ lịch sử cũ. Nếu tài liệu cũ mâu thuẫn log gốc, ghi đính chính mới, không âm thầm xóa dấu vết.
 10. Trước khi kết thúc, xác nhận entry phản ánh đúng phạm vi vừa làm và các bản xuất khớp dữ liệu chuẩn. Báo người dùng đường dẫn nhật ký, giới hạn còn lại và việc kiểm thử thực sự đã thực hiện.

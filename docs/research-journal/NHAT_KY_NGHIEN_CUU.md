@@ -6,6 +6,222 @@ Nhật ký ghi quá trình nghiên cứu và phát triển nền tảng Adaptive
 
 **Thư mục minh chứng trực tuyến:** Chưa cung cấp link; minh chứng hiện lưu trong workspace.
 
+## EN-20261204-05 Giữ một gói hồ sơ mới duy nhất trên ổ D
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 04/12/2026. **Trạng thái:** Đã xóa thư mục bung ra trùng nội dung và giữ lại một tệp ZIP duy nhất; gói ZIP đã được kiểm tra toàn vẹn và đối chiếu đủ nội dung trước khi xóa bản sao..
+
+**Giai đoạn:** Dọn đầu ra hồ sơ KHKT. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Chủ dự án yêu cầu chỉ giữ một bộ hồ sơ mới. Codex xác minh gói ZIP và xóa thư mục trùng trong D:/adavative english/Adaptive-English.
+
+### 1 Mục tiêu cụ thể
+
+Để lại đúng một đầu ra hồ sơ mới theo các mẫu vừa cung cấp, không giữ thư mục và ZIP trùng nhau.
+
+### 2 Dụng cụ và thiết bị
+
+PowerShell trên Windows; Python zipfile/hashlib; thư mục dự án D:/adavative english/Adaptive-English.
+
+### 3 Tiến trình và quan sát
+
+So sánh từng tệp trong thư mục hồ sơ với nội dung tương ứng trong ZIP; xác nhận 17/17 tệp khớp byte-for-byte và ZIP testzip không lỗi. Xóa thư mục bung ra đã xác minh, giữ ZIP.
+
+### 4 Dữ liệu và kết quả
+
+Thư mục bung ra đã xóa; duy nhất tệp ZIP Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027.zip còn trong nhóm đầu ra. SHA-256 271f16c6b072502fcd6654dfbf9dd1e54eb8c17cf8e9fecf297dfca543f2f447.
+
+### 5 Sai sót và bài học
+
+Một tệp ZIP giúp tránh hai bản đầu ra trùng nội dung; giữ nguyên hash lịch sử dù các đường dẫn tệp bung ra không còn tồn tại.
+
+### 6 Kế hoạch tiếp theo
+
+Bổ sung dữ liệu học sinh/trường/người hướng dẫn, xác minh đóng góp học sinh, phê duyệt và chữ ký vào gói duy nhất sau khi có thông tin thật.
+
+**Minh chứng:** MB495.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261204-04 Xóa các bộ báo cáo Adaptive English cũ, giữ bộ theo mẫu Cà Mau
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 04/12/2026. **Trạng thái:** Đã xóa hai bộ hồ sơ cũ và ZIP cũ theo yêu cầu; bộ mới theo mẫu Cà Mau và ZIP mới còn nguyên..
+
+**Giai đoạn:** Dọn bộ hồ sơ dự thi trên ổ D. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Chủ dự án yêu cầu xóa báo cáo cũ và chỉ giữ bộ mới. Codex thực hiện thao tác xóa trong D:/adavative english/Adaptive-English.
+
+### 1 Mục tiêu cụ thể
+
+Dọn các bản hồ sơ đã bị thay thế để người dùng chỉ thấy bộ hồ sơ mới theo mẫu Cà Mau trong thư mục dự án trên ổ D.
+
+### 2 Dụng cụ và thiết bị
+
+PowerShell trên Windows; thư mục dự án D:/adavative english/Adaptive-English.
+
+### 3 Tiến trình và quan sát
+
+Liệt kê tên và vị trí các bộ cũ/mới; xác minh đường dẫn đích nằm trong thư mục dự án và bộ mới tồn tại; xóa các thư mục Bo-ho-so_Adaptive-English_DU-THAO, Bo-ho-so_Adaptive-English_BAN-SUA và ZIP Bo-ho-so_Adaptive-English_DU-THAO.zip. Giữ nguyên bộ mới, mã nguồn, nhật ký và các mẫu gốc trong bộ mới. Ghi nhận các đường dẫn đã xóa trong minh chứng, không xóa hash lịch sử.
+
+### 4 Dữ liệu và kết quả
+
+Ba đường dẫn cũ đã biến mất; thư mục và ZIP Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027 còn tồn tại. Nhật ký và WORKLOG được cập nhật.
+
+### 5 Sai sót và bài học
+
+Các minh chứng lịch sử phải được giữ nguyên dù tệp nguồn đã bị dọn; không sửa hash cũ.
+
+### 6 Kế hoạch tiếp theo
+
+Tiếp tục hoàn thiện thông tin học sinh/trường/người hướng dẫn, nhật ký, phê duyệt và chữ ký trong bộ hồ sơ mới sau khi được cung cấp/xác nhận bằng dữ liệu thật.
+
+**Minh chứng:** MB494.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261204-03 Đối chiếu hồ sơ Adaptive English với Phụ lục I–VI và quy định KHKT Cà Mau
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 04/12/2026. **Trạng thái:** Đã tạo bộ làm việc theo mẫu gồm IIIa, IIIb và khai báo AI dự thảo; I, II, IV, V, VI gốc được giữ nguyên để nhóm bổ sung thông tin thật. Chưa sẵn sàng ký/nộp..
+
+**Giai đoạn:** Rà soát và lập hồ sơ dự thi theo mẫu chính thức. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Chủ dự án yêu cầu hoàn thiện theo đúng mẫu và quy định. Codex (GPT-6) rà soát tài liệu, sao chép mẫu nguyên trạng và soạn các bản dự thảo. Học sinh, giáo viên, trường, giờ và địa điểm chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Chuẩn bị bộ hồ sơ làm việc theo Phụ lục I–VI của bộ KHKT Cà Mau do chủ dự án cung cấp, không bịa thông tin cá nhân, hoạt động nghiên cứu, phê duyệt, chữ ký hoặc kết quả người dùng.
+
+### 2 Dụng cụ và thiết bị
+
+Tệp tại D:/CV 8069 Cuoc thi KHKT; repository Adaptive-English; Python 3.14, python-docx, PyMuPDF để đọc biểu mẫu và soạn DOCX.
+
+### 3 Tiến trình và quan sát
+
+Đọc AGENTS.md, nhật ký nghiên cứu, WORKLOG, các bản hồ sơ BAN-SUA và các mẫu I–VI; trích nội dung mẫu IIIa, IV, V, VI; đối chiếu Thông tư 84/2026/TT-BGDĐT và hướng dẫn địa phương. Sao chép nguyên trạng 12 tệp mẫu/căn cứ vào Mau-goc. Soạn IIIa ẩn danh, IIIb 269 chữ và VI dự thảo từ log có sẵn. Không sửa mẫu ký số, không điền danh tính/chữ ký và không thu thập dữ liệu người tham gia.
+
+### 4 Dữ liệu và kết quả
+
+Tạo thư mục hồ sơ làm việc, 2 báo cáo dự thảo, khai báo AI dự thảo, hướng dẫn tình trạng và 12 bản mẫu/căn cứ nguyên trạng cùng tệp ZIP. Ba DOCX mở lại được; tóm tắt IIIb 269 chữ; IIIa có đủ bốn phần, không có URL/danh tính, A4 và lề 3/2/2/2 cm. Mã xuất nhật ký và --check đều PASS; các cảnh báo nguồn cũ được giữ lại. Không chạy bộ kiểm thử sản phẩm hoặc thử nghiệm người dùng. Word/LibreOffice renderer không sẵn có; phân trang trực quan chưa xác minh.
+
+### 5 Sai sót và bài học
+
+Lĩnh vực dự thi phải chốt theo danh mục mới của Thông tư 84, không dùng nhãn cũ Phần mềm hệ thống. Nhật ký ghi nhận AI tham gia đáng kể vào mã nguồn và hồ sơ; chưa xác nhận học sinh trực tiếp thiết kế nghiên cứu, xây dựng/kiểm tra nguyên mẫu và tự kết luận. Nhật ký kỹ thuật của AI không thay thế nhật ký học sinh; không hồi tố dữ liệu, chữ ký hoặc phiếu đồng ý.
+
+### 6 Kế hoạch tiếp theo
+
+Học sinh/nhóm xác nhận tính nguyên gốc và phần việc cốt lõi do chính mình thực hiện; giáo viên xác nhận trường, lĩnh vực, người hướng dẫn, kế hoạch và an toàn; hoàn thiện nhật ký từ ghi chép gốc, khai báo prompt/đầu ra AI trung thực, biểu mẫu I/II/IV/V/VI. Nếu thử nghiệm với người, xin phê duyệt và đồng ý trước. Học sinh tự đối chiếu và chịu trách nhiệm nội dung báo cáo.
+
+**Minh chứng:** MB476, MB477, MB478, MB479, MB480, MB481, MB482, MB483, MB484, MB485, MB486, MB487, MB488, MB489, MB490, MB491, MB492, MB493.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261204-02 Định dạng lại bộ hồ sơ Adaptive English theo bộ mẫu BAN-NHA
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 04/12/2026. **Trạng thái:** Hoàn thành định dạng; vẫn còn thiếu thông tin học sinh/trường/người hướng dẫn, chữ ký và dữ liệu thử nghiệm người dùng..
+
+**Giai đoạn:** Hoàn thiện hồ sơ dự thi. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Chủ dự án gửi 6 tệp mẫu BAN-NHA và yêu cầu làm đúng theo mẫu; Claude (Anthropic, Claude Opus 5.5) dựng lại tài liệu. Học sinh, giáo viên, giờ và địa điểm chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Đưa 7 tài liệu và phụ lục về đúng định dạng, bố cục mục và bảng của bộ mẫu.
+
+### 2 Dụng cụ và thiết bị
+
+6 tệp mẫu BAN-NHA (01–06); python-docx 1.2.0 dùng chính tệp mẫu làm khuôn; LibreOffice để render PDF.
+
+### 3 Tiến trình và quan sát
+
+Đọc 6 mẫu: khổ Letter, lề 3/2/2/2 cm, Times New Roman 13, Heading 1 cỡ 14 và Heading 2 cỡ 13 màu xanh, bảng Table Grid với hàng tiêu đề nền E7EFEA. Dựng tài liệu trên tệp mẫu (xóa nội dung, giữ style và cài đặt trang), điền nội dung đã đối chiếu ở EN-20261204-01 vào đúng mục của từng mẫu; định dạng 07 và 09 cùng khuôn. Render PDF, sửa độ rộng cột (tblGrid), chặn tách dòng bảng, nới cột ngày ở nhật ký; xem lại các trang.
+
+### 4 Dữ liệu và kết quả
+
+Báo cáo 01: 6 trang, ngắt trang sau bìa như mẫu; 02: 1; 03: 2; 04: 2; 05: 2; 06: 2; 07: 2; 09 Phụ lục: 10 trang. Đề mục giữ theo mẫu, riêng mục 2.2 đặt là "Các phân hệ của sản phẩm". Tệp zip phụ lục cập nhật bản 09 mới, kiểm tra zip không lỗi.
+
+### 5 Sai sót và bài học
+
+Dùng chính tệp mẫu làm khuôn giữ được style; độ rộng cột phải đặt cả ở tblGrid thì LibreOffice mới hiển thị đúng.
+
+### 6 Kế hoạch tiếp theo
+
+Nhóm điền thông tin có căn cứ, tự viết lại nội dung theo quy định về AI, chuyển sang biểu mẫu chính thức và ký thật.
+
+**Minh chứng:** MB467, MB468, MB469, MB470, MB471, MB472, MB473, MB474, MB475.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261204-01 Biên tập lại bộ hồ sơ Adaptive English, đối chiếu với mã nguồn và chụp màn hình phụ lục
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 04/12/2026. **Trạng thái:** Một phần: đã có bản sửa 7 tài liệu, poster và 7 ảnh phụ lục; còn thiếu thông tin học sinh/trường/người hướng dẫn, chữ ký, dữ liệu thử nghiệm người dùng..
+
+**Giai đoạn:** Hoàn thiện hồ sơ dự thi. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Chủ dự án yêu cầu qua chat; Claude (Anthropic, Claude Opus 5.5) rà soát, viết lại hồ sơ, chạy thử và chụp ảnh. Học sinh, giáo viên, giờ và địa điểm chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Viết lại bộ hồ sơ dự thảo cho chặt chẽ, khớp mã nguồn; bổ sung ảnh chụp các chức năng chính cho phụ lục báo cáo.
+
+### 2 Dụng cụ và thiết bị
+
+Bản clone GitHub commit 60b5447 trong sandbox đám mây; Node v22.23.5; Next.js 14.2.35; Prisma 5.21.1 dùng @prisma/client/wasm + @prisma/adapter-libsql 5.21.1 (chỉ trong bản clone tạm); Chrome headless qua puppeteer-core; docx (npm), LibreOffice để render.
+
+### 3 Tiến trình và quan sát
+
+Đọc 7 DOCX dự thảo, journal.json, docs/release, PRODUCT-SPEC và mã nguồn. Viết lại hồ sơ vào Bo-ho-so_Adaptive-English_BAN-SUA, render PDF xem từng trang. Rà lần 2 đối chiếu khẳng định với mã. Chạy thử: sandbox chặn binaries.prisma.sh nên dùng engine WASM; tạo SQLite mới theo lược đồ repo (không chép dữ liệu), 2 tài khoản thử; next build, next start; học sinh thử làm hết bài đầu vào 37 bước (chọn A, Viết 39 từ, bỏ Nói); giáo viên thử tạo lớp, giao bài Writing; học sinh vào lớp và nộp; chụp 7 màn hình 1366x860.
+
+### 4 Dữ liệu và kết quả
+
+next build exit 0; GET / 200; login 200; placement hoàn tất, kết quả A1 (dữ liệu thử); tạo lớp, giao bài, vào lớp, nộp bài đều success. Rà soát phát hiện hồ sơ trước ghi sai: trọng số gợi ý 100/70/40/0% không có trong mã (mã chỉ tính independentRate); học liệu không chỉ Unit 1 (48 ready: lớp 6:11, 7:15, 8:5, 9:5, B1:5, giữa kỳ:7); điểm AI chỉ chờ duyệt với bài giao; OTP chỉ cho đăng ký. Đã sửa trong bản BAN-SUA. Báo cáo 01 dài 12 trang có 7 hình. Phát hiện lỗi: src/app/student/home/page.tsx dòng 38 viết cứng tên Minh Triết, chưa sửa.
+
+### 5 Sai sót và bài học
+
+Tài liệu đặc tả có mục CONFIRMED không có trong mã; hồ sơ phải đối chiếu mã trước khi khẳng định. Ảnh chụp từ bản chạy thử không thay thế kiểm tra bản trực tuyến. Hồ sơ do AI soạn: theo hướng dẫn AI của một số Sở năm 2026–2027, học sinh cần tự viết lại nội dung trước khi nộp.
+
+### 6 Kế hoạch tiếp theo
+
+Nhóm điền thông tin có căn cứ, tự viết lại hồ sơ theo quy định về AI, sửa lời chào viết cứng, kiểm tra trọn luồng trên https://adaptive-english.onrender.com, chuyển sang biểu mẫu chính thức và ký thật.
+
+**Minh chứng:** MB451, MB452, MB453, MB454, MB455, MB456, MB457, MB458, MB459, MB460, MB461, MB462, MB463, MB464, MB465, MB466.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261203-06 Lập bộ hồ sơ dự thảo cho dự án Adaptive English theo bố cục mẫu BAN-NHA
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 03/12/2026. **Trạng thái:** Đã tạo 7 tài liệu Word, poster HTML và hướng dẫn. Kiểm tra cấu trúc/nội dung; các thông tin không có nguồn được để trống. Tài liệu chưa được render/duyệt theo mẫu chính thức..
+
+**Giai đoạn:** Tổng hợp hồ sơ dự án từ repo và mẫu được cung cấp. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Codex tổng hợp tài liệu trong phiên làm việc theo yêu cầu của chủ dự án. Học sinh, người hướng dẫn, trường, giờ và địa điểm chưa được cung cấp.
+
+### 1 Mục tiêu cụ thể
+
+Tạo bộ hồ sơ dự án tiếng Anh theo bố cục bộ hồ sơ mẫu, không bịa thông tin còn thiếu.
+
+### 2 Dụng cụ và thiết bị
+
+Repository Adaptive-English; mẫu hồ sơ tại D:/ban-nha/ho-so-du-thi/Bo-ho-so_BAN-NHA_Dong-Giang; Python 3.14, python-docx.
+
+### 3 Tiến trình và quan sát
+
+Đọc mẫu và rà soát nguồn repo, README, journal.json, evidence.json và WORKLOG. Soạn 7 DOCX, poster HTML và hướng dẫn. Mở lại DOCX bằng python-docx, quét tên dự án mẫu, xác nhận poster/hướng dẫn tồn tại; rà soát từng nhận định kỹ thuật theo nhật ký nguồn.
+
+### 4 Dữ liệu và kết quả
+
+Tạo 9 tệp trong Bo-ho-so_Adaptive-English_DU-THAO. Không còn tên BẢN NHÀ/Đông Giang trong nội dung DOCX. Để trống trường, năm học, học sinh, người hướng dẫn, nhóm, cuộc thi, chữ ký, phê duyệt, khảo sát và số liệu hiệu quả vì không có nguồn xác nhận. Các kết quả production chỉ nêu smoke checks được ghi ở EN-20261203-05; không khẳng định full E2E hoặc hiệu quả học tập. Phân trang Word chưa được xác minh trực quan do không có renderer.
+
+### 5 Sai sót và bài học
+
+Bộ mẫu giúp giữ bố cục đồng nhất nhưng không phải biểu mẫu chính thức cho dự án English. Mốc nhật ký repo không chứng minh học sinh đã thực hiện buổi nghiên cứu. Cần nhóm rà soát nội dung, lịch sử AI và biểu mẫu cuộc thi trước khi ký/nộp.
+
+### 6 Kế hoạch tiếp theo
+
+Nhóm bổ sung thông tin có căn cứ; giáo viên rà soát rủi ro/phương pháp; chuyển nội dung sang biểu mẫu chính thức và render kiểm tra trước khi ký/nộp.
+
+**Minh chứng:** MB441, MB442, MB443, MB444, MB445, MB446, MB447, MB448, MB449, MB450.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
 ## EN-20261203-05 Kết nối PostgreSQL Supabase với ứng dụng Adaptive English trên Render
 
 **Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 03/12/2026. **Trạng thái:** Đã kết nối Prisma tới Supabase qua đúng session pooler aws-1; deploy Render live; truy vấn đăng nhập thử trả 401 như kỳ vọng. Chưa thử đăng ký/ghi dữ liệu tài khoản thật và chưa nhập dữ liệu SQLite cũ..
@@ -3714,10 +3930,380 @@ Khi chuyển production: tạo/kết nối PostgreSQL, chốt migration/import a
 
 Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
 
+## EN-20261204-06 Hoàn thiện cấu trúc hồ sơ và mở rộng báo cáo IIIa theo mẫu
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 04/12/2026. **Trạng thái:** Đã đóng gói một ZIP cuối duy nhất; CRC PASS. IIIa có bố cục 15 phần trang với ngắt trang tường minh; chưa xác minh phân trang trực quan trong Word. Các biểu mẫu còn thông tin thật/chữ ký cần bổ sung..
+
+**Giai đoạn:** Biên tập hồ sơ cuộc thi KHKT năm học 2026–2027. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Codex thực hiện biên tập và đóng gói theo yêu cầu chủ dự án. Học sinh, giáo viên hướng dẫn và người xác nhận chưa cung cấp thông tin trong hồ sơ. Không tự ghi tên hoặc chữ ký.
+
+### 1 Mục tiêu cụ thể
+
+Làm rõ các phụ lục còn lại ở cấp dễ thấy trong gói duy nhất và mở rộng Phụ lục IIIa thành báo cáo có cấu trúc mục tiêu 15 trang, bám mẫu và chỉ dùng bằng chứng có sẵn.
+
+### 2 Dụng cụ và thiết bị
+
+Windows PowerShell; Python 3.14; python-docx; lxml; ZIP nguồn hồ sơ tại dự án; 7 ảnh demo trong EN-20261204-01; mẫu và văn bản chủ dự án đã cung cấp.
+
+### 3 Tiến trình và quan sát
+
+Đọc AGENTS.md, trạng thái gói ZIP, mục xác minh ảnh và dữ liệu journal. Kiểm tra trực quan ảnh chụp demo. Tạo IIIa với A4, lề 3/2/2/2 cm, Times New Roman 13, 14 ngắt trang tường minh; đưa 7 ảnh có chú thích và bảng kết quả kỹ thuật, nêu rõ thiếu nghiên cứu người học và đóng góp học sinh chưa xác minh. Đưa biểu mẫu I, II, IV, V, VI lên cấp thư mục hồ sơ; giữ bản gốc, văn bản căn cứ, IIIb và dự thảo khai báo AI; thêm danh mục/trạng thái. Kiểm tra CRC và tên các tệp bắt buộc. Không chạy kiểm thử phần mềm, không tạo số liệu/khảo sát/chữ ký, không sửa tệp nguồn.
+
+### 4 Dữ liệu và kết quả
+
+Tạo gói duy nhất Ho-so_Adaptive-English_2026-2027_FINAL.zip; SHA-256 8b199a8d12dc8cfde5500d6a1de5f2f4d309cc1147055f0d862e2f709aa05000; ZIP CRC PASS; 17 tệp. Có đủ I, II, IIIa, IIIb, IV, V, VI và các văn bản căn cứ/ảnh demo. IIIa có 14 page-break XML tường minh (15 phần tính cả bìa); chưa thể xác nhận số trang Word hiển thị vì không có renderer trong môi trường này. Ảnh dùng tài khoản demo; không chứng minh hiệu quả học tập hoặc AI/micro thật.
+
+### 5 Sai sót và bài học
+
+Người dùng cần thấy các phụ lục ngay khi mở gói. Mẫu gốc có thể giữ nguyên, nhưng nội dung chưa biết phải được ghi trạng thái chờ bổ sung. Ngắt trang XML không thay thế việc render và kiểm tra phân trang trong Word.
+
+### 6 Kế hoạch tiếp theo
+
+Nhóm học sinh và giáo viên xác minh phần đóng góp cốt lõi, trường/lĩnh vực/thời gian, dữ liệu nghiên cứu và các mục cần ký. Mở IIIa trong Word để kiểm tra đúng 15 trang và điều chỉnh nếu có tràn trang; hoàn thiện biểu mẫu bằng dữ liệu thật, ký/phê duyệt thực tế.
+
+**Minh chứng:** MB496, MB497.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261204-07 Đính chính gói cuối: bổ sung mẫu III và văn bản căn cứ
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 04/12/2026. **Trạng thái:** Đã bổ sung 7 nguồn căn cứ còn thiếu vào gói cuối, kiểm tra CRC PASS; ZIP trước được thay thế. Phân trang IIIa vẫn chưa xác minh trực quan..
+
+**Giai đoạn:** Rà soát tính đầy đủ của hồ sơ KHKT. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Codex thực hiện đối chiếu và đóng gói theo yêu cầu chủ dự án. Người dùng cung cấp nguồn; học sinh/giáo viên chưa xác nhận thông tin hồ sơ.
+
+### 1 Mục tiêu cụ thể
+
+Đảm bảo gói cuối chứa đủ các phụ lục và văn bản hướng dẫn/căn cứ đã cung cấp, sau khi rà soát phát hiện thiếu thư mục Can-cu ở bản ZIP trước.
+
+### 2 Dụng cụ và thiết bị
+
+Windows PowerShell; Python 3.14; zipfile; thư mục nguồn D:\CV 8069 Cuoc thi KHKT; ZIP cuối trước đính chính.
+
+### 3 Tiến trình và quan sát
+
+Liệt kê và xác nhận tồn tại 7 tệp nguồn: mẫu III, Thông tư 84, kế hoạch trường 137 (DOCX/PDF), khung thời gian 2670, hướng dẫn 7292 và kế hoạch 8069. Sao chép nguyên trạng vào Can-cu trong ZIP. Kiểm tra CRC, tên thành viên archive và SHA-256. Thay thế archive trước sau khi ZIP mới hợp lệ; không sửa file nguồn.
+
+### 4 Dữ liệu và kết quả
+
+ZIP cuối được cập nhật; 24 tệp; CRC PASS; SHA-256 c9847727d86ceb16ed6bb3d3bb0e28a689a5843a86a762b4eb389e99aa117e8d. Các biểu mẫu I, II, IV, V, VI ở cấp dễ thấy; mẫu III và 6 tệp căn cứ có trong Can-cu. Không chỉnh sửa mẫu nguồn. Phân trang báo cáo IIIa chưa render/kiểm tra trong Word.
+
+### 5 Sai sót và bài học
+
+Cần kiểm tra đủ thành viên archive sau mỗi bước tái cấu trúc; CRC và tên phụ lục đơn lẻ chưa chứng minh đã đóng gói đủ văn bản căn cứ.
+
+### 6 Kế hoạch tiếp theo
+
+Nhóm xác minh nội dung và đóng góp; mở IIIa bằng Word để rà đủ 15 trang; điền thông tin và ký theo thực tế.
+
+**Minh chứng:** MB498, MB499.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261204-08 Render và kiểm tra trực quan báo cáo IIIa trong Microsoft Word
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 04/12/2026. **Trạng thái:** Microsoft Word xuất đúng 15 trang; đã rà ảnh tổng hợp đủ 15 trang, không thấy trang trống hoặc nội dung cắt rõ ràng..
+
+**Giai đoạn:** Kiểm tra phân trang hồ sơ dự thi. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Codex kiểm tra tài liệu chỉ đọc. Người ký và nhóm học sinh chưa xác nhận nội dung.
+
+### 1 Mục tiêu cụ thể
+
+Xác nhận số trang thực tế và rà bố cục báo cáo IIIa theo yêu cầu 15 trang.
+
+### 2 Dụng cụ và thiết bị
+
+Microsoft Word x86 trên Windows; bản DOCX trích từ ZIP cuối; xuất PDF tạm và PyPDF để đếm trang.
+
+### 3 Tiến trình và quan sát
+
+Trích DOCX IIIa từ ZIP cuối và so byte với tệp dùng để render. Mở tài liệu trong Microsoft Word ở chế độ chỉ đọc, gọi Repaginate, đếm trang và xuất PDF. Tạo ảnh tổng hợp theo từng trang, rà trực quan đủ 15 trang. Không sửa DOCX trong Word và không thay đổi dữ liệu nội dung.
+
+### 4 Dữ liệu và kết quả
+
+Word báo 15 trang; PDF có 15 trang. Đã rà trực quan cả 15 trang; không thấy trang trống hoặc nội dung bị cắt rõ ràng. PDF kiểm chứng SHA-256 72eeb52fc42ccedd704e037a7d0e8c215ddcd82a871f10402caf6e892760e3fe.
+
+### 5 Sai sót và bài học
+
+Ngắt trang trong DOCX cần xác nhận bằng renderer thực tế; bản này hiện đạt 15 trang trong Word. Chữ ký và thông tin chưa xác nhận vẫn để trống.
+
+### 6 Kế hoạch tiếp theo
+
+Nhóm dự án đối chiếu nội dung, thông tin thật và ký trên bản cuối sau khi xác nhận.
+
+**Minh chứng:** MB500, MB501.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261204-09 Sửa văn phong và định dạng theo mẫu BTC
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 04/12/2026. **Trạng thái:** Đã biên tập, Word xác nhận IIIa 15 trang, IIIb 1 trang, VI dự thảo 2 trang; font PDF Times New Roman 13. Hồ sơ chờ xác nhận dữ liệu/người thực hiện..
+
+**Giai đoạn:** Hoàn thiện hồ sơ. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Codex biên tập theo yêu cầu chủ dự án; không gán phần việc AI cho học sinh.
+
+### 1 Mục tiêu cụ thể
+
+Viết gọn, rõ và sửa đúng quy định kiểu chữ/cỡ chữ theo Phụ lục III.
+
+### 2 Dụng cụ và thiết bị
+
+Python, python-docx, PyMuPDF, Microsoft Word COM; mẫu III người dùng cung cấp.
+
+### 3 Tiến trình và quan sát
+
+Đọc mẫu và nhật ký. Sửa văn lặp, tổ chức IIIa theo bốn mục dự án kỹ thuật, bỏ trường danh tính/chữ ký khỏi bản ẩn danh; giữ phạm vi bằng chứng và khai báo AI. Định dạng TNR 13, A4, lề 3/2/2/2, dòng đơn/đoạn 3pt. Cắt khung ảnh để loại logo, không thay ảnh gốc. Render Word và rà đủ trang; kiểm tra font PDF, lề DOCX, số từ IIIb, CRC và mẫu gốc trong ZIP.
+
+### 4 Dữ liệu và kết quả
+
+IIIa 15 trang; IIIb 1 trang và 260 từ phần tóm tắt; VI dự thảo 2 trang. Văn bản PDF Times New Roman 13. ZIP 24 tệp, CRC PASS; mẫu nguồn giữ nguyên byte. Không chạy thử phần mềm hoặc tạo số liệu nghiên cứu mới.
+
+### 5 Sai sót và bài học
+
+Bản trước dùng chữ nhỏ ở bảng và tiêu đề màu/chữ lớn nên chưa đúng yêu cầu mẫu; số trang đúng không đủ để xác nhận định dạng.
+
+### 6 Kế hoạch tiếp theo
+
+Người thực hiện xác nhận nội dung, lĩnh vực, phần đóng góp và dữ liệu thực tế; hoàn tất chữ ký ở các biểu mẫu tương ứng.
+
+**Minh chứng:** MB502, MB503, MB504, MB505, MB506.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261204-10 Viết lại báo cáo IIIa theo mẫu báo cáo đầy đủ của dự án khác
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 04/12/2026. **Trạng thái:** Hoàn thành bản dự thảo mới 15 trang trong Word, 7 bảng/7 hình; thông tin nghiên cứu học sinh còn chờ xác nhận..
+
+**Giai đoạn:** Biên soạn báo cáo KHKT. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Codex đọc mẫu, đối chiếu mã và biên soạn theo yêu cầu chủ dự án; chưa gán tác giả hoặc đóng góp cốt lõi cho học sinh.
+
+### 1 Mục tiêu cụ thể
+
+Chuyển báo cáo tóm lược thành báo cáo có giải thích phương án, kỹ thuật và quá trình thực hiện như cấu trúc tham khảo.
+
+### 2 Dụng cụ và thiết bị
+
+Mẫu Phu_luc_III_LD_v7.docx; python-docx; Microsoft Word COM; PyMuPDF; mã nguồn và nhật ký Adaptive English.
+
+### 3 Tiến trình và quan sát
+
+Đọc mẫu tham khảo, nhật ký và mã fsrs.ts, assignmentAbility.ts, skillChart.ts. Viết lại bốn phần nội dung, thêm tiêu chí, đối chiếu phương án, nguồn dữ liệu, công thức/ví dụ minh họa, quy trình sử dụng, bảng kết quả và giới hạn. Đưa ảnh demo vào phần chức năng với nguồn rõ ràng. Tạo mục lục, danh mục bảng/hình có số trang. Render Word, rà đủ 15 trang, kiểm tra font PDF/lề DOCX và CRC ZIP.
+
+### 4 Dữ liệu và kết quả
+
+IIIa 15 trang, 7 bảng, 7 hình; văn bản PDF Times New Roman 13; A4/lề 3/2/2/2 cm, dòng đơn/đoạn 3 pt. ZIP 24 tệp; các phụ lục khác giữ nguyên byte. Không chạy thử phần mềm mới, không lấy số liệu dự án mẫu. Đối chiếu phát hiện calculateFSRS dùng công thức riêng; đã ghi rõ và giữ snapshot nguồn.
+
+### 5 Sai sót và bài học
+
+Báo cáo cần giải thích cách sản phẩm xử lý và đối chiếu tiêu chí, không chỉ liệt kê tính năng. Tên thư viện hoặc chú thích nguồn không đủ chứng minh thuật toán thực sự chạy; cần đọc thân hàm.
+
+### 6 Kế hoạch tiếp theo
+
+Nhóm xác nhận lĩnh vực, đóng góp thực tế và dữ liệu nghiên cứu; hoàn thiện biểu mẫu/chữ ký trước nộp.
+
+**Minh chứng:** MB507, MB508, MB509, MB510, MB511, MB512.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261204-11 Hoàn thiện phụ lục còn lại và đóng gói FINAL duy nhất
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 04/12/2026. **Trạng thái:** Đã có đủ các phụ lục điền nội dung có căn cứ; ZIP CRC/manifest PASS. Thông tin cá nhân, đơn vị, đóng góp học sinh và phê duyệt/chữ ký chờ xác nhận theo trả lời chủ dự án..
+
+**Giai đoạn:** Tổng hợp hồ sơ KHKT. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Codex biên tập và đóng gói theo yêu cầu chủ dự án; người dùng xác nhận để dữ liệu còn thiếu ở trạng thái chờ xác nhận. Không gán phần việc cho học sinh.
+
+### 1 Mục tiêu cụ thể
+
+Bổ sung I, II, IV, V, VI ngoài IIIa/IIIb hiện có và đóng một gói cuối đầy đủ, dễ tìm.
+
+### 2 Dụng cụ và thiết bị
+
+Mẫu XLSX/DOCX/PDF đã cung cấp; openpyxl, python-docx, PyMuPDF; Microsoft Word và Excel COM chạy ẩn/chỉ đọc; Python zipfile/hashlib.
+
+### 3 Tiến trình và quan sát
+
+Đọc mẫu và nhật ký. Điền tên dự án/trạng thái trong Excel I; trạng thái số liệu đơn vị và thông tin dự án trong II; nội dung mục tiêu/rủi ro/đồng thuận dự kiến trong IV. Soạn V và VI Word theo các mục của mẫu PDF, giữ PDF nguồn; khai báo vai trò và nguồn đúng hồ sơ. Xuất PDF và rà các trang; sửa bảng II vượt lề và giữ khối ký IVd. Gom snapshot nhật ký và nguồn đối chiếu, lập manifest SHA-256. Kiểm tra đủ mục, CRC và hash toàn bộ tệp, đối chiếu mẫu gốc.
+
+### 4 Dữ liệu và kết quả
+
+Gói duy nhất có 46 tệp, SHA-256 bf8d995319de29cb211eef415dc7f03e2d2f60dd40356d22be9d6b9797c8cd90. CRC/manifest PASS; mẫu gốc khớp byte. Word: II 5 trang, IV 8 trang, V 5 trang, VI 3 trang; Excel I xem trước 1 trang; IIIa giữ 15 trang, IIIb 1 trang. Không chạy kiểm thử ứng dụng hoặc tạo số liệu người học. Snapshot nhật ký trong ZIP gồm 114 mục trước phiên đóng gói này.
+
+### 5 Sai sót và bài học
+
+Cần phân biệt bản điền nội dung với phê duyệt chính thức; các biểu mẫu do đơn vị xác nhận không thể hoàn tất bằng dữ liệu phần mềm. Chỉ mục kỹ thuật không thay nhật ký học sinh được ký.
+
+### 6 Kế hoạch tiếp theo
+
+Chờ dữ liệu cá nhân/đơn vị/lĩnh vực/thời gian và xác nhận đóng góp; nhà trường/người hướng dẫn duyệt rủi ro, hoàn thiện số liệu, chữ ký và hồ sơ áp dụng.
+
+**Minh chứng:** MB513, MB514, MB515, MB516, MB517, MB518, MB519.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261204-12 Chuyển nhập vai sang trợ lý giọng nói AI sinh câu hỏi theo tình huống
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 04/12/2026. **Trạng thái:** Một phần: mã nguồn đã sửa và qua kiểm tra kiểu; chưa thử trên trình duyệt/MWAPI thật..
+
+**Giai đoạn:** Phát triển sản phẩm. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Claude (agent) sửa mã theo yêu cầu chủ dự án. Thành viên khác: chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Thay phần nhập vai dựa trên câu có sẵn bằng hội thoại giọng nói kiểu Siri, AI tự sinh câu hỏi theo tình huống và lời người học.
+
+### 2 Dụng cụ và thiết bị
+
+Next.js 14, TypeScript 5, Web Speech API (SpeechRecognition, speechSynthesis), MWAPI/Claude qua requestMwapiJson.
+
+### 3 Tiến trình và quan sát
+
+Đọc route /api/roleplay/conversation, trang [slug], StudyChatbot. Phát hiện prompt cũ gửi kèm hội thoại mẫu và mẫu câu nên AI bám kịch bản. Viết lại prompt: chỉ dùng mô tả tình huống, vai và từ khóa; mở đầu tạo bối cảnh ngẫu nhiên; mỗi lượt phản hồi chi tiết người học nói, recast lỗi, hỏi đúng một câu mới không lặp. Tạo VoiceRoleplay với vòng TTS → tự nghe → gửi → đọc phản hồi; gắn vào bước 4 Mức 2 và bước 5.
+
+### 4 Dữ liệu và kết quả
+
+tsc --noEmit mã thoát 0. Test ai-speaking-verification 1 PASS/5 FAIL do không có server (fetch failed), không thuộc phạm vi nhập vai. API tương thích ngược với bong bóng Leaf (vẫn trả reply/question).
+
+### 5 Sai sót và bài học
+
+Đưa hội thoại mẫu vào prompt làm AI lặp câu có sẵn; cần chỉ cấp ngữ cảnh và yêu cầu sinh câu mới. Chrome có thể không bắn onend của TTS nên cần cơ chế canh trạng thái.
+
+### 6 Kế hoạch tiếp theo
+
+Chạy npm run dev với MWAPI_API_KEY, thử micro trên Chrome/Edge và Safari iOS; đo độ trễ mỗi lượt; cân nhắc streaming phản hồi.
+
+**Minh chứng:** MB520, MB521, MB522, MB523.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261209-01 Dọn workspace và rà lỗi các tính năng chính
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 09/12/2026. **Trạng thái:** Một phần: đã dọn và sửa lỗi từ điển; test e2e cần server chưa chạy; test OTP chờ quyết định..
+
+**Giai đoạn:** Bảo trì và kiểm thử. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Claude (agent) thực hiện theo yêu cầu chủ dự án. Thành viên khác: chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Xóa file/thư mục thừa và tìm lỗi còn tồn tại trong ứng dụng english-learning-platform.
+
+### 2 Dụng cụ và thiết bị
+
+Windows 11, Node v24.18.0, TypeScript, Next.js 14 build, node:test.
+
+### 3 Tiến trình và quan sát
+
+Chủ dự án chọn xóa: .git rỗng ở thư mục cha, ISC/ISCBE (đã kiểm tra đã push đủ), .next, tsbuildinfo, ảnh PNG nháp trong data/, screenshots_tester_texts/, starter-kit/, dev.db.bak*, 2 PDF SGK. Chạy tsc, next build và từng file tests/*.test.cjs; đọc nguyên nhân từng FAIL.
+
+### 4 Dữ liệu và kết quả
+
+tsc mã thoát 0; next build mã thoát 0. Phát hiện tra từ điển lỗi trên Render/local vì chỉ giải nén dictionary.db.gz khi VERCEL=1; đã sửa, daily-vocabulary 8/8 PASS. Sửa 2 test lỗi thời (notifications, lesson-engine). Sau sửa: 25 PASS, 6 FAIL (4 thiếu server localhost:3000, 2 thiếu file GỦI.docx máy cũ, 1 registration-otp do OTP đã bị bỏ ở commit 999bc29; docx-import thuộc cả hai nhóm).
+
+### 5 Sai sót và bài học
+
+Nhánh cấu hình chỉ cho Vercel làm hỏng tính năng khi chuyển sang Render. Test phụ thuộc đường dẫn máy cá nhân không tái lập được.
+
+### 6 Kế hoạch tiếp theo
+
+Chạy test e2e với server trên DB thử riêng; kiểm tra tra từ trên Render sau deploy; quyết định bật lại OTP hoặc xóa test OTP; cân nhắc gỡ prisma/dev.db khỏi git.
+
+**Minh chứng:** MB524, MB525, MB526.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261209-02 Xóa các file hồ sơ theo yêu cầu chủ dự án
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 09/12/2026. **Trạng thái:** Hoàn thành..
+
+**Giai đoạn:** Bảo trì workspace. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Claude (agent) thực hiện theo yêu cầu chủ dự án. Thành viên khác: chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Xóa toàn bộ file hồ sơ (gói ZIP, PDF phụ lục, ảnh chụp phụ lục) khỏi workspace.
+
+### 2 Dụng cụ và thiết bị
+
+Windows 11, Git Bash.
+
+### 3 Tiến trình và quan sát
+
+Tìm file theo tên Ho-so/Phu-luc và các file hồ sơ trong thư mục minh chứng EN-20261204-01, -08, -09, -10, -11; xóa 18 file; giữ biên bản văn bản.
+
+### 4 Dữ liệu và kết quả
+
+Đã xóa 18 file: 1 ZIP FINAL, 7 ảnh phụ lục, 10 PDF hồ sơ/phụ lục. File chưa commit nên không khôi phục được từ git. Không chạy kiểm thử ứng dụng.
+
+### 5 Sai sót và bài học
+
+Các mục minh chứng cũ trỏ tới file đã xóa được giữ nguyên hash, sẽ báo source missing.
+
+### 6 Kế hoạch tiếp theo
+
+Nếu cần nộp hồ sơ lại phải lập lại hoặc lấy từ bản sao khác (nếu có).
+
+**Minh chứng:** MB527.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
+## EN-20261209-03 Cấu trúc lại thư mục, mã nguồn và tài liệu dự án
+
+**Loại:** Phiên ghi nhận trực tiếp. **Ngày:** 09/12/2026. **Trạng thái:** Hoàn thành trong repo; chưa đổi Root Directory trên Render/Vercel..
+
+**Giai đoạn:** Bảo trì và tái cấu trúc. **Giờ và địa điểm:** Chưa xác nhận.
+
+**Thành viên và vai trò:** Claude (agent) thực hiện theo lựa chọn của chủ dự án. Thành viên khác: chưa xác nhận.
+
+### 1 Mục tiêu cụ thể
+
+Sắp xếp lại dự án cho dễ tìm và bảo trì: đổi tên thư mục ứng dụng, chia src/lib theo mảng, gom scripts và tài liệu theo nhóm.
+
+### 2 Dụng cụ và thiết bị
+
+Windows 11, Node v24.18.0, npm ci, Prisma 5.21.1, TypeScript, Next.js 14, Python 3.
+
+### 3 Tiến trình và quan sát
+
+Đổi english-learning-platform thành web (sao chép do thư mục bị khóa, cài lại node_modules). Chia 38 file src/lib vào 8 thư mục và cập nhật import, khóa mock test. Chia web/scripts thành build/db/content/qa/recording, scripts gốc thành journal/content/release/archive. Gom docs thành product/technical/project, tính lại link. Cập nhật README, AGENTS.md và tài liệu vận hành.
+
+### 4 Dữ liệu và kết quả
+
+tsc mã thoát 0; npm run build mã thoát 0; test 25 PASS, 6 FAIL giống phiên trước (thiếu server, thiếu GỦI.docx, test OTP). Script Python/Node qua kiểm tra cú pháp; chạy thử verify-content.cjs và check_lessons.py thành công. 30 link Markdown hỏng còn lại có từ trước hoặc trỏ tới file đã xóa theo yêu cầu.
+
+### 5 Sai sót và bài học
+
+Thư mục đang bị VS Code/tiến trình khác giữ thì không đổi tên được trên Windows; sao chép và cài lại phụ thuộc là cách thay thế. Test nạp TS thủ công phụ thuộc chuỗi import nên phải cập nhật khóa mock khi di chuyển file.
+
+### 6 Kế hoạch tiếp theo
+
+Đổi Root Directory trên Render (và Vercel nếu dùng) sang web trước khi deploy; commit thay đổi.
+
+**Minh chứng:** MB528.
+
+Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến ký: ____________________
+
 ## Danh mục minh chứng
 
 Đường dẫn tính từ thư mục gốc dự án. SHA-256 và thời điểm đối chiếu nằm trong `evidence.json`. Ngày đối chiếu không phải ngày thực hiện nghiên cứu.
 
+- **MB441**: [Bo-ho-so_Adaptive-English_DU-THAO/00_HUONG-DAN.md](../../Bo-ho-so_Adaptive-English_DU-THAO/00_HUONG-DAN.md). README/hướng dẫn nội dung và giới hạn của bộ hồ sơ.
+- **MB442**: [Bo-ho-so_Adaptive-English_DU-THAO/01_Bao-cao-ket-qua_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_DU-THAO/01_Bao-cao-ket-qua_Adaptive-English.docx). Báo cáo kết quả dự thảo, các bảng chức năng/kiểm tra/hạn chế.
+- **MB443**: [Bo-ho-so_Adaptive-English_DU-THAO/02_Bao-cao-tom-tat_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_DU-THAO/02_Bao-cao-tom-tat_Adaptive-English.docx). Báo cáo tóm tắt dự án, giới hạn dữ liệu.
+- **MB444**: [Bo-ho-so_Adaptive-English_DU-THAO/03_Ke-hoach-nghien-cuu_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_DU-THAO/03_Ke-hoach-nghien-cuu_Adaptive-English.docx). Kế hoạch nghiên cứu với trường, nhóm, mốc và phê duyệt để trống.
+- **MB445**: [Bo-ho-so_Adaptive-English_DU-THAO/04_Thong-tin-va-cam-ket_Adaptive-English_du-thao.docx](../../Bo-ho-so_Adaptive-English_DU-THAO/04_Thong-tin-va-cam-ket_Adaptive-English_du-thao.docx). Phiếu thông tin/rủi ro/cam kết dự thảo.
+- **MB446**: [Bo-ho-so_Adaptive-English_DU-THAO/05_Nhat-ky-nghien-cuu_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_DU-THAO/05_Nhat-ky-nghien-cuu_Adaptive-English.docx). Nhật ký hồi cứu các mốc nguồn repo, không xác nhận buổi học sinh.
+- **MB447**: [Bo-ho-so_Adaptive-English_DU-THAO/06_Khai-bao-AI_Adaptive-English_du-thao.docx](../../Bo-ho-so_Adaptive-English_DU-THAO/06_Khai-bao-AI_Adaptive-English_du-thao.docx). Kê khai AI dự thảo, lịch sử cũ để nhóm xác minh.
+- **MB448**: [Bo-ho-so_Adaptive-English_DU-THAO/07_Ra-soat-truoc-khi-nop_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_DU-THAO/07_Ra-soat-truoc-khi-nop_Adaptive-English.docx). Danh mục rà soát trước khi nộp.
+- **MB449**: [Bo-ho-so_Adaptive-English_DU-THAO/08_Poster_Adaptive-English_du-thao.html](../../Bo-ho-so_Adaptive-English_DU-THAO/08_Poster_Adaptive-English_du-thao.html). Poster HTML khổ A3 dự thảo, không có số liệu hiệu quả giả định.
+- **MB450**: [docs/research-journal/evidence/EN-20261203-06/verification.md](../../docs/research-journal/evidence/EN-20261203-06/verification.md). Kết quả kiểm tra cấu trúc/nội dung hồ sơ và giới hạn xác minh.
 - **MB414**: [docs/research-journal/evidence/EN-20261202-01/export-check.log](../../docs/research-journal/evidence/EN-20261202-01/export-check.log). Export/check PASS exit0: 98 mục, nội dung và gói Word khớp; phân trang Word NOT_VERIFIED; cảnh báo nguồn cũ do bản sao container không có file cũ.
 - **MB413**: [english-learning-platform/prisma/migrations/20261202230000_roleplay_practice/postgres.sql](../../english-learning-platform/prisma/migrations/20261202230000_roleplay_practice/postgres.sql). Migration PostgreSQL chưa áp dụng production.
 - **MB412**: [english-learning-platform/src/app/api/roleplay/practices/route.ts](../../english-learning-platform/src/app/api/roleplay/practices/route.ts). Route ghi lượt nhập vai và LessonAttempt speaking completion_only.
@@ -4158,7 +4744,85 @@ Học sinh ký: ____________________  Giáo viên hoặc người chứng kiến
 - **MB438**: [docs/research-journal/evidence/EN-20261203-05/pooler-check.log](../../docs/research-journal/evidence/EN-20261203-05/pooler-check.log). Prisma SELECT 1 host comparison; aws-1 succeeds while aws-0 returns tenant/user ENOTFOUND.
 - **MB439**: [docs/research-journal/evidence/EN-20261203-05/render-live.log](../../docs/research-journal/evidence/EN-20261203-05/render-live.log). Render live deployment and homepage/login smoke responses; no secret values.
 - **MB440**: [docs/research-journal/evidence/EN-20261203-05/export-check.log](../../docs/research-journal/evidence/EN-20261203-05/export-check.log). Research journal export and final --check after recording Supabase production connection; PASS, legacy source warnings preserved, visual pagination not verified.
+- **MB451**: [docs/research-journal/evidence/EN-20261204-01/verification.md](../../docs/research-journal/evidence/EN-20261204-01/verification.md). Biên bản phiên: biên tập hồ sơ, đối chiếu mã, chạy thử cục bộ engine WASM, lỗi phát hiện và giới hạn.
+- **MB452**: [docs/research-journal/evidence/EN-20261204-01/screenshot-h1.png](../../docs/research-journal/evidence/EN-20261204-01/screenshot-h1.png). Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Bài kiểm tra đầu vào – Đọc hiểu. Chỉ chứng minh nội dung hiển thị.
+- **MB453**: [docs/research-journal/evidence/EN-20261204-01/screenshot-h2.png](../../docs/research-journal/evidence/EN-20261204-01/screenshot-h2.png). Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Kết quả kiểm tra đầu vào (dữ liệu thử). Chỉ chứng minh nội dung hiển thị.
+- **MB454**: [docs/research-journal/evidence/EN-20261204-01/screenshot-h3.png](../../docs/research-journal/evidence/EN-20261204-01/screenshot-h3.png). Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Hồ sơ năng lực – radar (dữ liệu thử). Chỉ chứng minh nội dung hiển thị.
+- **MB455**: [docs/research-journal/evidence/EN-20261204-01/screenshot-h4.png](../../docs/research-journal/evidence/EN-20261204-01/screenshot-h4.png). Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Tủ từ vựng. Chỉ chứng minh nội dung hiển thị.
+- **MB456**: [docs/research-journal/evidence/EN-20261204-01/screenshot-h5.png](../../docs/research-journal/evidence/EN-20261204-01/screenshot-h5.png). Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Nhập vai Phòng Y tế nhà trường. Chỉ chứng minh nội dung hiển thị.
+- **MB457**: [docs/research-journal/evidence/EN-20261204-01/screenshot-h6.png](../../docs/research-journal/evidence/EN-20261204-01/screenshot-h6.png). Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Tổng quan giáo viên (dữ liệu thử). Chỉ chứng minh nội dung hiển thị.
+- **MB458**: [docs/research-journal/evidence/EN-20261204-01/screenshot-h7.png](../../docs/research-journal/evidence/EN-20261204-01/screenshot-h7.png). Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Giáo viên chấm bài Writing (dữ liệu thử). Chỉ chứng minh nội dung hiển thị.
+- **MB459**: [Bo-ho-so_Adaptive-English_BAN-SUA/01_Bao-cao-ket-qua_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/01_Bao-cao-ket-qua_Adaptive-English.docx). Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).
+- **MB460**: [Bo-ho-so_Adaptive-English_BAN-SUA/02_Bao-cao-tom-tat_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/02_Bao-cao-tom-tat_Adaptive-English.docx). Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).
+- **MB461**: [Bo-ho-so_Adaptive-English_BAN-SUA/03_Ke-hoach-nghien-cuu_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/03_Ke-hoach-nghien-cuu_Adaptive-English.docx). Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).
+- **MB462**: [Bo-ho-so_Adaptive-English_BAN-SUA/04_Thong-tin-va-cam-ket_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/04_Thong-tin-va-cam-ket_Adaptive-English.docx). Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).
+- **MB463**: [Bo-ho-so_Adaptive-English_BAN-SUA/05_Nhat-ky-nghien-cuu_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/05_Nhat-ky-nghien-cuu_Adaptive-English.docx). Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).
+- **MB464**: [Bo-ho-so_Adaptive-English_BAN-SUA/06_Khai-bao-AI_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/06_Khai-bao-AI_Adaptive-English.docx). Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).
+- **MB465**: [Bo-ho-so_Adaptive-English_BAN-SUA/07_Ra-soat-truoc-khi-nop_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/07_Ra-soat-truoc-khi-nop_Adaptive-English.docx). Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).
+- **MB466**: [Bo-ho-so_Adaptive-English_BAN-SUA/08_Poster_Adaptive-English.html](../../Bo-ho-so_Adaptive-English_BAN-SUA/08_Poster_Adaptive-English.html). Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).
+- **MB467**: [Bo-ho-so_Adaptive-English_BAN-SUA/01_Bao-cao-ket-qua_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/01_Bao-cao-ket-qua_Adaptive-English.docx). Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.
+- **MB468**: [Bo-ho-so_Adaptive-English_BAN-SUA/02_Bao-cao-tom-tat_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/02_Bao-cao-tom-tat_Adaptive-English.docx). Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.
+- **MB469**: [Bo-ho-so_Adaptive-English_BAN-SUA/03_Ke-hoach-nghien-cuu_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/03_Ke-hoach-nghien-cuu_Adaptive-English.docx). Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.
+- **MB470**: [Bo-ho-so_Adaptive-English_BAN-SUA/04_Thong-tin-va-cam-ket_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/04_Thong-tin-va-cam-ket_Adaptive-English.docx). Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.
+- **MB471**: [Bo-ho-so_Adaptive-English_BAN-SUA/05_Nhat-ky-nghien-cuu_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/05_Nhat-ky-nghien-cuu_Adaptive-English.docx). Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.
+- **MB472**: [Bo-ho-so_Adaptive-English_BAN-SUA/06_Khai-bao-AI_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/06_Khai-bao-AI_Adaptive-English.docx). Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.
+- **MB473**: [Bo-ho-so_Adaptive-English_BAN-SUA/07_Ra-soat-truoc-khi-nop_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/07_Ra-soat-truoc-khi-nop_Adaptive-English.docx). Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.
+- **MB474**: [Bo-ho-so_Adaptive-English_BAN-SUA/09_Phu-luc_Adaptive-English.docx](../../Bo-ho-so_Adaptive-English_BAN-SUA/09_Phu-luc_Adaptive-English.docx). Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.
+- **MB475**: [Bo-ho-so_Adaptive-English_BAN-SUA/Phu-luc_Adaptive-English.zip](../../Bo-ho-so_Adaptive-English_BAN-SUA/Phu-luc_Adaptive-English.zip). Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.
+- **MB476**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/00_TINH-TRANG-HO-SO_VA-HUONG-DAN.md](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/00_TINH-TRANG-HO-SO_VA-HUONG-DAN.md). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB477**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/03a_Phu-luc-IIIa_Bao-cao-ket-qua_DU-THAO.docx](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/03a_Phu-luc-IIIa_Bao-cao-ket-qua_DU-THAO.docx). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB478**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/03b_Phu-luc-IIIb_Tom-tat_DU-THAO.docx](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/03b_Phu-luc-IIIb_Tom-tat_DU-THAO.docx). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB479**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/06b_Phu-luc-VI_Khai-bao-CNS-AI_DU-THAO.docx](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/06b_Phu-luc-VI_Khai-bao-CNS-AI_DU-THAO.docx). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB480**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/1.Phu luc I-dang ky du thi.xlsx](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/1.Phu luc I-dang ky du thi.xlsx). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB481**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/137-Kế hoạch tổ chức Cuộc thi khoa học, kỹ thuật cấp trường năm học  2026-2027.docx](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/137-Kế hoạch tổ chức Cuộc thi khoa học, kỹ thuật cấp trường năm học  2026-2027.docx). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB482**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/137-Kế hoạch tổ chức Cuộc thi khoa học, kỹ thuật cấp trường năm học  2026-2027.pdf](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/137-Kế hoạch tổ chức Cuộc thi khoa học, kỹ thuật cấp trường năm học  2026-2027.pdf). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB483**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/2.Phu luc II-thuyet minh ve to chuc cuoc thi.docx](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/2.Phu luc II-thuyet minh ve to chuc cuoc thi.docx). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB484**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/2670-QD-UBND-ban hanh Khung thoi gian NH 2026-2027.pdf](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/2670-QD-UBND-ban hanh Khung thoi gian NH 2026-2027.pdf). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB485**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/3.Phu luc III-BCKQ thuc hien du an.signed.pdf](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/3.Phu luc III-BCKQ thuc hien du an.signed.pdf). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB486**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/4.Phu luc IV-cac phieu danh cho HS.docx](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/4.Phu luc IV-cac phieu danh cho HS.docx). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB487**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/5.Phu luc V-nhat ky nghien cuu.signed.pdf](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/5.Phu luc V-nhat ky nghien cuu.signed.pdf). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB488**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/6.Phu luc VI-phieu khai bao su dung CNS-AI.signed.pdf](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/6.Phu luc VI-phieu khai bao su dung CNS-AI.signed.pdf). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB489**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/7292_BGDDT_GDPT_signed_e112.pdf](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/7292_BGDDT_GDPT_signed_e112.pdf). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB490**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/8069-KH-SGDDT-to chuc Cuoc thi KHKT.signed.pdf](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/8069-KH-SGDDT-to chuc Cuoc thi KHKT.signed.pdf). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB491**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/84-2026-TT-BGDDT.signed-QC Cuoc thi NCKHKT.pdf](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/84-2026-TT-BGDDT.signed-QC Cuoc thi NCKHKT.pdf). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB492**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/verification.md](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/verification.md). Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.
+- **MB493**: [Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027.zip](../../Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027.zip). Gói nén hồ sơ làm việc, dự thảo và bản mẫu/căn cứ gốc.
+- **MB494**: [docs/research-journal/evidence/EN-20261204-04/removal-record.md](../../docs/research-journal/evidence/EN-20261204-04/removal-record.md). Biên bản ghi nhận các bộ hồ sơ cũ đã xóa và bộ hồ sơ mới được giữ lại; không xóa lịch sử/hash cũ.
+- **MB495**: [docs/research-journal/evidence/EN-20261204-05/single-package-record.md](../../docs/research-journal/evidence/EN-20261204-05/single-package-record.md). Ghi nhận đã xóa thư mục bung ra trùng nội dung; giữ lại một ZIP duy nhất đã được đối chiếu 17/17 tệp.
+- **MB496**: [Ho-so_Adaptive-English_2026-2027_FINAL.zip](../../Ho-so_Adaptive-English_2026-2027_FINAL.zip). Gói hồ sơ duy nhất đã thay thế bản trước; CRC PASS; có đủ mẫu phụ lục ở cấp dễ thấy và bản dự thảo IIIa 15 phần trang có ngắt trang tường minh.
+- **MB497**: [docs/research-journal/evidence/EN-20261204-06/verification.md](../../docs/research-journal/evidence/EN-20261204-06/verification.md). Kết quả tạo và kiểm tra gói, SHA-256, giới hạn xác minh phân trang và phạm vi ảnh demo.
+- **MB498**: [Ho-so_Adaptive-English_2026-2027_FINAL.zip](../../Ho-so_Adaptive-English_2026-2027_FINAL.zip). ZIP cuối duy nhất sau đính chính, bao gồm đủ mẫu Phụ lục III và các văn bản căn cứ gốc trong thư mục Can-cu; CRC PASS.
+- **MB499**: [docs/research-journal/evidence/EN-20261204-07/verification.md](../../docs/research-journal/evidence/EN-20261204-07/verification.md). Ghi nhận thiếu sót và khắc phục gói ZIP; so sánh và kiểm tra 7 tệp căn cứ nguồn.
+- **MB500**: [docs/research-journal/evidence/EN-20261204-08/03a-Word-render.pdf](../../docs/research-journal/evidence/EN-20261204-08/03a-Word-render.pdf). Bản xuất từ Microsoft Word để đếm trang và rà bố cục; khớp DOCX IIIa đã trích từ ZIP cuối.
+- **MB501**: [docs/research-journal/evidence/EN-20261204-08/verification.md](../../docs/research-journal/evidence/EN-20261204-08/verification.md). Ghi nhận thao tác Word chỉ đọc, số trang 15 và kết quả rà trực quan.
+- **MB502**: [Ho-so_Adaptive-English_2026-2027_FINAL.zip](../../Ho-so_Adaptive-English_2026-2027_FINAL.zip). Phiên biên tập văn phong và kiểm tra định dạng theo mẫu BTC; PDF Word và gói cuối.
+- **MB503**: [docs/research-journal/evidence/EN-20261204-09/verification.md](../../docs/research-journal/evidence/EN-20261204-09/verification.md). Phiên biên tập văn phong và kiểm tra định dạng theo mẫu BTC; PDF Word và gói cuối.
+- **MB504**: [docs/research-journal/evidence/EN-20261204-09/03a_Phu-luc-IIIa_Bao-cao-ket-qua_DU-THAO.pdf](../../docs/research-journal/evidence/EN-20261204-09/03a_Phu-luc-IIIa_Bao-cao-ket-qua_DU-THAO.pdf). Phiên biên tập văn phong và kiểm tra định dạng theo mẫu BTC; PDF Word và gói cuối.
+- **MB505**: [docs/research-journal/evidence/EN-20261204-09/03b_Phu-luc-IIIb_Tom-tat_DU-THAO.pdf](../../docs/research-journal/evidence/EN-20261204-09/03b_Phu-luc-IIIb_Tom-tat_DU-THAO.pdf). Phiên biên tập văn phong và kiểm tra định dạng theo mẫu BTC; PDF Word và gói cuối.
+- **MB506**: [docs/research-journal/evidence/EN-20261204-09/06b_Phu-luc-VI_Khai-bao-CNS-AI_DU-THAO.pdf](../../docs/research-journal/evidence/EN-20261204-09/06b_Phu-luc-VI_Khai-bao-CNS-AI_DU-THAO.pdf). Phiên biên tập văn phong và kiểm tra định dạng theo mẫu BTC; PDF Word và gói cuối.
+- **MB507**: [Ho-so_Adaptive-English_2026-2027_FINAL.zip](../../Ho-so_Adaptive-English_2026-2027_FINAL.zip). Báo cáo IIIa viết lại theo mẫu tham khảo, PDF kiểm chứng hoặc mã nguồn dùng đối chiếu nội dung.
+- **MB508**: [docs/research-journal/evidence/EN-20261204-10/verification.md](../../docs/research-journal/evidence/EN-20261204-10/verification.md). Báo cáo IIIa viết lại theo mẫu tham khảo, PDF kiểm chứng hoặc mã nguồn dùng đối chiếu nội dung.
+- **MB509**: [docs/research-journal/evidence/EN-20261204-10/IIIa-Word-render.pdf](../../docs/research-journal/evidence/EN-20261204-10/IIIa-Word-render.pdf). Báo cáo IIIa viết lại theo mẫu tham khảo, PDF kiểm chứng hoặc mã nguồn dùng đối chiếu nội dung.
+- **MB510**: [docs/research-journal/evidence/EN-20261204-10/fsrs.ts](../../docs/research-journal/evidence/EN-20261204-10/fsrs.ts). Báo cáo IIIa viết lại theo mẫu tham khảo, PDF kiểm chứng hoặc mã nguồn dùng đối chiếu nội dung.
+- **MB511**: [docs/research-journal/evidence/EN-20261204-10/assignmentAbility.ts](../../docs/research-journal/evidence/EN-20261204-10/assignmentAbility.ts). Báo cáo IIIa viết lại theo mẫu tham khảo, PDF kiểm chứng hoặc mã nguồn dùng đối chiếu nội dung.
+- **MB512**: [docs/research-journal/evidence/EN-20261204-10/skillChart.ts](../../docs/research-journal/evidence/EN-20261204-10/skillChart.ts). Báo cáo IIIa viết lại theo mẫu tham khảo, PDF kiểm chứng hoặc mã nguồn dùng đối chiếu nội dung.
+- **MB513**: [Ho-so_Adaptive-English_2026-2027_FINAL.zip](../../Ho-so_Adaptive-English_2026-2027_FINAL.zip). Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận.
+- **MB514**: [docs/research-journal/evidence/EN-20261204-11/verification.md](../../docs/research-journal/evidence/EN-20261204-11/verification.md). Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận.
+- **MB515**: [docs/research-journal/evidence/EN-20261204-11/01_Phu-luc-I_Dang-ky_CHO-XAC-NHAN.pdf](../../docs/research-journal/evidence/EN-20261204-11/01_Phu-luc-I_Dang-ky_CHO-XAC-NHAN.pdf). Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận.
+- **MB516**: [docs/research-journal/evidence/EN-20261204-11/02_Phu-luc-II_Thuyet-minh_CHO-XAC-NHAN.pdf](../../docs/research-journal/evidence/EN-20261204-11/02_Phu-luc-II_Thuyet-minh_CHO-XAC-NHAN.pdf). Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận.
+- **MB517**: [docs/research-journal/evidence/EN-20261204-11/04_Phu-luc-IV_Cac-phieu-HS_CHO-XAC-NHAN.pdf](../../docs/research-journal/evidence/EN-20261204-11/04_Phu-luc-IV_Cac-phieu-HS_CHO-XAC-NHAN.pdf). Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận.
+- **MB518**: [docs/research-journal/evidence/EN-20261204-11/05_Phu-luc-V_Nhat-ky_CHO-XAC-NHAN.pdf](../../docs/research-journal/evidence/EN-20261204-11/05_Phu-luc-V_Nhat-ky_CHO-XAC-NHAN.pdf). Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận.
+- **MB519**: [docs/research-journal/evidence/EN-20261204-11/06_Phu-luc-VI_Khai-bao-AI_CHO-XAC-NHAN.pdf](../../docs/research-journal/evidence/EN-20261204-11/06_Phu-luc-VI_Khai-bao-AI_CHO-XAC-NHAN.pdf). Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận.
+- **MB520**: [docs/research-journal/evidence/EN-20261204-12/verification.md](../../docs/research-journal/evidence/EN-20261204-12/verification.md). Ghi chép thay đổi và kết quả kiểm thử đã chạy cho nhập vai giọng nói AI.
+- **MB521**: [english-learning-platform/src/app/api/roleplay/conversation/route.ts](../../english-learning-platform/src/app/api/roleplay/conversation/route.ts). Mã nguồn nhập vai giọng nói AI sau phiên EN-20261204-12.
+- **MB522**: [english-learning-platform/src/components/roleplay/VoiceRoleplay.tsx](../../english-learning-platform/src/components/roleplay/VoiceRoleplay.tsx). Mã nguồn nhập vai giọng nói AI sau phiên EN-20261204-12.
+- **MB523**: [english-learning-platform/src/app/student/roleplay/[slug]/page.tsx](../../english-learning-platform/src/app/student/roleplay/[slug]/page.tsx). Mã nguồn nhập vai giọng nói AI sau phiên EN-20261204-12.
+- **MB524**: [docs/research-journal/evidence/EN-20261209-01/verification.md](../../docs/research-journal/evidence/EN-20261209-01/verification.md). Biên bản dọn workspace, lỗi đã sửa và kiểm thử phiên EN-20261209-01.
+- **MB525**: [docs/research-journal/evidence/EN-20261209-01/tests.log](../../docs/research-journal/evidence/EN-20261209-01/tests.log). Log chạy tsc và toàn bộ tests/*.test.cjs sau khi sửa (25 PASS, 6 FAIL có nguyên nhân).
+- **MB526**: [english-learning-platform/src/lib/dictionary.ts](../../english-learning-platform/src/lib/dictionary.ts). Mã nguồn từ điển sau khi sửa giải nén dictionary.db.gz trên mọi môi trường.
+- **MB527**: [docs/research-journal/evidence/EN-20261209-02/removal-record.md](../../docs/research-journal/evidence/EN-20261209-02/removal-record.md). Biên bản xóa các file hồ sơ (ZIP, PDF phụ lục, ảnh phụ lục) phiên EN-20261209-02.
+- **MB528**: [docs/research-journal/evidence/EN-20261209-03/verification.md](../../docs/research-journal/evidence/EN-20261209-03/verification.md). Biên bản cấu trúc lại dự án (web/, src/lib, scripts, docs) và kiểm thử phiên EN-20261209-03.
 
 ## Quy tắc cập nhật
 
-Cập nhật journal.json và evidence.json, chạy scripts/export_research_journal.py rồi --check. Giữ kết quả thất bại và các đính chính; không tự gán ngày hoặc chữ ký. Xem AGENTS.md ở gốc dự án.
+Cập nhật journal.json và evidence.json, chạy scripts/journal/export_research_journal.py rồi --check. Giữ kết quả thất bại và các đính chính; không tự gán ngày hoặc chữ ký. Xem AGENTS.md ở gốc dự án.

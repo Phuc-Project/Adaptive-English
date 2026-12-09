@@ -24,7 +24,7 @@
 Giải nén tệp `adaptive-english-clean-delivery.zip` hoặc sao chép thư mục dự án vào máy chủ đích:
 ```bash
 unzip adaptive-english-clean-delivery.zip -d /var/www/adaptive-english
-cd /var/www/adaptive-english/english-learning-platform
+cd /var/www/adaptive-english/web
 ```
 
 ### Bước 2: Cài đặt các gói phụ thuộc (Dependencies)
@@ -78,7 +78,7 @@ npx prisma db push
 ### Bước 5: Khởi tạo tài khoản Quản trị viên (Admin) ban đầu an toàn
 Không sử dụng tài khoản mật khẩu mặc định công khai. Sử dụng script CLI để tạo tài khoản admin đầu tiên với mật khẩu mạnh riêng:
 ```bash
-node scripts/init-admin.cjs admin@yourdomain.edu.vn "MatKhauBaoMat2026!" "Quản Trị Viên Trưởng"
+node scripts/db/init-admin.cjs admin@yourdomain.edu.vn "MatKhauBaoMat2026!" "Quản Trị Viên Trưởng"
 ```
 
 ### Bước 6: Biên dịch ứng dụng (Build)
@@ -101,7 +101,7 @@ pm2 startup
 
 1. **Sao lưu trước khi cập nhật:**
    ```bash
-   node scripts/backup.cjs
+   node scripts/db/backup.cjs
    ```
 2. **Kéo mã nguồn mới:**
    ```bash
@@ -125,18 +125,18 @@ pm2 startup
 ### 4.1. Sao lưu hệ thống (Backup)
 Hệ thống cung cấp sẵn script sao lưu toàn bộ cơ sở dữ liệu và các tệp tải lên (`docx`, `audio`):
 ```bash
-node scripts/backup.cjs
+node scripts/db/backup.cjs
 ```
 - Tệp sao lưu nén dạng `backup_adaptive_english_YYYYMMDD_HHMMSS.zip` sẽ được tạo tại thư mục `backups/`.
 - Khuyến nghị cấu hình cron job tự động sao lưu hàng ngày lúc 02:00 sáng:
   ```cron
-  0 2 * * * cd /var/www/adaptive-english/english-learning-platform && node scripts/backup.cjs /backup_storage/
+  0 2 * * * cd /var/www/adaptive-english/web && node scripts/db/backup.cjs /backup_storage/
   ```
 
 ### 4.2. Phục hồi hệ thống (Restore)
 Khi gặp sự cố hỏng hóc hoặc cần chuyển đổi máy chủ, phục hồi dữ liệu từ bản sao lưu ZIP:
 ```bash
-node scripts/restore.cjs backups/backup_adaptive_english_20261010_185406.zip
+node scripts/db/restore.cjs backups/backup_adaptive_english_20261010_185406.zip
 ```
 Script sẽ tự động:
 - Kiểm tra tính toàn vẹn qua siêu dữ liệu `manifest.json`.
@@ -155,7 +155,7 @@ Nếu một bản cập nhật phần mềm gặp lỗi nghiêm trọng sau khi 
    ```
 2. **Phục hồi lại dữ liệu CSDL từ bản sao lưu trước khi nâng cấp:**
    ```bash
-   node scripts/restore.cjs backups/<ban_backup_truoc_nang_cap>.zip
+   node scripts/db/restore.cjs backups/<ban_backup_truoc_nang_cap>.zip
    ```
 3. **Chuyển mã nguồn về commit / tag ổn định trước đó:**
    ```bash

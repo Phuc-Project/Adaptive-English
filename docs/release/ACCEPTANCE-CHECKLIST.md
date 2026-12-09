@@ -1,7 +1,7 @@
 # Bảng Kiểm Thử Nghiệm Thu Độc Lập (Acceptance Checklist)
 
 > **Dành cho**: Khách hàng, Chủ dự án và Đơn vị nghiệm thu độc lập  
-> **Ứng dụng**: Adaptive English (`english-learning-platform`)  
+> **Ứng dụng**: Adaptive English (`web`)  
 > **Hướng dẫn**: Đơn vị nghiệm thu có thể tự thực hiện từng bước kiểm thử dưới đây trên trình duyệt web và đối chiếu kết quả mong đợi.
 
 ---
@@ -27,7 +27,7 @@
 | **15** | **Cách Ly Chéo Lớp Học** | Giáo viên B cố tình nhập URL xem lớp học của Giáo viên A | Hệ thống chặn truy cập với mã `403 Forbidden`. Không làm lộ học sinh và bài tập lớp khác. | [ ] ĐẠT |
 | **16** | **Dashboard Admin Dữ Liệu Thật** | Đăng nhập Admin, vào `/admin` và `/admin/users` | Các con số thống kê lấy từ cơ sở dữ liệu thực. Tìm kiếm người dùng hoạt động chính xác. Có hộp thoại xác nhận khi khóa tài khoản. | [ ] ĐẠT |
 | **17** | **Giao Diện Đáp Ứng Đa Thiết Bị** | Bật F12 Responsive Mode kiểm tra các kích thước 390px (Mobile), 768px (Tablet), 1440px (Desktop) | Không có hiện tượng tràn thanh cuộn ngang (`overflow: scroll`). Form và nút bấm hiển thị cân đối, dễ thao tác. | [ ] ĐẠT |
-| **18** | **Quy Trình Sao Lưu & Phục Hồi** | Chạy `node scripts/backup.cjs` và phục hồi thử bằng `node scripts/restore.cjs` | Tạo gói ZIP hoàn chỉnh gồm database SQLite và file uploads. Phục hồi nguyên vẹn tài khoản, lớp học, bài nộp và hình ảnh. | [ ] ĐẠT |
+| **18** | **Quy Trình Sao Lưu & Phục Hồi** | Chạy `node scripts/db/backup.cjs` và phục hồi thử bằng `node scripts/db/restore.cjs` | Tạo gói ZIP hoàn chỉnh gồm database SQLite và file uploads. Phục hồi nguyên vẹn tài khoản, lớp học, bài nộp và hình ảnh. | [ ] ĐẠT |
 
 ---
 

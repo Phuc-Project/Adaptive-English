@@ -9,7 +9,7 @@ __pycache__/
 venv/
 
 # Content pipeline raw and bulky media data
-# (Raw responses and audio media can be reproduced via scripts/content_pipeline/crawl.py)
+# (Raw responses and audio media can be reproduced via scripts/content/pipeline/crawl.py)
 data/raw/*
 !data/raw/.gitkeep
 data/media/*.mp3

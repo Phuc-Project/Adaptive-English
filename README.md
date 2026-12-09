@@ -6,18 +6,49 @@ Nền tảng học tiếng Anh thích ứng thông minh (Adaptive Learning Platf
 
 ## 1. Cấu Trúc Dự Án
 
-- `english-learning-platform/`: Ứng dụng web chính phát triển trên **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, **Prisma ORM**, **SQLite**.
-- `docs/release/`: Bộ hồ sơ nghiệm thu, tài liệu vận hành và bàn giao chính thức:
-  - `01-auth-security.md`: Báo cáo củng cố xác thực, phiên ngẫu nhiên băm SHA-256 và RBAC.
-  - `02-user-journeys.md`: Báo cáo nghiệm thu trọn luồng hành trình học sinh, giáo viên, admin.
-  - `03-ai-content.md`: Báo cáo kiểm kê học liệu (48 bài ready, 6 bài tạm khóa), AI Socratic Tutor, audio và import DOCX.
-  - `04-account-ux.md`: Báo cáo hoàn thiện khôi phục mật khẩu thật và rà soát giao diện đáp ứng đa màn hình.
-  - `05-release-report.md`: Báo cáo tổng hợp phát hành và nghiệm thu cuối cùng.
-  - `DEPLOYMENT.md`: Hướng dẫn cài đặt, cấu hình môi trường, khởi tạo admin, sao lưu, phục hồi và rollback.
-  - `USER-GUIDE.md`: Cẩm nang sử dụng thực tế cho Học sinh, Giáo viên và Quản trị viên.
-  - `ACCEPTANCE-CHECKLIST.md`: Bảng kiểm thử độc lập dành cho khách hàng/chủ dự án tự nghiệm thu.
-- `docs/research-journal/`: Nhật ký nghiên cứu khoa học, nguồn chuẩn `journal.json`, `evidence.json`, script xuất bản `scripts/export_research_journal.py` đồng bộ sang Markdown và Word.
-- `scripts/`: Kịch bản kiểm thử tự động, sao lưu phục hồi, trích xuất dữ liệu và đồng bộ nhật ký.
+```
+Adaptive-English/
+├── web/                      Ứng dụng Next.js 14 (App Router, TypeScript, Tailwind, Prisma)
+│   ├── src/
+│   │   ├── app/              Trang và API route (student, teacher, admin, api/…)
+│   │   ├── components/       Thành phần giao diện (ui, exercise, roleplay, dev)
+│   │   └── lib/              Logic nghiệp vụ, chia theo mảng:
+│   │       ├── ai/           aiEngine, Leaf (knowledge/memory/retrieval), studyChat, chatSafety
+│   │       ├── assignments/  giao bài, chấm, độ khó, đính kèm, roster, nguồn giáo viên
+│   │       ├── audio/        lưu trữ và tải lên âm thanh
+│   │       ├── auth/         phiên đăng nhập, cookie, OTP đăng ký
+│   │       ├── documents/    nhập DOCX/PDF
+│   │       ├── hooks/        React hooks dùng chung
+│   │       ├── learning/     bài học, placement, biểu đồ kỹ năng, dữ liệu mẫu
+│   │       ├── roleplay/     tình huống nhập vai
+│   │       ├── vocabulary/   từ điển, FSRS, từ vựng hằng ngày
+│   │       └── prisma.ts, store.tsx, notifications.ts
+│   ├── prisma/               schema, migrations, seed
+│   ├── public/               audio, ảnh tĩnh
+│   ├── tests/                *.test.cjs (node:test), *.browser.cjs (Puppeteer)
+│   └── scripts/
+│       ├── build/            build-auto, build-vercel, start-local, create-clean-archive
+│       ├── db/               init-admin, backup, restore, kiểm tra/sửa DB production
+│       ├── content/          inject/audit học liệu, inventory, verify-content
+│       ├── qa/               kiểm thử hành trình, RBAC, reset mật khẩu, responsive, test-apis
+│       └── recording/        quay video hướng dẫn
+├── data/                     Học liệu: catalog, normalized, pages, media, dictionary.db.gz
+├── scripts/                  Công cụ cấp workspace (Python/Node)
+│   ├── journal/              export_research_journal.py (đồng bộ nhật ký Markdown/Word)
+│   ├── content/              pipeline thu thập/chuẩn hóa học liệu, sinh audio, curriculum
+│   ├── release/              chuẩn bị bản phát hành Vercel, kiểm tra dev annotator
+│   └── archive/              script dùng một lần đã chạy trong quá khứ (giữ để tra cứu)
+└── docs/
+    ├── product/              đặc tả sản phẩm, specs/ (00–29), diagrams/, UI, CHANGELOG
+    ├── technical/            từ điển, OTP, Leaf AI, lưu trữ audio, import DOCX, content pipeline
+    ├── release/              hồ sơ nghiệm thu, DEPLOYMENT, USER-GUIDE, ACCEPTANCE-CHECKLIST
+    ├── project/              audit, gói minh chứng, kinh nghiệm làm việc
+    ├── research-journal/     nhật ký nghiên cứu (journal.json, evidence.json, bản xuất)
+    ├── verification-logs/    log kiểm chứng
+    └── WORKLOG.md            nhật ký công việc
+```
+
+Báo cáo cũ trong `docs/release/`, `docs/project/`, `WORKLOG.md` và nhật ký nghiên cứu được giữ nguyên văn, nên có thể còn nhắc đường dẫn cũ `english-learning-platform/` (đã đổi thành `web/` ngày 09/12/2026).
 
 ---
 
@@ -34,7 +65,7 @@ Nền tảng học tiếng Anh thích ứng thông minh (Adaptive Learning Platf
 
 ```bash
 # 1. Di chuyển vào thư mục ứng dụng
-cd english-learning-platform
+cd web
 
 # 2. Cài đặt các gói phụ thuộc
 npm install
@@ -46,7 +77,7 @@ cp .env.example .env.local
 npx prisma db push
 
 # 5. Khởi tạo tài khoản quản trị viên ban đầu an toàn
-node scripts/init-admin.cjs admin@yourdomain.edu.vn "MatKhauBaoMat123!" "Admin Tên Bạn"
+node scripts/db/init-admin.cjs admin@yourdomain.edu.vn "MatKhauBaoMat123!" "Admin Tên Bạn"
 
 # 6. Chạy máy chủ phát triển
 npm run dev
@@ -61,19 +92,19 @@ Truy cập hệ thống tại: **`http://localhost:3000`**
 Các bộ kiểm thử tự động độc lập đã được viết sẵn để chạy kiểm tra toàn bộ tính năng:
 
 ```bash
-# Trong thư mục english-learning-platform:
+# Trong thư mục web:
 
 # 1. Kiểm thử xác thực & phân quyền đa vai trò (RBAC):
-node scripts/test-auth-rbac-suite.js
+node scripts/qa/test-auth-rbac-suite.js
 
 # 2. Kiểm thử trọn luồng hành trình người dùng (Chrome Headless):
-node scripts/run-all-journeys.cjs
+node scripts/qa/run-all-journeys.cjs
 
 # 3. Kiểm thử vòng đời khôi phục mật khẩu thật & thu hồi phiên:
-node scripts/verify-password-reset.cjs
+node scripts/qa/verify-password-reset.cjs
 
 # 4. Kiểm thử rà soát giao diện đáp ứng (Mobile 390px, Tablet 768px, Desktop 1440px):
-node scripts/audit-responsive-ux.cjs
+node scripts/qa/audit-responsive-ux.cjs
 
 # 5. Kiểm tra tính toàn vẹn biên dịch production:
 npm run build
