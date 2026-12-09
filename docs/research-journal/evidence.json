@@ -1,6 +1,86 @@
 {
   "items": [
     {
+      "id": "MB441",
+      "path": "Bo-ho-so_Adaptive-English_DU-THAO/00_HUONG-DAN.md",
+      "scope": "README/hướng dẫn nội dung và giới hạn của bộ hồ sơ.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "075327d32d31c245d61bec1b2b3c453951e836e414d4a35ffacaa555cd34bb83"
+    },
+    {
+      "id": "MB442",
+      "path": "Bo-ho-so_Adaptive-English_DU-THAO/01_Bao-cao-ket-qua_Adaptive-English.docx",
+      "scope": "Báo cáo kết quả dự thảo, các bảng chức năng/kiểm tra/hạn chế.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "8b91cf4d9f3a33df1e7dea9530ecf2a5481f14478984eafc37d141b0b6d7ac8a"
+    },
+    {
+      "id": "MB443",
+      "path": "Bo-ho-so_Adaptive-English_DU-THAO/02_Bao-cao-tom-tat_Adaptive-English.docx",
+      "scope": "Báo cáo tóm tắt dự án, giới hạn dữ liệu.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "64cf9c0bb1236a135baa6f6ab6105498d78bf13243b1a4a5468ed4b0abf45845"
+    },
+    {
+      "id": "MB444",
+      "path": "Bo-ho-so_Adaptive-English_DU-THAO/03_Ke-hoach-nghien-cuu_Adaptive-English.docx",
+      "scope": "Kế hoạch nghiên cứu với trường, nhóm, mốc và phê duyệt để trống.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "447a3fee02ed67a87276d030ec4e8f494ce354f2cf2b33f3b9d8a72f6953b0f8"
+    },
+    {
+      "id": "MB445",
+      "path": "Bo-ho-so_Adaptive-English_DU-THAO/04_Thong-tin-va-cam-ket_Adaptive-English_du-thao.docx",
+      "scope": "Phiếu thông tin/rủi ro/cam kết dự thảo.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "e23ef00a3c4cf9e0ecc0c482816c83e71e3cd45609d6dbe27f03b25c8002eeb7"
+    },
+    {
+      "id": "MB446",
+      "path": "Bo-ho-so_Adaptive-English_DU-THAO/05_Nhat-ky-nghien-cuu_Adaptive-English.docx",
+      "scope": "Nhật ký hồi cứu các mốc nguồn repo, không xác nhận buổi học sinh.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "87bd425afa64276b9880f87ec91df9ad717c22ee75b2a6a17595fc5dbb20b578"
+    },
+    {
+      "id": "MB447",
+      "path": "Bo-ho-so_Adaptive-English_DU-THAO/06_Khai-bao-AI_Adaptive-English_du-thao.docx",
+      "scope": "Kê khai AI dự thảo, lịch sử cũ để nhóm xác minh.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "b216cda4cfef29d446a96f6183a814d3d65ceca61528d72a1902ba4b389bbd4d"
+    },
+    {
+      "id": "MB448",
+      "path": "Bo-ho-so_Adaptive-English_DU-THAO/07_Ra-soat-truoc-khi-nop_Adaptive-English.docx",
+      "scope": "Danh mục rà soát trước khi nộp.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "52d068b5aa6215f6d8bc71c6f99cfa5ee26351da686d0faa7f5d2d3261161524"
+    },
+    {
+      "id": "MB449",
+      "path": "Bo-ho-so_Adaptive-English_DU-THAO/08_Poster_Adaptive-English_du-thao.html",
+      "scope": "Poster HTML khổ A3 dự thảo, không có số liệu hiệu quả giả định.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "0526cc6e5755970bc17ca6792b09476ad3b5b6bbadcba89301b3d4a7f70a7d90"
+    },
+    {
+      "id": "MB450",
+      "path": "docs/research-journal/evidence/EN-20261203-06/verification.md",
+      "scope": "Kết quả kiểm tra cấu trúc/nội dung hồ sơ và giới hạn xác minh.",
+      "inspected_on": "2026-12-03",
+      "event_date": "2026-12-03",
+      "sha256": "5539838e4ec980e7632b9edc75d74b225496c4059bb32911272a5e98154b5eaa"
+    },
+    {
       "id": "MB414",
       "path": "docs/research-journal/evidence/EN-20261202-01/export-check.log",
       "scope": "Export/check PASS exit0: 98 mục, nội dung và gói Word khớp; phân trang Word NOT_VERIFIED; cảnh báo nguồn cũ do bản sao container không có file cũ.",
@@ -3519,6 +3599,597 @@
       "inspected_on": "2026-12-03",
       "event_date": "2026-12-03",
       "sha256": "8b5bc1ffc92afb59d39bdac1dd0e342da40fbc18c57dde2a8254a143699dc293"
+    },
+    {
+      "id": "MB451",
+      "path": "docs/research-journal/evidence/EN-20261204-01/verification.md",
+      "scope": "Biên bản phiên: biên tập hồ sơ, đối chiếu mã, chạy thử cục bộ engine WASM, lỗi phát hiện và giới hạn.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "a803f4304c5faf1a8222fc59a62c61ed3c9d1680bccd1ac1757cb5572d3ecdbb"
+    },
+    {
+      "id": "MB452",
+      "path": "docs/research-journal/evidence/EN-20261204-01/screenshot-h1.png",
+      "scope": "Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Bài kiểm tra đầu vào – Đọc hiểu. Chỉ chứng minh nội dung hiển thị.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "10410d86cd5f0550fe43a3681a2e41a98d2a27ab6b65bbf3790da39fff62ef3a"
+    },
+    {
+      "id": "MB453",
+      "path": "docs/research-journal/evidence/EN-20261204-01/screenshot-h2.png",
+      "scope": "Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Kết quả kiểm tra đầu vào (dữ liệu thử). Chỉ chứng minh nội dung hiển thị.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "69d3c552af3ab1cbc0bb5be6f8e8c99522994df631879ce3d7cef2278d48dcd5"
+    },
+    {
+      "id": "MB454",
+      "path": "docs/research-journal/evidence/EN-20261204-01/screenshot-h3.png",
+      "scope": "Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Hồ sơ năng lực – radar (dữ liệu thử). Chỉ chứng minh nội dung hiển thị.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "c5b15ea18b7015a04aa92c18cd2d111e62924ff22eb9ccaa5a2a7d389870f28c"
+    },
+    {
+      "id": "MB455",
+      "path": "docs/research-journal/evidence/EN-20261204-01/screenshot-h4.png",
+      "scope": "Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Tủ từ vựng. Chỉ chứng minh nội dung hiển thị.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "57e42a2a8254f456b88934d42163a967f014f2357c5b4df377c8307783b9f6f0"
+    },
+    {
+      "id": "MB456",
+      "path": "docs/research-journal/evidence/EN-20261204-01/screenshot-h5.png",
+      "scope": "Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Nhập vai Phòng Y tế nhà trường. Chỉ chứng minh nội dung hiển thị.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "17e58d806f6ecbc5c64b5056a24ad4554e9d86c204a83cac16c81832c8da6e25"
+    },
+    {
+      "id": "MB457",
+      "path": "docs/research-journal/evidence/EN-20261204-01/screenshot-h6.png",
+      "scope": "Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Tổng quan giáo viên (dữ liệu thử). Chỉ chứng minh nội dung hiển thị.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "1c62b12f60985769e3545b575b6cb229630ace0815e5b9a7bb11864d40d79b2a"
+    },
+    {
+      "id": "MB458",
+      "path": "docs/research-journal/evidence/EN-20261204-01/screenshot-h7.png",
+      "scope": "Ảnh chụp bản chạy thử cục bộ commit 60b5447, tài khoản thử: Giáo viên chấm bài Writing (dữ liệu thử). Chỉ chứng minh nội dung hiển thị.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "d99665826a81b53bb19707464781aa856d568e92a30b800fa14ce6d43d0d229f"
+    },
+    {
+      "id": "MB459",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/01_Bao-cao-ket-qua_Adaptive-English.docx",
+      "scope": "Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "7fdb38b5de7d0b34ebaa4f01de07b44a01acecec44de619fb404519b152d8dc7"
+    },
+    {
+      "id": "MB460",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/02_Bao-cao-tom-tat_Adaptive-English.docx",
+      "scope": "Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "28ce8f8307745049d7982697e9d13bc70368a5ddae290e33124bf54427f8297c"
+    },
+    {
+      "id": "MB461",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/03_Ke-hoach-nghien-cuu_Adaptive-English.docx",
+      "scope": "Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "525ce1ac7b1b8b8125920dbd2a25ff6c1352a5ed771ffff17b85d606bcf4f431"
+    },
+    {
+      "id": "MB462",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/04_Thong-tin-va-cam-ket_Adaptive-English.docx",
+      "scope": "Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "ce6cf4b801cd5e90a2d8f1cdeb1ca0dfb5d28c2d3669fb34c29d67b505bc1ab7"
+    },
+    {
+      "id": "MB463",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/05_Nhat-ky-nghien-cuu_Adaptive-English.docx",
+      "scope": "Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "cac27a37857bf41624a0651864f4c0d2ed82ead28b814bfcf27ebe9eb50e21f4"
+    },
+    {
+      "id": "MB464",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/06_Khai-bao-AI_Adaptive-English.docx",
+      "scope": "Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "7958a7b57366f88ed080099df7d3829db05d36ca1206848bbffddd6313730f8b"
+    },
+    {
+      "id": "MB465",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/07_Ra-soat-truoc-khi-nop_Adaptive-English.docx",
+      "scope": "Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "b774f1b51c7359f16c1621ec39512483ad40cb78a0cb2a12c5a1d8a92a80067e"
+    },
+    {
+      "id": "MB466",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/08_Poster_Adaptive-English.html",
+      "scope": "Tệp bộ hồ sơ bản sửa ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký).",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "55980f9b23b96450ab52f84690bd2e859583f884dc7b56ffa12a433dc7bd744c"
+    },
+    {
+      "id": "MB467",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/01_Bao-cao-ket-qua_Adaptive-English.docx",
+      "scope": "Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "6a52340e198bb5fa9b5ab6ae041cfcb3ae4fd9ff0d1bef1ef4e8480024979864"
+    },
+    {
+      "id": "MB468",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/02_Bao-cao-tom-tat_Adaptive-English.docx",
+      "scope": "Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "9066f16e39500fdaad161ed195216df0a495695a0f6c273bcb37ed08769d2c1f"
+    },
+    {
+      "id": "MB469",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/03_Ke-hoach-nghien-cuu_Adaptive-English.docx",
+      "scope": "Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "2df8f22fa231bee517cc822e157a2e2ab389b18c0a8ba58932f983f5e3760f5e"
+    },
+    {
+      "id": "MB470",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/04_Thong-tin-va-cam-ket_Adaptive-English.docx",
+      "scope": "Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "0e3a5be4f3aa1a03de7f780cfea8c609cea5f2ee4a4ba409ca59c4bd570fc7e3"
+    },
+    {
+      "id": "MB471",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/05_Nhat-ky-nghien-cuu_Adaptive-English.docx",
+      "scope": "Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "c9623367b0a0009037d39354fc378c7d06d334fc7dcd7a7214c7ad77e9b28828"
+    },
+    {
+      "id": "MB472",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/06_Khai-bao-AI_Adaptive-English.docx",
+      "scope": "Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "9aaa2fdd75e2ff6dd942c43c9088aa341979c6a4508f0241866f0814bceb6390"
+    },
+    {
+      "id": "MB473",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/07_Ra-soat-truoc-khi-nop_Adaptive-English.docx",
+      "scope": "Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "0b487b7258345ba225f1de9a3d02eb97df997728c835e0b4708b3a51db4e0854"
+    },
+    {
+      "id": "MB474",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/09_Phu-luc_Adaptive-English.docx",
+      "scope": "Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "332cd5fc3bc9d791abcf821848cc110464b6bbcaa96b8bffd7829cdb6521eb34"
+    },
+    {
+      "id": "MB475",
+      "path": "Bo-ho-so_Adaptive-English_BAN-SUA/Phu-luc_Adaptive-English.zip",
+      "scope": "Bộ hồ sơ định dạng lại theo mẫu BAN-NHA ngày 04/12/2026 (do Claude soạn; nhóm chưa rà soát/ký). Thay bản cùng tên ghi ở EN-20261204-01; hash cũ giữ nguyên.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "e865e053de4744514e2dc7f4823d97a375ed6bbfaf2365256a1bf3bb9688564e"
+    },
+    {
+      "id": "MB476",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/00_TINH-TRANG-HO-SO_VA-HUONG-DAN.md",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "bd1b808d2b60fe13992380ffb97eb05ba1effca9840bd671665ce112514c4b49"
+    },
+    {
+      "id": "MB477",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/03a_Phu-luc-IIIa_Bao-cao-ket-qua_DU-THAO.docx",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "ecbef97929ab82922506a7cca84bbf2608551995562b8f79321d921a8e102e2d"
+    },
+    {
+      "id": "MB478",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/03b_Phu-luc-IIIb_Tom-tat_DU-THAO.docx",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "535bc9f20a7115d28597278b4f3c871051ea239d62da7a82b9a66f68f587c0b0"
+    },
+    {
+      "id": "MB479",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/06b_Phu-luc-VI_Khai-bao-CNS-AI_DU-THAO.docx",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "f6f340fc4b03a2b3066c27d0c834c9636cd7f1624fd979a9b07ae3d75ecf312a"
+    },
+    {
+      "id": "MB480",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/1.Phu luc I-dang ky du thi.xlsx",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "7e9d1dc1ad12c40ae76c147da8a8bc6cc48f33da49f405cc7b6827a103d1123d"
+    },
+    {
+      "id": "MB481",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/137-Kế hoạch tổ chức Cuộc thi khoa học, kỹ thuật cấp trường năm học  2026-2027.docx",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "ba8745a688f1f726d7c80447f6c08792d67487f3cbc739a0623e9a383e0df2c0"
+    },
+    {
+      "id": "MB482",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/137-Kế hoạch tổ chức Cuộc thi khoa học, kỹ thuật cấp trường năm học  2026-2027.pdf",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "542dfda45a06da2a01a28f5b8d13045626159fea11cf7ba4023e7ab4c8c6338b"
+    },
+    {
+      "id": "MB483",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/2.Phu luc II-thuyet minh ve to chuc cuoc thi.docx",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "9165bb3629b21158bc473a88e60244d77d11dbcfc25b4ada4cc58358aafc375b"
+    },
+    {
+      "id": "MB484",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/2670-QD-UBND-ban hanh Khung thoi gian NH 2026-2027.pdf",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "2deb41be298e3cb96acadb77316a1b915fd704f8fa270dcd4c0be13223825c6c"
+    },
+    {
+      "id": "MB485",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/3.Phu luc III-BCKQ thuc hien du an.signed.pdf",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "05d9f5ec894980d8f0a99480021c02f105b7948c3b252aac34902d824a8281ab"
+    },
+    {
+      "id": "MB486",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/4.Phu luc IV-cac phieu danh cho HS.docx",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "e2f4cfc4074276c2484ff35f95e4be268ae7ed5f774a8a18d06e74f3f3a79a40"
+    },
+    {
+      "id": "MB487",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/5.Phu luc V-nhat ky nghien cuu.signed.pdf",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "92df841ec8302d4e39e17472464ffb26407080f2420381e9e8724a0b51b10a03"
+    },
+    {
+      "id": "MB488",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/6.Phu luc VI-phieu khai bao su dung CNS-AI.signed.pdf",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "430eb1dbd4abf3106e30d0c13e8b874927ba2bd967d91e121f7b091a666e33be"
+    },
+    {
+      "id": "MB489",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/7292_BGDDT_GDPT_signed_e112.pdf",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "a21281c160aa1cf2aa5f17f6c002fc413c9a22249ebfef324ebec7ce9ba3190c"
+    },
+    {
+      "id": "MB490",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/8069-KH-SGDDT-to chuc Cuoc thi KHKT.signed.pdf",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "edbb10288e77bf2c271c2405a3e61e0dcec90164d27606c83cb73cb5db453cd9"
+    },
+    {
+      "id": "MB491",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/Mau-goc/84-2026-TT-BGDDT.signed-QC Cuoc thi NCKHKT.pdf",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "13a8c5087e952da6be98266678e7eff60b2ed56a2e27a29facf4c13b73290346"
+    },
+    {
+      "id": "MB492",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/verification.md",
+      "scope": "Tài liệu dự thảo hoặc bản mẫu gốc trong bộ hồ sơ KHKT theo Phụ lục I–VI.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "39c90a2ee1b90dd539d5e5f52a97bdd5f08de33ef862cc1a628026772a92a354"
+    },
+    {
+      "id": "MB493",
+      "path": "Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027.zip",
+      "scope": "Gói nén hồ sơ làm việc, dự thảo và bản mẫu/căn cứ gốc.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "271f16c6b072502fcd6654dfbf9dd1e54eb8c17cf8e9fecf297dfca543f2f447"
+    },
+    {
+      "id": "MB494",
+      "path": "docs/research-journal/evidence/EN-20261204-04/removal-record.md",
+      "scope": "Biên bản ghi nhận các bộ hồ sơ cũ đã xóa và bộ hồ sơ mới được giữ lại; không xóa lịch sử/hash cũ.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "5edd24de268bd39bd2c9711a402547a01420b51fe3351b7417da0615bb83033a"
+    },
+    {
+      "id": "MB495",
+      "path": "docs/research-journal/evidence/EN-20261204-05/single-package-record.md",
+      "scope": "Ghi nhận đã xóa thư mục bung ra trùng nội dung; giữ lại một ZIP duy nhất đã được đối chiếu 17/17 tệp.",
+      "inspected_on": "2026-12-04",
+      "event_date": "2026-12-04",
+      "sha256": "b92cdc6fa430f477bd4d3ef82866b8d9399c7439cc5caeaada5824683424f37a"
+    },
+    {
+      "id": "MB496",
+      "path": "Ho-so_Adaptive-English_2026-2027_FINAL.zip",
+      "checked_at": "2026-12-04T00:00:00+07:00",
+      "sha256": "8b199a8d12dc8cfde5500d6a1de5f2f4d309cc1147055f0d862e2f709aa05000",
+      "scope": "Gói hồ sơ duy nhất đã thay thế bản trước; CRC PASS; có đủ mẫu phụ lục ở cấp dễ thấy và bản dự thảo IIIa 15 phần trang có ngắt trang tường minh."
+    },
+    {
+      "id": "MB497",
+      "path": "docs/research-journal/evidence/EN-20261204-06/verification.md",
+      "checked_at": "2026-12-04T00:00:00+07:00",
+      "sha256": "0b18e24e7f8ef26cc9660c65b4cd456809d12a324ff16f2dac37952d1571b250",
+      "scope": "Kết quả tạo và kiểm tra gói, SHA-256, giới hạn xác minh phân trang và phạm vi ảnh demo."
+    },
+    {
+      "id": "MB498",
+      "path": "Ho-so_Adaptive-English_2026-2027_FINAL.zip",
+      "checked_at": "2026-12-04T00:00:00+07:00",
+      "sha256": "c9847727d86ceb16ed6bb3d3bb0e28a689a5843a86a762b4eb389e99aa117e8d",
+      "scope": "ZIP cuối duy nhất sau đính chính, bao gồm đủ mẫu Phụ lục III và các văn bản căn cứ gốc trong thư mục Can-cu; CRC PASS."
+    },
+    {
+      "id": "MB499",
+      "path": "docs/research-journal/evidence/EN-20261204-07/verification.md",
+      "checked_at": "2026-12-04T00:00:00+07:00",
+      "sha256": "52cb738c1ead37c950c5be29bd7d5025453982e61107dcee585a55a77a79c22f",
+      "scope": "Ghi nhận thiếu sót và khắc phục gói ZIP; so sánh và kiểm tra 7 tệp căn cứ nguồn."
+    },
+    {
+      "id": "MB500",
+      "path": "docs/research-journal/evidence/EN-20261204-08/03a-Word-render.pdf",
+      "checked_at": "2026-12-04T00:00:00+07:00",
+      "sha256": "72eeb52fc42ccedd704e037a7d0e8c215ddcd82a871f10402caf6e892760e3fe",
+      "scope": "Bản xuất từ Microsoft Word để đếm trang và rà bố cục; khớp DOCX IIIa đã trích từ ZIP cuối."
+    },
+    {
+      "id": "MB501",
+      "path": "docs/research-journal/evidence/EN-20261204-08/verification.md",
+      "checked_at": "2026-12-04T00:00:00+07:00",
+      "sha256": "17d83258ebd1daa16d9972f20778b7865483c254545b82fd35c971cc6ae9aacf",
+      "scope": "Ghi nhận thao tác Word chỉ đọc, số trang 15 và kết quả rà trực quan."
+    },
+    {
+      "id": "MB502",
+      "path": "Ho-so_Adaptive-English_2026-2027_FINAL.zip",
+      "checked_at": "2026-12-04T18:18:04.761237+07:00",
+      "sha256": "df8b2c8d4325f3f98bb2e9e3ba6843c1b9b47ad5e000df4e89a78f6ac1f94904",
+      "scope": "Phiên biên tập văn phong và kiểm tra định dạng theo mẫu BTC; PDF Word và gói cuối."
+    },
+    {
+      "id": "MB503",
+      "path": "docs/research-journal/evidence/EN-20261204-09/verification.md",
+      "checked_at": "2026-12-04T18:18:04.761237+07:00",
+      "sha256": "5e4c2e2aaed7bfb871d2edaa6cd7a4dfe11def3572f133d4c8819b064de6adb2",
+      "scope": "Phiên biên tập văn phong và kiểm tra định dạng theo mẫu BTC; PDF Word và gói cuối."
+    },
+    {
+      "id": "MB504",
+      "path": "docs/research-journal/evidence/EN-20261204-09/03a_Phu-luc-IIIa_Bao-cao-ket-qua_DU-THAO.pdf",
+      "checked_at": "2026-12-04T18:18:04.761237+07:00",
+      "sha256": "2738753b09aa05f2c04f990866d40cd2af86b4b321f0e58c677cc27561cf29a3",
+      "scope": "Phiên biên tập văn phong và kiểm tra định dạng theo mẫu BTC; PDF Word và gói cuối."
+    },
+    {
+      "id": "MB505",
+      "path": "docs/research-journal/evidence/EN-20261204-09/03b_Phu-luc-IIIb_Tom-tat_DU-THAO.pdf",
+      "checked_at": "2026-12-04T18:18:04.761237+07:00",
+      "sha256": "69949e1c98d6ba701d30e60c9f03ba68830d8e6bed6031ef0bf5ea23fb6e1060",
+      "scope": "Phiên biên tập văn phong và kiểm tra định dạng theo mẫu BTC; PDF Word và gói cuối."
+    },
+    {
+      "id": "MB506",
+      "path": "docs/research-journal/evidence/EN-20261204-09/06b_Phu-luc-VI_Khai-bao-CNS-AI_DU-THAO.pdf",
+      "checked_at": "2026-12-04T18:18:04.761237+07:00",
+      "sha256": "37d358587ec455573012a59f05cdd9641c075140f4ced8ed79345a90d1c2376f",
+      "scope": "Phiên biên tập văn phong và kiểm tra định dạng theo mẫu BTC; PDF Word và gói cuối."
+    },
+    {
+      "id": "MB507",
+      "path": "Ho-so_Adaptive-English_2026-2027_FINAL.zip",
+      "checked_at": "2026-12-04T18:30:26.850356+07:00",
+      "sha256": "036c299d9adde6a3fc6ad2c0c3620120a48598633e1eda76755d56fd46074227",
+      "scope": "Báo cáo IIIa viết lại theo mẫu tham khảo, PDF kiểm chứng hoặc mã nguồn dùng đối chiếu nội dung."
+    },
+    {
+      "id": "MB508",
+      "path": "docs/research-journal/evidence/EN-20261204-10/verification.md",
+      "checked_at": "2026-12-04T18:30:26.871152+07:00",
+      "sha256": "631ef5e151559e8912f9700d3da60ea4ffe0d33b7ed3e3ca914d0a1d63cdc029",
+      "scope": "Báo cáo IIIa viết lại theo mẫu tham khảo, PDF kiểm chứng hoặc mã nguồn dùng đối chiếu nội dung."
+    },
+    {
+      "id": "MB509",
+      "path": "docs/research-journal/evidence/EN-20261204-10/IIIa-Word-render.pdf",
+      "checked_at": "2026-12-04T18:30:26.871502+07:00",
+      "sha256": "fd6aa7d37aba9417ff9bb63ceb2944893e6fe8dfd3f32d1efbaaa2c0ed92b0b7",
+      "scope": "Báo cáo IIIa viết lại theo mẫu tham khảo, PDF kiểm chứng hoặc mã nguồn dùng đối chiếu nội dung."
+    },
+    {
+      "id": "MB510",
+      "path": "docs/research-journal/evidence/EN-20261204-10/fsrs.ts",
+      "checked_at": "2026-12-04T18:30:26.872373+07:00",
+      "sha256": "e5399d293a8c765bc9935f7186800d47577256da20e647f2ea0a84513f20cdf8",
+      "scope": "Báo cáo IIIa viết lại theo mẫu tham khảo, PDF kiểm chứng hoặc mã nguồn dùng đối chiếu nội dung."
+    },
+    {
+      "id": "MB511",
+      "path": "docs/research-journal/evidence/EN-20261204-10/assignmentAbility.ts",
+      "checked_at": "2026-12-04T18:30:26.872554+07:00",
+      "sha256": "0d3a8256e68bc7686b3f470894020b279721c06b0e708163de4cc5a74c94916d",
+      "scope": "Báo cáo IIIa viết lại theo mẫu tham khảo, PDF kiểm chứng hoặc mã nguồn dùng đối chiếu nội dung."
+    },
+    {
+      "id": "MB512",
+      "path": "docs/research-journal/evidence/EN-20261204-10/skillChart.ts",
+      "checked_at": "2026-12-04T18:30:26.872664+07:00",
+      "sha256": "cbe1536b7fde8e5f787c617afda9a3315e7fdd6cb9346096bb5c0ae2bf049706",
+      "scope": "Báo cáo IIIa viết lại theo mẫu tham khảo, PDF kiểm chứng hoặc mã nguồn dùng đối chiếu nội dung."
+    },
+    {
+      "id": "MB513",
+      "path": "Ho-so_Adaptive-English_2026-2027_FINAL.zip",
+      "checked_at": "2026-12-04T18:39:27.934338+07:00",
+      "sha256": "bf8d995319de29cb211eef415dc7f03e2d2f60dd40356d22be9d6b9797c8cd90",
+      "scope": "Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận."
+    },
+    {
+      "id": "MB514",
+      "path": "docs/research-journal/evidence/EN-20261204-11/verification.md",
+      "checked_at": "2026-12-04T18:39:27.934430+07:00",
+      "sha256": "7c7c1c8d6e02fd04a5ef03898a1edf4010aac2dec94992608218a04fc0a91e46",
+      "scope": "Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận."
+    },
+    {
+      "id": "MB515",
+      "path": "docs/research-journal/evidence/EN-20261204-11/01_Phu-luc-I_Dang-ky_CHO-XAC-NHAN.pdf",
+      "checked_at": "2026-12-04T18:39:27.934461+07:00",
+      "sha256": "585b4459b4c4ce65095b916a921f93baef8e6bd066346ef6cf11af9f98f37ee4",
+      "scope": "Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận."
+    },
+    {
+      "id": "MB516",
+      "path": "docs/research-journal/evidence/EN-20261204-11/02_Phu-luc-II_Thuyet-minh_CHO-XAC-NHAN.pdf",
+      "checked_at": "2026-12-04T18:39:27.934484+07:00",
+      "sha256": "eca78a408d21147bd80795a1369e41d77f39231aee03f407fb49c2df584e1926",
+      "scope": "Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận."
+    },
+    {
+      "id": "MB517",
+      "path": "docs/research-journal/evidence/EN-20261204-11/04_Phu-luc-IV_Cac-phieu-HS_CHO-XAC-NHAN.pdf",
+      "checked_at": "2026-12-04T18:39:27.934504+07:00",
+      "sha256": "0b1494f9c4ea2216eecb30ad9659dcbd7d1e753ee79bd8dca64dcdaee919d5ce",
+      "scope": "Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận."
+    },
+    {
+      "id": "MB518",
+      "path": "docs/research-journal/evidence/EN-20261204-11/05_Phu-luc-V_Nhat-ky_CHO-XAC-NHAN.pdf",
+      "checked_at": "2026-12-04T18:39:27.934522+07:00",
+      "sha256": "b91b99db261634d4048a7d93ea1bcd8b5a00e3b1a9829d3fa5c46f032cd38902",
+      "scope": "Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận."
+    },
+    {
+      "id": "MB519",
+      "path": "docs/research-journal/evidence/EN-20261204-11/06_Phu-luc-VI_Khai-bao-AI_CHO-XAC-NHAN.pdf",
+      "checked_at": "2026-12-04T18:39:27.934539+07:00",
+      "sha256": "be51717da8808c068adfb3de9aedb2a967ce0e8b638bbc40b9d07dca9ec8cf60",
+      "scope": "Gói FINAL tổng hợp hoặc bản kết xuất/kiểm chứng phụ lục I, II, IV, V, VI theo dữ liệu thực tế có sẵn; danh tính/phê duyệt/chữ ký chờ xác nhận."
+    },
+    {
+      "id": "MB520",
+      "path": "docs/research-journal/evidence/EN-20261204-12/verification.md",
+      "checked_at": "2026-12-04T22:20:09.418287+07:00",
+      "sha256": "3afdcc15d9b2812b43404c9e34e7c51e3ab66c75e83405f6838a0e03149e6c4b",
+      "scope": "Ghi chép thay đổi và kết quả kiểm thử đã chạy cho nhập vai giọng nói AI."
+    },
+    {
+      "id": "MB521",
+      "path": "english-learning-platform/src/app/api/roleplay/conversation/route.ts",
+      "checked_at": "2026-12-04T22:20:09.418287+07:00",
+      "sha256": "d088ef9cf7e0cc3ab5bb74973d5e6a54892c904a993d2b270c09023fbfeef63b",
+      "scope": "Mã nguồn nhập vai giọng nói AI sau phiên EN-20261204-12."
+    },
+    {
+      "id": "MB522",
+      "path": "english-learning-platform/src/components/roleplay/VoiceRoleplay.tsx",
+      "checked_at": "2026-12-04T22:20:09.418287+07:00",
+      "sha256": "5e3ae20bb750ac411e77b4852f99b43ada49e51af1e84669892cdc8312829505",
+      "scope": "Mã nguồn nhập vai giọng nói AI sau phiên EN-20261204-12."
+    },
+    {
+      "id": "MB523",
+      "path": "english-learning-platform/src/app/student/roleplay/[slug]/page.tsx",
+      "checked_at": "2026-12-04T22:20:09.418287+07:00",
+      "sha256": "284a58660dc01c68ef428dcc438abb7ce3646fb0a3b3bbf9c6779cbab6e12874",
+      "scope": "Mã nguồn nhập vai giọng nói AI sau phiên EN-20261204-12."
+    },
+    {
+      "id": "MB524",
+      "path": "docs/research-journal/evidence/EN-20261209-01/verification.md",
+      "checked_at": "2026-12-09T15:45:00.347291+07:00",
+      "sha256": "48879a98fa8209f9df1886e0f47952da27d5dedeca88f509c2b5dd5eb4973aeb",
+      "scope": "Biên bản dọn workspace, lỗi đã sửa và kiểm thử phiên EN-20261209-01."
+    },
+    {
+      "id": "MB525",
+      "path": "docs/research-journal/evidence/EN-20261209-01/tests.log",
+      "checked_at": "2026-12-09T15:45:00.347291+07:00",
+      "sha256": "22171797f9fa3103980bc31e5b92650ecbfc32afb6a814303ef9a1a59a3116e7",
+      "scope": "Log chạy tsc và toàn bộ tests/*.test.cjs sau khi sửa (25 PASS, 6 FAIL có nguyên nhân)."
+    },
+    {
+      "id": "MB526",
+      "path": "english-learning-platform/src/lib/dictionary.ts",
+      "checked_at": "2026-12-09T15:45:00.347291+07:00",
+      "sha256": "b2246295aab309db1d77f5e7db6e23232f39815b7adff5820256aba335e283f0",
+      "scope": "Mã nguồn từ điển sau khi sửa giải nén dictionary.db.gz trên mọi môi trường."
+    },
+    {
+      "id": "MB527",
+      "path": "docs/research-journal/evidence/EN-20261209-02/removal-record.md",
+      "checked_at": "2026-12-09T15:50:11.899810+07:00",
+      "sha256": "2a8e4ea4f10837200815c1236238109f836ea0df83c77a75f5c708ab95d6cb8b",
+      "scope": "Biên bản xóa các file hồ sơ (ZIP, PDF phụ lục, ảnh phụ lục) phiên EN-20261209-02."
+    },
+    {
+      "id": "MB528",
+      "path": "docs/research-journal/evidence/EN-20261209-03/verification.md",
+      "checked_at": "2026-12-09T16:02:46.758163+07:00",
+      "sha256": "5fcc2a4a976aa36078120e929c26080925f355a6cb7bd753ca17907a750b822d",
+      "scope": "Biên bản cấu trúc lại dự án (web/, src/lib, scripts, docs) và kiểm thử phiên EN-20261209-03."
     }
   ]
 }

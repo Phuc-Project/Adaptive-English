@@ -1,0 +1,33 @@
+Node v24.18.0, Windows 11, 2026-12-09T15:43:29+07:00
+tsc --noEmit: exit 0
+exit=1 tests/ai-speaking-verification.test.cjs (ECONNREFUSED localhost:3000 - khong chay server)
+exit=0 tests/assignment-ability.test.cjs
+exit=0 tests/assignment-attachments.test.cjs
+exit=0 tests/assignment-questions.test.cjs
+exit=0 tests/assignment-roster.test.cjs
+exit=0 tests/audio-storage.test.cjs
+exit=0 tests/auth-cookie.test.cjs
+exit=1 tests/classroom-e2e.test.cjs (ECONNREFUSED localhost:3000 - khong chay server)
+exit=1 tests/comprehensive-verification.test.cjs (thieu file GỦI.docx tren may tac gia cu)
+exit=0 tests/content-ux-verification.test.cjs
+exit=0 tests/daily-vocabulary.test.cjs
+exit=0 tests/dev-agent-annotator.test.cjs
+exit=0 tests/document-import.test.cjs
+exit=1 tests/docx-import.test.cjs (ECONNREFUSED localhost:3000 - khong chay server) (thieu file GỦI.docx tren may tac gia cu)
+exit=0 tests/docx-publish.test.cjs
+exit=0 tests/grading-flow.test.cjs
+exit=0 tests/leaf-retrieval.test.cjs
+exit=0 tests/learning.test.cjs
+exit=0 tests/lesson-engine.test.cjs
+exit=0 tests/mwapi.test.cjs
+exit=0 tests/notifications.test.cjs
+exit=0 tests/placement-completion.test.cjs
+exit=0 tests/placement-listening-e2e.test.cjs
+exit=0 tests/placement-sync.test.cjs
+exit=0 tests/progress-vocab-api.test.cjs
+exit=0 tests/radar-schema.test.cjs
+exit=1 tests/registration-otp.test.cjs (test con yeu cau OTP; commit 999bc29 da bo OTP)
+exit=0 tests/skill-chart.test.cjs
+exit=0 tests/study-chat.test.cjs
+exit=0 tests/teacher-authoring.test.cjs
+exit=1 tests/vocab-scheduling.test.cjs (ECONNREFUSED localhost:3000 - khong chay server)

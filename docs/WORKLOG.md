@@ -707,7 +707,7 @@
 
 - AI đánh giá mức theo version bài thường/DOCX; công bố điểm tính tỉ lệ×mức bài rồi80/20 theo skill. Snapshot/đếm mỗi submission một lần, sửa điểm không cộng lặp, bản nháp không cập nhật. UI hiển thị mức AI và fallback chưa đánh giá.
 - Tests35/35, TypeScript, real isolated Prisma persistence và build55/55 PASS exit0. Root generate EPERM giữ lịch sử; isolated generate/DMMF PASS. Local thêm2 cột, counts56/23/21/52/47 giữ nguyên. Không deploy/Production migration hoặc live AI/browserE2E. Word chưa kiểm tra phân trang.
-- Nhật ký [EN-20261012-29](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng MB162, MB163, MB164, MB165, MB166, MB167, MB168, MB169, MB170, MB171, MB172, MB173; [verification.md](research-journal/evidence/EN-20261012-29/verification.md); quy tắc [assignment-ability.md](assignment-ability.md).
+- Nhật ký [EN-20261012-29](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng MB162, MB163, MB164, MB165, MB166, MB167, MB168, MB169, MB170, MB171, MB172, MB173; [verification.md](research-journal/evidence/EN-20261012-29/verification.md); quy tắc [assignment-ability.md](technical/assignment-ability.md).
 
 ## 2026-10-12 — Bản nhật ký rút gọn riêng (EN-20261012-30)
 
@@ -802,7 +802,7 @@
 
 ## 2026-10-13 — Kinh nghiệm làm việc với chủ dự án (EN-20261013-01)
 
-- Tạo [hướng dẫn Markdown](KINH_NGHIEM_LAM_VIEC_VOI_CHU_DU_AN.md) từ nhật ký đầy đủ, phân biệt quy định trực tiếp và khuyến nghị; có bảng nên/không nên, quy trình, ranh giới và mẫu báo cáo.
+- Tạo [hướng dẫn Markdown](project/KINH_NGHIEM_LAM_VIEC_VOI_CHU_DU_AN.md) từ nhật ký đầy đủ, phân biệt quy định trực tiếp và khuyến nghị; có bảng nên/không nên, quy trình, ranh giới và mẫu báo cáo.
 - Đối chiếu toàn bộ entry nguồn Word/JSON PASS; không chạy kiểm thử sản phẩm. Tìm rộng rg exit1 do quyền đọc công cụ, nguồn docs đọc thành công. Word chưa xác minh phân trang trực quan.
 - Entry [EN-20261013-01](research-journal/NHAT_KY_NGHIEN_CUU.md), minh chứng MB333, MB334, MB335, MB336 tại [thư mục phiên](research-journal/evidence/EN-20261013-01).
 
@@ -813,7 +813,7 @@
 
 ## 2026-10-13 — Hệ thống hóa chuyển Math (EN-20261013-02)
 
-- [Thiết kế 14 mục](ADAPTIVE-STUDY-TO-MATH.md): hiện trạng, lõi chung, concept, chấm Math và roadmap. Chưa triển khai Math.
+- [Thiết kế 14 mục](product/ADAPTIVE-STUDY-TO-MATH.md): hiện trạng, lõi chung, concept, chấm Math và roadmap. Chưa triển khai Math.
 - Structural checks PASS; không test ứng dụng/DB/deploy. Export và --check được chạy; Word chưa kiểm tra phân trang.
 - Entry EN-20261013-02; MB337–MB339 tại research-journal/evidence/EN-20261013-02. Đính chính: trùng ID01 gây FAIL đăng ký và ghi đè verification/export logs01; giữ hash MB336 và cảnh báo nguồn, chưa khôi phục log gốc.
 
@@ -822,7 +822,7 @@
 
 - Bỏ email xác nhận; thêm xác nhận mật khẩu/OTP6số. Provider Resend, mã HMAC10phút, giới hạn gửi/nhập sai; transaction tạo user/profiles. Không Google Cloud.
 - Tests SQLite riêng23 checks và TypeScript PASS exit0; gửi email/session/hash password mock. Giữ test20 checks trước đó và ghi lỗi thư mục log trước lần chạy. Chưa email thật/browser E2E/migration DB hiện có/deploy; cần cấu hình dịch vụ.
-- [Nhật ký EN-20261013-03](research-journal/NHAT_KY_NGHIEN_CUU.md); [minh chứng](research-journal/evidence/EN-20261013-03/verification.md); [cấu hình](../english-learning-platform/docs/EMAIL-OTP.md). Word chưa kiểm tra phân trang trực quan.
+- [Nhật ký EN-20261013-03](research-journal/NHAT_KY_NGHIEN_CUU.md); [minh chứng](research-journal/evidence/EN-20261013-03/verification.md); [cấu hình](technical/EMAIL-OTP.md). Word chưa kiểm tra phân trang trực quan.
 - Export và --check PASS exit0; nguồn JSON/Markdown/Word khớp, mẫu nguyên vẹn; giữ cảnh báo lịch sử và giới hạn phân trang.
 
 
@@ -855,7 +855,7 @@
 - Chọn/tạo kho private sin1, kết nối đúng project English; credential chỉ server, không ghi secret. Direct upload20MB/token10phút/no-overwrite; nghe qua auth owner/admin hoặc giáo viên đúng lớp/bài nộp, range/no-store. Nối audio vào draft/final Speaking, không cần migration.
 - TypeScript PASS; final54/54tests, recorder5/student4browserchecks PASS; live SDK4checks PASS (private anonymous403/readback/range), xóa đúng WAV synthetic của lần test. Build59/59 PASS exit0; giữ npm EACCES/smoke path FAIL và webpack cache warnings;9vulnerabilities chưa sửa.
 - Không ghi/reset/seed DB hay deploy; mã local, kho đã kết nối. Chưa production E2E/client-token upload thật/micro thật/iOS. Placement/practice và retention còn giới hạn; không có speech-analysis provider mới. Word chưa kiểm tra phân trang trực quan.
-- [Nhật ký EN-20261014-03](research-journal/NHAT_KY_NGHIEN_CUU.md); [minh chứng](research-journal/evidence/EN-20261014-03/verification.md), MB380, MB381, MB382, MB383, MB384, MB385, MB386, MB387, MB388, MB389, MB390, MB391; [cấu hình](../english-learning-platform/docs/PRIVATE-AUDIO-STORAGE.md).
+- [Nhật ký EN-20261014-03](research-journal/NHAT_KY_NGHIEN_CUU.md); [minh chứng](research-journal/evidence/EN-20261014-03/verification.md), MB380, MB381, MB382, MB383, MB384, MB385, MB386, MB387, MB388, MB389, MB390, MB391; [cấu hình](technical/PRIVATE-AUDIO-STORAGE.md).
 - Export/--check PASS exit0; nguồn chuẩn và bản xuất khớp, mẫu nguyên vẹn; MB392–MB393, giữ cảnh báo lịch sử/phân trang chưa kiểm tra.
 
 
@@ -913,3 +913,91 @@
 - Prisma SELECT 1 qua pooler PASS; Render deploy dep-dc8p30dg1s2s73alnd2g live ở commit a91a2e0; GET / 200, POST login với email giả trả 401 mong đợi, không còn lỗi DB 500.
 - Chưa đăng ký/ghi tài khoản thử vào production; chưa nhập dữ liệu cũ từ SQLite. Advisor còn 29 INFO về bảng bật RLS chưa có policy; backend Prisma dùng BYPASSRLS.
 - Nhật ký [EN-20261203-05](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261203-05/verification.md), [pooler-check.log](research-journal/evidence/EN-20261203-05/pooler-check.log), [render-live.log](research-journal/evidence/EN-20261203-05/render-live.log), MB437–MB440.
+## 2026-12-03 — Lập hồ sơ dự thảo dự án Adaptive English (EN-20261203-06)
+
+- Tạo 7 tài liệu Word, poster HTML và hướng dẫn trong `Bo-ho-so_Adaptive-English_DU-THAO/`, dựa trên bố cục bộ hồ sơ mẫu BAN-NHA.
+- Để trống trường, năm học, học sinh, người hướng dẫn, nhóm, cuộc thi, chữ ký, phê duyệt, khảo sát và số liệu hiệu quả do chưa có nguồn xác nhận. Nhật ký ghi rõ các mốc repo là dữ liệu hồi cứu, không khẳng định buổi làm việc của học sinh.
+- Rà soát 7 DOCX bằng python-docx: file đọc được, bảng/đoạn tồn tại và không còn tên “BẢN NHÀ”/“Đông Giang”. Poster/hướng dẫn tồn tại. Phân trang Word chưa kiểm tra trực quan vì không có renderer.
+- Nhật ký [EN-20261203-06](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261203-06/verification.md), MB441–MB450.
+
+## 2026-12-04 — Biên tập lại bộ hồ sơ và chụp màn hình phụ lục (EN-20261204-01)
+
+- Claude (Opus 5.5) viết lại 7 tài liệu và poster vào `Bo-ho-so_Adaptive-English_BAN-SUA/`; bản dự thảo giữ nguyên. Render PDF bằng LibreOffice, xem tất cả trang; báo cáo 01 dài 12 trang.
+- Đối chiếu mã: trọng số gợi ý 100/70/40/0% trong PRODUCT-SPEC không có trong mã (chỉ có independentRate); học liệu 48 bài ready không chỉ Unit 1; điểm AI chỉ chờ duyệt với bài giao; OTP chỉ cho đăng ký. Hồ sơ đã sửa theo mã.
+- Chạy thử commit 60b5447 trong sandbox với Prisma WASM + libSQL (chỉ bản clone tạm, không commit), SQLite mới, 2 tài khoản thử; next build exit 0; chụp 7 màn hình đưa vào Phụ lục 1.
+- Lỗi phát hiện, chưa sửa: `src/app/student/home/page.tsx` dòng 38 viết cứng "Minh Triết".
+- Nhật ký [EN-20261204-01](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261204-01/verification.md), MB451–MB466. Export và --check PASS exit 0 (cảnh báo nguồn cũ giữ nguyên; phân trang Word nhật ký chưa kiểm tra trực quan).
+
+## 2026-12-04 — Định dạng lại bộ hồ sơ theo mẫu BAN-NHA (EN-20261204-02)
+
+- Chủ dự án gửi 6 mẫu BAN-NHA; Claude dựng lại 01–07 và 09 trên chính tệp mẫu (Letter, lề 3/2/2/2 cm, Times New Roman 13, bảng nền E7EFEA), giữ bố cục mục và bảng của từng mẫu.
+- Render PDF và xem lại: 01 có 6 trang; 09 Phụ lục có 10 trang. Cập nhật Phu-luc_Adaptive-English.zip.
+- Nhật ký [EN-20261204-02](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng MB467–MB475. Export và --check PASS exit 0.
+
+## 2026-12-04 — Rà soát hồ sơ KHKT theo mẫu Cà Mau (EN-20261204-03)
+
+- Sao chép nguyên trạng Phụ lục I–VI và căn cứ người dùng cung cấp; tạo IIIa/IIIb ẩn danh và dự thảo khai báo AI. IIIb 269 chữ.
+- Biểu mẫu I, II, IV, V, VI chưa điền danh tính/số liệu trường/phê duyệt/chữ ký; nhật ký học sinh, dữ liệu người dùng và phần đóng góp thực chất của học sinh chưa được xác nhận. Chưa sẵn sàng ký/nộp.
+- Kiểm tra cấu trúc DOCX và hash bản mẫu; không chạy kiểm thử phần mềm hay thử nghiệm người dùng. Chưa kiểm tra phân trang trực quan vì không có Word/LibreOffice renderer.
+- Nhật ký [EN-20261204-03](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng: MB476, MB477, MB478, MB479, MB480, MB481, MB482, MB483, MB484, MB485, MB486, MB487, MB488, MB489, MB490, MB491, MB492, MB493.
+
+## 2026-12-04 — Dọn các bộ hồ sơ cũ, giữ bộ theo mẫu Cà Mau (EN-20261204-04)
+
+- Đã xóa `Bo-ho-so_Adaptive-English_DU-THAO/`, `Bo-ho-so_Adaptive-English_BAN-SUA/` (gồm ZIP phụ lục cũ) và `Bo-ho-so_Adaptive-English_DU-THAO.zip` theo yêu cầu. Giữ bộ mới `Bo-ho-so_Adaptive-English_THEO-MAU-Ca-Mau-2026-2027/` và ZIP cùng tên.
+- Hash/minh chứng lịch sử cũ được giữ nguyên; một số tệp nguồn tương ứng hiện đã bị xóa. Minh chứng: MB494.
+
+## 2026-12-04 — Giữ một gói hồ sơ mới duy nhất trên D (EN-20261204-05)
+
+- Xác minh ZIP mới toàn vẹn và trùng byte với đủ 17/17 tệp trong thư mục đã bung; xóa thư mục trùng, giữ lại duy nhất ZIP. SHA-256: 271f16c6b072502fcd6654dfbf9dd1e54eb8c17cf8e9fecf297dfca543f2f447.
+- Hash/minh chứng lịch sử của các tệp trong thư mục không bị xóa khỏi evidence.json. Minh chứng: MB495.
+
+## 2026-12-04 — Làm rõ phụ lục và mở rộng IIIa (EN-20261204-06)
+
+- Đóng gói một ZIP cuối: `Ho-so_Adaptive-English_2026-2027_FINAL.zip`; SHA-256 `8b199a8d12dc8cfde5500d6a1de5f2f4d309cc1147055f0d862e2f709aa05000`; CRC PASS; 17 tệp. I, II, IV, V, VI ở cấp thư mục hồ sơ; giữ văn bản căn cứ và ảnh demo.
+- IIIa được biên tập thành 15 trang mục tiêu, dùng bằng chứng kỹ thuật có sẵn; chưa render/kiểm tra phân trang thực tế trong Word. Không tạo dữ liệu người học, chữ ký hoặc đóng góp học sinh.
+- Nhật ký [EN-20261204-06](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261204-06/verification.md), MB496–MB497.
+
+## 2026-12-04 — Đính chính gói hồ sơ, bổ sung văn bản căn cứ (EN-20261204-07)
+
+- Rà soát sau đóng gói phát hiện thiếu mẫu III và 6 văn bản căn cứ trong ZIP trước. Đã sao chép nguyên trạng đủ 7 tệp từ thư mục nguồn vào `Can-cu/`; ZIP trước được thay thế.
+- Gói duy nhất hiện tại: `Ho-so_Adaptive-English_2026-2027_FINAL.zip`; SHA-256 `c9847727d86ceb16ed6bb3d3bb0e28a689a5843a86a762b4eb389e99aa117e8d`; CRC PASS; 24 tệp.
+- Đính chính này được ghi bổ sung, giữ nguyên lịch sử và hash cũ. Nhật ký [EN-20261204-07](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261204-07/verification.md), MB498–MB499.
+
+## 2026-12-04 — Xác minh báo cáo IIIa đủ 15 trang trong Word (EN-20261204-08)
+
+- Mở DOCX trích từ ZIP cuối ở chế độ chỉ đọc bằng Microsoft Word, xuất PDF và xác nhận đúng 15 trang; đã rà trực quan cả 15 trang, không thấy trang trống hoặc nội dung bị cắt rõ ràng.
+- Nhật ký [EN-20261204-08](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [03a-Word-render.pdf](research-journal/evidence/EN-20261204-08/03a-Word-render.pdf), [verification.md](research-journal/evidence/EN-20261204-08/verification.md), MB500–MB501.
+
+## 2026-12-04 — Sửa văn phong và định dạng (EN-20261204-09)
+
+- IIIa theo bốn mục mẫu kỹ thuật; Times New Roman 13 kể cả bảng/tiêu đề/chú thích, màu đen, dòng đơn/đoạn 3pt, A4/lề 3/2/2/2 cm. Word xác nhận 15 trang; IIIb 1 trang; khai báo AI dự thảo 2 trang. Giữ nguồn gốc AI và giới hạn bằng chứng.
+- Đã sửa sai sót định dạng bản trước, bỏ phần ký tên khỏi báo cáo ẩn danh, giữ nguyên mẫu gốc; ZIP duy nhất được thay tại chỗ. Minh chứng MB502, MB503, MB504, MB505, MB506; [verification.md](research-journal/evidence/EN-20261204-09/verification.md).
+
+## 2026-12-04 — Viết lại báo cáo IIIa theo mẫu tham khảo (EN-20261204-10)
+
+- Báo cáo mới 15 trang trong Word; 7 bảng/7 hình; có phân tích phương án, công thức thực tế, quy trình chức năng, mốc hoàn thiện, kiểm tra và đối chiếu tiêu chí. Mẫu dự án khác chỉ tham khảo cấu trúc, không chuyển số liệu/tác giả.
+- Giữ TNR 13/A4/lề 3/2/2/2, dòng đơn/đoạn 3pt; đã rà tất cả trang. Đính chính mô tả lịch ôn: hàm calculateFSRS dùng công thức riêng, không khẳng định nguyên bản FSRS chuẩn. Không chạy kiểm thử ứng dụng mới.
+- Minh chứng MB507, MB508, MB509, MB510, MB511, MB512; [verification.md](research-journal/evidence/EN-20261204-10/verification.md). ZIP cuối được thay tại chỗ; các phụ lục khác giữ nguyên.
+
+## 2026-12-04 — Hoàn thiện phụ lục và gói FINAL (EN-20261204-11)
+
+- Có đủ I, II, IIIa/IIIb, IVa–IVd, V, VI; điền nội dung có căn cứ, dữ liệu chưa biết chờ xác nhận theo trả lời người dùng. V/VI có bản Word điền theo mục của PDF gốc, giữ mẫu gốc để đối chiếu. Không tạo số liệu trường/học sinh, chữ ký hoặc lịch nghiên cứu giả.
+- Word/Excel đã xuất và rà PDF; sửa bảng II vượt lề. ZIP 46 tệp, CRC/manifest SHA-256 PASS; chỉ giữ một ZIP ở gốc dự án. Minh chứng MB513, MB514, MB515, MB516, MB517, MB518, MB519; [verification.md](research-journal/evidence/EN-20261204-11/verification.md).
+
+## 2026-12-04 — Nhập vai giọng nói AI kiểu Siri (EN-20261204-12)
+
+- Prompt `/api/roleplay/conversation` bỏ hội thoại mẫu/mẫu câu; AI tạo bối cảnh ngẫu nhiên và sinh câu hỏi theo lời người học (trả thêm scene, hintVi, end). Thành phần mới `VoiceRoleplay` (TTS → tự bật micro, ngắt lời, gõ dự phòng) dùng ở bước 4 Mức 2 và bước 5.
+- Đã chạy tsc --noEmit: PASS. Chưa thử trình duyệt/MWAPI thật. Nhật ký [EN-20261204-12](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261204-12/verification.md), MB520, MB521, MB522, MB523.
+
+## 2026-12-09 — Dọn workspace và rà lỗi (EN-20261209-01)
+
+- Xóa ISC/ISCBE, .git rỗng ở thư mục cha, build cache, ảnh nháp data/*.png, screenshots_tester_texts/, starter-kit/, dev.db.bak*, 2 PDF SGK (git rm).
+- Sửa tra từ điển lỗi trên Render/local (chỉ giải nén dictionary.db.gz khi VERCEL=1). Cập nhật 2 test lỗi thời. tsc/next build PASS; test 25 PASS / 6 FAIL (thiếu server, thiếu GỦI.docx, OTP đã bỏ). Nhật ký [EN-20261209-01](research-journal/NHAT_KY_NGHIEN_CUU.md); minh chứng [verification.md](research-journal/evidence/EN-20261209-01/verification.md), MB524, MB525, MB526.
+
+## 2026-12-09 — Xóa các file hồ sơ (EN-20261209-02)
+
+- Theo yêu cầu, xóa `Ho-so_Adaptive-English_2026-2027_FINAL.zip`, 10 PDF hồ sơ/phụ lục và 7 ảnh phụ lục trong evidence EN-20261204-01/08/09/10/11. Giữ biên bản verification. Minh chứng [removal-record.md](research-journal/evidence/EN-20261209-02/removal-record.md), MB527.
+
+## 2026-12-09 — Cấu trúc lại dự án (EN-20261209-03)
+
+- `english-learning-platform/` → `web/`; `src/lib` chia theo mảng; `web/scripts` và `scripts/` chia thư mục con; docs gom thành product/technical/project. tsc/build PASS, test 25 PASS / 6 FAIL như trước. Cần đổi Root Directory trên Render sang `web`. Minh chứng [verification.md](research-journal/evidence/EN-20261209-03/verification.md), MB528.
